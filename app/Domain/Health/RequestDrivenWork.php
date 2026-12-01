@@ -102,6 +102,8 @@ class RequestDrivenWork
 
             $this->markRan($work);
             $cfg = config('ehail_perf.request_driven');
+            // A web worker must not be held indefinitely (EA-8, M-1): the lock (120 s) outlives this cap.
+            @set_time_limit(max(10, (int) ($cfg['task_max_seconds'] ?? 50)));
 
             if ($work === 'queue') {
                 Artisan::call('queue:work', [

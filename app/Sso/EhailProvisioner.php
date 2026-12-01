@@ -19,12 +19,12 @@ class EhailProvisioner implements UserProvisioner
 {
     public function findByUuid(string $uuid): ?Authenticatable
     {
-        return User::query()->where('infodot_user_uuid', $uuid)->first();
+        return User::query()->where('infodot_user_uuid', $uuid)->whereNull('closed_at')->first();
     }
 
     public function findByEmail(string $email): ?Authenticatable
     {
-        return User::query()->whereRaw('lower(email) = ?', [mb_strtolower(trim($email))])->first();
+        return User::query()->whereRaw('lower(email) = ?', [mb_strtolower(trim($email))])->whereNull('closed_at')->first();
     }
 
     public function uuidOf(Authenticatable $user): ?string
@@ -59,7 +59,7 @@ class EhailProvisioner implements UserProvisioner
         // The session's `ehail.signed_in_at` (RequireRecentSignIn) and the known-device record are set by the Login event.
         // EA-4 (U-04): the name and email are InfoDot's, and local edits are refused, so InfoDot's current values are
         // copied here at each sign-in. An email another local account already uses is left alone (and logged).
-        if (! $user instanceof User) {
+        if (! $user instanceof User || $user->closed_at !== null) {
             return;
         }
 

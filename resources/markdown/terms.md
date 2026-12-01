@@ -31,6 +31,10 @@ Fares are calculated and settled according to the operator's configured pricing.
 
 Drivers earn the trip fare less the platform commission that applies to their market or fleet. Earnings are paid out to the verified bank account on the driver's account, on the regular payout schedule. A new or changed bank account is held for 72 hours before it can be paid. Drivers must keep their documents and vehicle valid: Dot.Ehail takes a driver offline when a required document expires or is rejected.
 
+## 4C. Safety features
+
+The safety button, trip sharing and check-ins alert our operations team and the trusted contacts you choose. **Dot.Ehail does not dispatch police, ambulance or security.** In an emergency call 10111 (police), 10177 (ambulance) or 112 from a mobile phone.
+
 ## 5. Acceptable use
 
 You agree not to:

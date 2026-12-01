@@ -5,6 +5,7 @@ namespace App\Domain\Safety\Notifications;
 use App\Domain\Safety\Models\SafetyIncident;
 use App\Notifications\Concerns\SendsNotifyEvent;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Route;
 
 /**
  * Operations alert for a new, escalated or still-unacknowledged incident. In-app always; a
@@ -38,6 +39,8 @@ class SafetyIncidentAlertNotification extends Notification
             'message' => "{$this->incident->reference}: {$this->incident->kind->label()} ({$this->incident->severity->value}).",
             'incident_id' => $this->incident->id,
             'reason' => $this->reason,
+            // EA-8 (C-05): the alert opens the incident, in the app, by push and in the email button.
+            'url' => Route::has('ops.safety.show') ? route('ops.safety.show', $this->incident, false) : null,
         ];
     }
 

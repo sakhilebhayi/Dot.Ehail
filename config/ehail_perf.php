@@ -97,6 +97,11 @@ return [
             'ehail:verification-expiry' => 21600,
             'ehail:geo-purge' => 86400,
             'ehail:privacy-purge' => 86400,
+            // EA-8 (H-1): the in-app health alert, which otherwise runs only on the cron it reports on. It mails ops
+            // only when the health state gets worse, so a stopped cron is reported once, not every hour.
+            'ehail:health --alert' => 3600,
         ],
+        // EA-8 (M-1): wall-clock cap for one unit of request-driven work inside a web PHP process.
+        'task_max_seconds' => (int) env('EHAIL_REQUEST_DRIVEN_MAX_SECONDS', 50),
     ],
 ];

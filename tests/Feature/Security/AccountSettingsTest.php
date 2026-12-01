@@ -4,6 +4,7 @@ namespace Tests\Feature\Security;
 
 use App\Actions\Fortify\UpdateUserProfileInformation;
 use App\Http\Middleware\RequireRecentSignIn;
+use App\Models\Ride;
 use App\Models\User;
 use App\Sso\EhailProvisioner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -105,5 +106,26 @@ class AccountSettingsTest extends TestCase
     {
         $this->actingAs($this->ssoUser())->get(route('ride.account'))
             ->assertOk()->assertSee(route('account.settings'), false)->assertDontSee('Profile and password');
+    }
+
+    public function test_a_closed_account_is_never_signed_in_again_or_re_identified(): void
+    {
+        // EA-8 (S-H1): history makes closure anonymise rather than delete.
+        $user = $this->ssoUser(['name' => 'Thandi Mokoena', 'email' => 'thandi@example.com']);
+        $uuid = $user->infodot_user_uuid;
+        Ride::create(['passenger_id' => $user->id, 'pickup_address' => 'A', 'dropoff_address' => 'B', 'status' => 'completed', 'vehicle_type' => 'standard', 'estimated_fare' => 50]);
+
+        $this->actingAs($user)->withSession($this->recent())->post(route('account.close'), ['confirm' => 'CLOSE'])->assertRedirect('/');
+
+        $tombstone = User::findOrFail($user->id);
+        $this->assertNotNull($tombstone->closed_at);
+        $this->assertNull($tombstone->infodot_user_uuid, 'the InfoDot link is severed');
+
+        $provisioner = app(EhailProvisioner::class);
+        $this->assertNull($provisioner->findByUuid($uuid));
+        $this->assertNull($provisioner->findByEmail('thandi@example.com'));
+
+        $provisioner->afterSignIn($tombstone, ['name' => 'Thandi Mokoena', 'email' => 'thandi@example.com']);
+        $this->assertSame('Closed account', $tombstone->fresh()->name, 'sign-in data is never copied onto a closed account');
     }
 }

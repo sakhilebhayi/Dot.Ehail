@@ -168,7 +168,7 @@
                 <section class="eh-dash__block" aria-labelledby="eh-dash-ledger">
                     <div class="eh-dash__block-head">
                         <h2 id="eh-dash-ledger">{{ $ledgerTitle }}</h2>
-                        @if ($totalRides > 0)<a class="eh-dash__link" href="{{ route('rides.index') }}">All rides</a>@endif
+                        @if ($totalRides > 0)<a class="eh-dash__link" href="{{ \App\Models\DriverProfile::withoutGlobalScope('user')->where('user_id', auth()->id())->exists() ? route('drive.trips') : route('ride.trips') }}">All rides</a>@endif
                     </div>
                     @if ($recentRides->isEmpty())
                         <x-eh.empty title="No rides recorded yet." :pending="! $booking->isOpen()" :heading-level="3" data-landing-empty>

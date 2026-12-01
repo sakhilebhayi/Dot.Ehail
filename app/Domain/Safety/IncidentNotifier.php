@@ -35,11 +35,20 @@ class IncidentNotifier
      * Confirmed, not-opted-out contacts of the reporter: one email each, one SMS each when SMS is
      * configured and the contact has a mobile number. A contact list that is empty is recorded too.
      */
-    public function notifyTrustedContacts(SafetyIncident $incident, User $person, ?string $shareUrl): void
+    public function notifyTrustedContacts(SafetyIncident $incident, User $person, ?string $shareUrl, ?array $retry = null): void
     {
         $contacts = TrustedContact::query()->where('user_id', $person->id)->usable()->orderBy('id')->get();
 
-        if ($contacts->isEmpty()) {
+        // A retry (EA-8, C-01) reuses the failed row for each (channel, contact) and sends nothing else.
+        $row = function (string $channel, TrustedContact $contact, string $label) use ($incident, $retry): ?IncidentNotification {
+            if ($retry === null) {
+                return $this->record($incident, $channel, 'trusted_contact', $contact->id, $label, 'sos_alert', IncidentNotification::PENDING);
+            }
+
+            return $retry["{$channel}:{$contact->id}"] ?? null;
+        };
+
+        if ($contacts->isEmpty() && $retry === null) {
             $this->record($incident, 'none', 'trusted_contact', null, 'No confirmed trusted contacts', 'sos_alert', IncidentNotification::SKIPPED, 'no_confirmed_contacts');
 
             return;
@@ -62,12 +71,16 @@ class IncidentNotifier
             $smsLabel = 'SMS to '.mb_substr((string) $contact->name, 0, 40).' (…'.substr((string) $contact->phone, -3).')';
 
             if (! $this->sms->isConfigured()) {
-                $this->record($incident, 'sms', 'trusted_contact', $contact->id, $smsLabel, 'sos_alert', IncidentNotification::SKIPPED, 'sms_not_configured');
+                if ($retry === null) {
+                    $this->record($incident, 'sms', 'trusted_contact', $contact->id, $smsLabel, 'sos_alert', IncidentNotification::SKIPPED, 'sms_not_configured');
+                }
 
                 continue;
             }
 
-            $smsRow = $this->record($incident, 'sms', 'trusted_contact', $contact->id, $smsLabel, 'sos_alert', IncidentNotification::PENDING);
+            if (! $smsRow = $row('sms', $contact, $smsLabel)) {
+                continue;
+            }
             $text = "Dot.Ehail safety alert {$incident->reference}: {$firstName} pressed the emergency button."
                 .($shareUrl ? " Follow the trip: {$shareUrl}" : '')
                 .' Dot.Ehail does not dispatch emergency services. Police 10111, ambulance 10177, mobile 112.';
@@ -76,7 +89,10 @@ class IncidentNotifier
         }
 
         foreach ($contacts as $contact) {
-            $row = $this->record($incident, 'mail', 'trusted_contact', $contact->id, 'Email to '.$contact->maskedLabel(), 'sos_alert', IncidentNotification::PENDING);
+            if (! $mailRow = $row('mail', $contact, 'Email to '.$contact->maskedLabel())) {
+                continue;
+            }
+
             $result = $this->mail->send((string) $contact->email, new SosAlertMail(
                 (string) $contact->name,
                 $firstName,
@@ -88,8 +104,41 @@ class IncidentNotifier
                 $numbers,
                 $this->contacts->optOutUrl($contact),
             ));
-            $this->finish($row, $result['status'], $result['error']);
+            $this->finish($mailRow, $result['status'], $result['error']);
         }
+    }
+
+    /**
+     * SOS email and SMS to trusted contacts that failed (a brief SMTP or SMS outage) are tried again every few minutes
+     * for the first half hour (EA-8, C-01). Runs from ehail:safety-sweep, which the request-driven fallback also runs.
+     * A retry carries no live trip link: the original link's token is never stored in a readable form.
+     */
+    public function retryFailedContactAlerts(): int
+    {
+        $failed = IncidentNotification::query()
+            ->where('purpose', 'sos_alert')->where('recipient_kind', 'trusted_contact')
+            ->where('status', IncidentNotification::FAILED)
+            ->where('created_at', '>=', now()->subMinutes(30))
+            ->where(fn ($q) => $q->whereNull('attempted_at')->orWhere('attempted_at', '<=', now()->subMinutes(2)))
+            ->limit(50)->get()
+            ->groupBy('safety_incident_id');
+
+        $tried = 0;
+
+        foreach ($failed as $rows) {
+            $incident = SafetyIncident::find($rows->first()->safety_incident_id);
+            $person = $incident !== null ? User::find($incident->reporter_id) : null;
+
+            if ($person === null) {
+                continue;
+            }
+
+            $retry = $rows->keyBy(fn (IncidentNotification $r) => "{$r->channel}:{$r->recipient_id}")->all();
+            $this->notifyTrustedContacts($incident, $person, null, $retry);
+            $tried += count($retry);
+        }
+
+        return $tried;
     }
 
     /**

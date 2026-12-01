@@ -14,7 +14,7 @@ BluePin Inc is the responsible party for the personal information Dot.Ehail proc
 
 **Location.**
 - While you are a passenger on a trip, we do not track your phone. We record the driver's position, which also shows where the car is during your trip.
-- While you are a driver and online, we record your position every few seconds so we can offer you rides nearby and give passengers an arrival time. While you are on a trip we keep the route you drove. When you go offline your last position is cleared.
+- While you are a driver and online, we record your position every few seconds so we can offer you rides nearby and give passengers an arrival time. While you are on a trip we keep the route you drove. When you go offline you drop out of dispatch at once, and your last recorded point is deleted within 7 days.
 
 **Drivers and vehicles.** Your driver profile; your South African ID or passport number and driver's licence number (stored encrypted); your identity documents, licence, professional driving permit (PrDP) and vehicle documents, with photos; your vehicles and registration numbers; your online hours; any suspension and its reason; and your payout bank details (stored encrypted).
 
@@ -45,7 +45,7 @@ BluePin Inc is the responsible party for the personal information Dot.Ehail proc
 - **Passenger and driver.** Each sees the other's first name. The passenger sees the driver's vehicle and, while the trip is being tracked, the driver's position. The driver sees the pickup and drop-off for the current trip and a masked phone number while assigned. Drivers keep the addresses of trips they drove in their own trip history, and never see a passenger's live position.
 - **Fleet owners.** They see their drivers' status and masked identifiers, not passengers' addresses.
 - **Your employer.** If you travel on a company account, the company sees those business trips, their cost and purpose.
-- **Trusted contacts.** When you press SOS or share a trip, they receive your first name, the vehicle, a live trip link and an approximate position. The link stops working 30 minutes after the trip.
+- **Trusted contacts.** When you share a trip, they receive your first name, the vehicle and a live trip link that shows an approximate position and stops working 30 minutes after the trip. When you press SOS, the alert also gives your last known location precisely (coordinates and a map link), so they can find you.
 - **Our operations staff.** Staff see only what their role needs. Every view of identity documents, driver positions, incidents and support attachments is recorded.
 - **Other Dot platforms.** InfoDot signs you in, Dot.Notify can send our emails, and Dot.Analytics receives counts only, never personal information.
 
@@ -53,7 +53,7 @@ BluePin Inc is the responsible party for the personal information Dot.Ehail proc
 
 | Provider | What they receive | Where |
 |---|---|---|
-| Paystack | payer email, amount and reference; for payouts, the account holder, account number and bank | Paystack (Stripe group) |
+| Paystack (Stripe group) | payer email, amount and reference; for payouts, the account holder, account number and bank | South Africa, and other countries where Paystack and Stripe process payments |
 | OpenStreetMap tile servers | your device's IP address and the map area you view, when the map loads | United Kingdom and Europe |
 | Nominatim (address search) | the addresses you search for, sent by our server, not your device | United Kingdom |
 | SMS provider, when switched on | trusted contacts' numbers and the safety message | the provider's region |
@@ -71,7 +71,7 @@ We use only strictly necessary cookies (session, security and new-device recogni
 | Information | How long |
 |---|---|
 | Driver positions along a trip | 90 days after the trip, then only a summary. Kept longer while an incident about that trip is open, and for up to a year after it closes. |
-| A driver's latest position | until they go offline; at most 7 days |
+| A driver's latest position | removed from dispatch when they go offline; the last recorded point is deleted within 7 days |
 | Precise coordinates in quotes and planned routes | coarsened or deleted after 90 days |
 | Business guest phone numbers | 30 days after the trip |
 | Notices in the app | 180 days once read, 360 days if unread |
@@ -83,7 +83,7 @@ We use only strictly necessary cookies (session, security and new-device recogni
 | Staff access and audit records | 6 years |
 | Rides, payments, receipts, ledger and payouts | for the period the law requires for financial records |
 
-These periods are applied automatically by scheduled jobs. If a job is delayed, data can stay a little longer until it runs.
+These periods are applied automatically by background jobs. If those jobs are paused or delayed, data can stay longer until they run.
 
 ## 8. How we protect it
 

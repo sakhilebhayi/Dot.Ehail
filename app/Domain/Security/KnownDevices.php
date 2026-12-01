@@ -3,7 +3,7 @@
 namespace App\Domain\Security;
 
 use App\Models\User;
-use App\Notifications\SecurityNoticeNotification;
+use App\Notifications\SecurityNotices;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -49,11 +49,9 @@ class KnownDevices
         }
 
         if (! $firstEver) {
-            $user->notify(new SecurityNoticeNotification(
-                'new_device',
-                'New sign-in',
-                'Your Dot.Ehail account was signed in from a browser it has not used before, on '.now()->timezone('Africa/Johannesburg')->format('j M Y \a\t H:i').'.',
-            ));
+            // Never fails the sign-in it reports (EA-8, C-06).
+            SecurityNotices::send($user, 'new_device', 'New sign-in',
+                'Your Dot.Ehail account was signed in from a browser it has not used before, on '.now()->timezone('Africa/Johannesburg')->format('j M Y \a\t H:i').'.');
         }
     }
 }

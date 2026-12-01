@@ -7,7 +7,7 @@ use App\Domain\Ledger\FinanceIssues;
 use App\Exceptions\Payments\PaymentGatewayException;
 use App\Models\AuditLog;
 use App\Models\User;
-use App\Notifications\SecurityNoticeNotification;
+use App\Notifications\SecurityNotices;
 use App\Services\Payments\Paystack\PaystackClient;
 use App\Services\Payments\Paystack\PaystackConfig;
 use Illuminate\Support\Facades\DB;
@@ -58,13 +58,14 @@ class PayoutAccounts
         });
 
         // The holder hears about every bank account change by email and in the app, at once.
-        $user->notify(new SecurityNoticeNotification(
+        // Never skips the audit row below if queuing fails (EA-8, C-06).
+        SecurityNotices::send($user,
             'payout_account',
             $isChange ? 'Payout bank account changed' : 'Payout bank account added',
             ($isChange ? 'Your payouts now go to ' : 'Payouts will go to ').$account->bank_name.' account ending '.$account->account_last4.'.'
                 .($account->payable_from !== null ? ' For your protection, nothing is paid to it until '.$account->payable_from->timezone('Africa/Johannesburg')->format('j M Y H:i').'.' : ''),
             route('drive.earnings.payouts'),
-        ));
+        );
 
         AuditLog::record('money.payout_account_added', $user, $account, ['bank' => $account->bank_name, 'last4' => $account->account_last4]);
 
