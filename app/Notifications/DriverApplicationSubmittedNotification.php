@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\DriverProfile;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Route;
 
 /**
  * In-app (database channel only) notification for a new driver application
@@ -34,7 +35,7 @@ class DriverApplicationSubmittedNotification extends Notification
             // No identifying numbers here: notifications are stored in plaintext.
             'message' => "{$this->driverProfile->user?->name} applied to drive.",
             'driver_profile_id' => $this->driverProfile->id,
-            'url' => route('drivers.show', $this->driverProfile),
+            'url' => Route::has('fleet.drivers.show') ? route('fleet.drivers.show', $this->driverProfile->id) : route('drivers.show', $this->driverProfile),
         ];
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Middleware\Passenger;
 use App\Domain\Geo\Support\GeoCsp;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -34,8 +35,9 @@ class PassengerContentPolicy
 
         return implode('; ', [
             "default-src 'self'",
-            // The shared head runs one small inline script (theme before paint) with Vite's nonce.
-            "script-src 'self' 'unsafe-inline'",
+            // The shared head runs one small inline script (theme before paint) with Vite's nonce: the nonce, not
+            // 'unsafe-inline', as on every other page (EA-5, U-08). SecurityHeaders creates it before this runs.
+            Vite::cspNonce() ? "script-src 'self' 'nonce-".Vite::cspNonce()."'" : "script-src 'self'",
             "style-src 'self' 'unsafe-inline'",
             "font-src 'self'",
             trim("img-src 'self' data: blob: ".$tiles),

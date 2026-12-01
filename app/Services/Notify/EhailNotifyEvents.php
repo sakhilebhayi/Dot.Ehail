@@ -37,7 +37,7 @@ class EhailNotifyEvents
             $this->notify->queue($ride->passenger, 'ride.accepted', $ride->id, 'accepted-'.(int) $ride->reassignment_count, [
                 'driver_name' => (string) $ride->driver->name,
                 'vehicle' => $vehicle === null ? '' : trim(implode(' ', array_filter([$vehicle->color, $vehicle->make, $vehicle->model]))),
-                'url' => $this->notify->pageUrl('rides.show', $ride),
+                'url' => $this->notify->pageUrl('rides.open', $ride),
             ]);
         } catch (Throwable $e) {
             Log::warning('Could not prepare the ride.accepted Notify event.', ['ride_id' => $ride->id, 'error' => class_basename($e)]);
@@ -56,7 +56,7 @@ class EhailNotifyEvents
                 'decision' => $decision,
                 'fleet_name' => (string) Fleet::query()->whereKey($profile->fleet_id)->value('name'),
                 'note' => $decision === 'rejected' ? mb_substr((string) $profile->rejected_reason, 0, self::NOTE_LIMIT) : '',
-                'url' => $this->notify->pageUrl('drivers.show', $profile),
+                'url' => $this->notify->pageUrl('drive.onboarding'),
             ]);
         } catch (Throwable $e) {
             Log::warning('Could not prepare the driver.application_decided Notify event.', ['driver_profile_id' => $profile->id, 'error' => class_basename($e)]);

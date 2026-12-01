@@ -133,7 +133,7 @@ function drawPickupChip(pending = null) {
     if (!out) return;
     out.textContent = pending || (state.pickup ? (state.pickup.label === 'Your location' ? 'Your location' : shortPlace(state.pickup.label)) : 'Set your pickup');
     out.dataset.empty = String(!state.pickup && !pending);
-    sheet.querySelector('[data-pax-pickup-chip]')?.setAttribute('aria-label', `Pickup: ${out.textContent}. Change the pickup`);
+    // EA-5 (WCAG 2.5.3): no aria-label; the chip's visible text (Pickup + the address) is its accessible name.
 }
 
 function editPickup(open) {

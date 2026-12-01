@@ -285,3 +285,73 @@ jobs:
       # The script sets its own production environment, database, storage and caches under a temp folder.
       - name: Signed-in smoke
         run: tests/Support/signed-in-smoke.sh
+
+  accessibility:
+    # EA-5 (A-01): the R-46 accessibility checks as a release gate, not a one-off. axe-core (WCAG 2.2 A/AA) over every
+    # page at 390 and 1440 px in the light and night themes, and the keyboard walk (skip link, no trap, every stop named
+    # and visibly focused). Same scripts and fixtures as scripts/dev/a11y; real Chrome from the runner image.
+    name: Accessibility (axe pages, keyboard)
+    needs: js
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Job level: the sweep also runs PHP helpers (scripts/dev/a11y/ids.php) that must see the same database.
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ${{ github.workspace }}/database/a11y.sqlite
+      EHAIL_REQUEST_DRIVEN_WORK: "false"
+      # The error pages are rendered to files (render-errors.php): their asset URLs must point at the sweep's server.
+      APP_URL: http://127.0.0.1:8623
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+          extensions: ${{ env.PHP_EXTENSIONS }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+          php artisan key:generate
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: vite-build
+          path: public/build
+
+      - name: Database and fixtures
+        run: |
+          touch database/a11y.sqlite
+          php artisan migrate --force --no-interaction
+          php scripts/dev/a11y/fixtures.php
+
+      - name: Serve
+        run: |
+          sh scripts/dev/a11y/serve.sh > storage/logs/a11y-serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8623/up && exit 0; sleep 1; done
+          cat storage/logs/a11y-serve.log; exit 1
+
+      - name: axe over every page (390 and 1440 px, light and night)
+        run: node scripts/dev/a11y/sweep.mjs --only pages --vp 390,1440 --ci
+
+      - name: Keyboard walk (390 px pages)
+        run: node scripts/dev/a11y/keyboard.mjs --vp 390 --only pages
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: storage/a11y
+          retention-days: 7
+          if-no-files-found: ignore

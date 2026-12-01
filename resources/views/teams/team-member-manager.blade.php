@@ -1,5 +1,11 @@
 <div>
-    @if (Gate::check('addTeamMember', $team))
+    @if (config('dotsso.enabled'))
+        {{-- EA-5 (U-03): under InfoDot sign-in, company membership comes from InfoDot; an invitation here granted nothing. --}}
+        <x-section-border />
+        <div class="mt-10 sm:mt-0 max-w-xl text-sm text-[var(--eh-ink-2)]">
+            {{ __('Who belongs to this company is managed at InfoDot, not here. Add or remove people at InfoDot.') }}
+        </div>
+    @elseif (Gate::check('addTeamMember', $team))
         <x-section-border />
 
         <!-- Add Team Member -->

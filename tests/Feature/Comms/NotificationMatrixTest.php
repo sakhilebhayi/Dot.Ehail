@@ -79,7 +79,7 @@ class NotificationMatrixTest extends TestCase
         $this->assertStringNotContainsString('Mokoena', $item['message'], 'never the surname');
         $this->assertSame('trip', $item['category']);
         $this->assertSame("ride-{$ride->id}", $item['collapse_key']);
-        $this->assertSame('/rides/'.$ride->id, $item['url']);
+        $this->assertSame('/rides/'.$ride->id.'/open', $item['url']);
 
         $this->assertSame(NotificationDelivery::SENT, $this->delivery($passenger, 'driver_assigned', 'in_app')->status);
         $this->assertSame('preference_off', $this->delivery($passenger, 'driver_assigned', 'email')->reason, 'trip email is off by default');

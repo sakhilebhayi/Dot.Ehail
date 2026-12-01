@@ -42,7 +42,7 @@ class RideCompletedNotification extends Notification
             // was picked up and dropped off stays on the ride page (R-46 security S-23).
             'message' => "Ride #{$this->ride->id} finished ({$fare}).",
             'ride_id' => $this->ride->id,
-            'url' => route('rides.show', $this->ride),
+            'url' => route('rides.open', $this->ride),
         ];
     }
 }

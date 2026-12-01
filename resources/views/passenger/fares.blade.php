@@ -42,8 +42,11 @@
                     @endif
                     <div class="pax-tap">
                         <x-eh.button variant="ghost" size="sm" icon="locate" data-pax-locate>Use my location as pickup</x-eh.button>
+                        <x-eh.button variant="ghost" size="sm" icon="pin" data-pax-centre>Use the map centre as the next point</x-eh.button>
                         <x-eh.button variant="ghost" size="sm" icon="refresh" data-pax-reset>Start again</x-eh.button>
                     </div>
+                    {{-- EA-5 (A-02): without a pointer, focus the map, move it with the arrow keys (+ and - zoom), then use the button above. --}}
+                    <p class="pax-rule">No mouse or touch? Focus the map, move it with the arrow keys, then use the map centre.</p>
                     <p class="pax-field__status" data-pax-locate-status role="status"></p>
                     <div data-pax-estimate aria-live="polite">
                         <p class="pax-rule">Prices appear here once both points are set.</p>

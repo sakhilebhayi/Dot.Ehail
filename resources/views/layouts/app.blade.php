@@ -10,7 +10,7 @@
     $legacyPinDark = ! request()->routeIs('dashboard', 'profile.*', 'teams.*', 'api-tokens.*');
     $appsModel = \App\Support\Ui\AppsSwitcher::model(auth()->user(), request()->route()?->getName());
 @endphp
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="eh dot-roboto eh-legacy {{ $legacyPinDark ? 'dark' : '' }}" @if($legacyPinDark) data-theme="dark" data-theme-lock @endif data-theme-key="eh-theme" data-dh-theme-class="dark" data-dh-theme-key="eh-theme">
+<html lang="en-ZA" class="eh dot-roboto eh-legacy {{ $legacyPinDark ? 'dark' : '' }}" @if($legacyPinDark) data-theme="dark" data-theme-lock @endif data-theme-key="eh-theme" data-dh-theme-class="dark" data-dh-theme-key="eh-theme">
 <head>
     @include('layouts.partials.eh-head', ['title' => null, 'viteEntries' => ['resources/css/app.css', 'resources/js/app.js']])
     @livewireStyles

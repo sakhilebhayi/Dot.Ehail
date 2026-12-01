@@ -117,6 +117,13 @@ function reset() {
     out.replaceChildren(el('p', { class: 'pax-rule' }, 'Prices appear here once both points are set.'));
 }
 
+/** The pickup first, then the destination; a third point starts again. */
+function nextPoint(point, text) {
+    if (state.pickup && !state.dropoff) set('dropoff', point, text);
+    else if (!state.pickup) set('pickup', point, text);
+    else { reset(); set('pickup', point, text); }
+}
+
 async function start() {
     if (!sheet) return;
     config = await loadGeoConfig();
@@ -129,6 +136,13 @@ async function start() {
     }
 
     sheet.querySelector('[data-pax-reset]')?.addEventListener('click', reset);
+    // Keyboard and screen-reader route to a point (EA-5, A-02): the map pans with the arrow keys; this takes its centre.
+    sheet.querySelector('[data-pax-centre]')?.addEventListener('click', () => {
+        if (!map) return;
+        const c = map.map.getCenter();
+        nextPoint({ lat: c.lat, lng: c.lng }, 'Centre of the map');
+        announce(state.dropoff ? 'Destination set to the centre of the map.' : 'Pickup set to the centre of the map. Move the map, then set the destination.');
+    });
     sheet.querySelector('[data-pax-locate]')?.addEventListener('click', async (event) => {
         const status = sheet.querySelector('[data-pax-locate-status]');
         const button = event.currentTarget;
@@ -147,7 +161,7 @@ async function start() {
     try {
         map = await mountMap(frame.querySelector('[data-eh-map-canvas]'), {
             config,
-            onMapClick: (point) => (state.pickup && !state.dropoff ? set('dropoff', point, 'Point on the map') : !state.pickup ? set('pickup', point, 'Point on the map') : (reset(), set('pickup', point, 'Point on the map'))),
+            onMapClick: (point) => nextPoint(point, 'Point on the map'),
         });
         frame.dataset.mapState = 'ready';
     } catch {

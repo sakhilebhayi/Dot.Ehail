@@ -9,7 +9,7 @@
     $appsModel = \App\Support\Ui\AppsSwitcher::model(auth()->user(), request()->route()?->getName());
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="eh dot-roboto" data-theme-key="eh-theme-drive" data-theme-default="night" data-dh-theme-class="dark" data-dh-theme-key="eh-theme-drive" data-sw="on">
+<html lang="en-ZA" class="eh dot-roboto" data-theme-key="eh-theme-drive" data-theme-default="night" data-dh-theme-class="dark" data-dh-theme-key="eh-theme-drive" data-sw="on">
 <head>
     @include('layouts.partials.eh-head', ['title' => $title ?? null])
     @vite(['resources/css/comms/comms.css'])
