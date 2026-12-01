@@ -250,14 +250,23 @@ jobs:
             "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:$APP_PATH/public/build.incoming/"
 
       - name: Deploy the code
+        # The script below must contain no ${{ }} expression: GitHub caps a run block that contains one at 21,000
+        # characters, and this script is longer. Every value it needs comes in through env instead.
+        env:
+          SSH_USER: ${{ secrets.DEPLOY_USER }}
+          SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+          IN_MODE: ${{ needs.confirm.outputs.mode }}
+          IN_MIGRATE: ${{ needs.confirm.outputs.migrate }}
+          IN_SKIPDUMP: ${{ needs.confirm.outputs.skipdump }}
+          IN_TARIFF: ${{ needs.confirm.outputs.tariff }}
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
-              "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+              "$SSH_USER@$SSH_HOST" \
               DEPLOY_PATH="$APP_PATH" \
-              MODE="${{ needs.confirm.outputs.mode }}" \
-              MIGRATE="${{ needs.confirm.outputs.migrate }}" \
-              SKIP_DB_DUMP="${{ needs.confirm.outputs.skipdump }}" \
-              EXAMPLE_TARIFF="${{ needs.confirm.outputs.tariff }}" \
+              MODE="$IN_MODE" \
+              MIGRATE="$IN_MIGRATE" \
+              SKIP_DB_DUMP="$IN_SKIPDUMP" \
+              EXAMPLE_TARIFF="$IN_TARIFF" \
               REPO_URL="$REPO_URL" \
               BRANCH="$DEPLOY_BRANCH" \
               TESTED_SHA="$GITHUB_SHA" \
