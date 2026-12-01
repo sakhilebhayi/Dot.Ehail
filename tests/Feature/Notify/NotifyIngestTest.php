@@ -177,7 +177,7 @@ class NotifyIngestTest extends TestCase
         $this->assertSame(['driver_name', 'vehicle', 'url'], array_keys($json['data']));
         $this->assertSame('Thandi Driver', $json['data']['driver_name']);
         $this->assertSame('White Toyota Corolla', $json['data']['vehicle']);
-        $this->assertSame('https://ehail.test/rides/'.$ride->id, $json['data']['url']);
+        $this->assertSame('https://ehail.test/rides/'.$ride->id.'/open', $json['data']['url']);
         $this->assertSame('ride.accepted:'.$ride->id.':'.sha1($passenger->email).':accepted-0', $json['idempotency_key']);
         $this->assertStringNotContainsString($driver->email, $body, 'the passenger is not given the driver email');
         $this->assertStringNotContainsString(self::SECRET, $body);
@@ -214,7 +214,7 @@ class NotifyIngestTest extends TestCase
         $this->assertSame(['cancelled_by_role', 'reason', 'url'], array_keys($json['data']));
         $this->assertSame('passenger', $json['data']['cancelled_by_role']);
         $this->assertSame('My plans changed', $json['data']['reason']);
-        $this->assertSame('https://ehail.test/rides/'.$ride->id, $json['data']['url']);
+        $this->assertSame('https://ehail.test/rides/'.$ride->id.'/open', $json['data']['url']);
         $this->assertSame('ride.cancelled:'.$ride->id.':'.sha1($driver->email).':cancelled', $json['idempotency_key']);
         $this->assertStringNotContainsString($passenger->email, json_encode($json));
         $this->assertStringNotContainsString('MNBVCX', $this->allBodies(), 'the free-text note never leaves');
@@ -270,7 +270,7 @@ class NotifyIngestTest extends TestCase
         $this->assertSame(self::PASSENGER_UUID, $json['company_uuid']);
         $this->assertSame(['email' => $passenger->email], $json['recipient']);
         $this->assertSame(['url'], array_keys($json['data']));
-        $this->assertSame('https://ehail.test/rides/'.$ride->id, $json['data']['url']);
+        $this->assertSame('https://ehail.test/rides/'.$ride->id.'/open', $json['data']['url']);
         $this->assertSame('ride.expired:'.$ride->id.':'.sha1($passenger->email).':expired', $json['idempotency_key']);
     }
 
@@ -328,7 +328,7 @@ class NotifyIngestTest extends TestCase
         $this->assertSame('approved', $json['data']['decision']);
         $this->assertSame('Cape Cabs', $json['data']['fleet_name']);
         $this->assertSame('', $json['data']['note']);
-        $this->assertSame('https://ehail.test/drivers/'.$profile->id, $json['data']['url']);
+        $this->assertSame('https://ehail.test/drive/onboarding', $json['data']['url']);
         $this->assertSame('driver.application_decided:'.$profile->id.':'.sha1($profile->user->email).':approved', $json['idempotency_key']);
         $this->assertStringNotContainsString($owner->email, json_encode($json));
     }

@@ -4,8 +4,8 @@ namespace App\Http\Middleware\Passenger;
 
 use App\Domain\Geo\Support\GeoCsp;
 use Closure;
-use Illuminate\Support\Facades\Vite;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

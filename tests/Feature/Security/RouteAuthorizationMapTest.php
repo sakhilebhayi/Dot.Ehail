@@ -63,7 +63,7 @@ class RouteAuthorizationMapTest extends TestCase
         't/{token}' => 'trip share (256-bit token)', 't/{token}/status' => 'trip share (256-bit token)',
         'safety/contact/confirm/{token}' => 'trusted-contact answer (token)', 'safety/contact/decline/{token}' => 'trusted-contact answer (token)',
         'safety/contact/stop/{contact}' => 'signed URL (ValidateSignature)', 'csp-report' => 'browser reports', 'webhooks/paystack' => 'HMAC-signed',
-        'up' => 'health', 'up/realtime' => 'health (ok|degraded only)', 'up/ready' => 'readiness for an outside monitor (check states only, EA-2)', 'auth/ecosystem' => 'InfoDot SSO (origin-checked, single-use token)',
+        'up' => 'health', 'up/realtime' => 'health (ok|degraded only)', 'up/ready' => 'readiness for an outside monitor (check states only, EA-2)', '.well-known/security.txt' => 'RFC 9116 disclosure contact (EA-5)', 'contact' => 'public contact page (EA-5)', 'auth/ecosystem' => 'InfoDot SSO (origin-checked, single-use token)',
         'broadcasting/auth' => 'channel callbacks decide (BroadcastChannelAuthorizationTest)', 'api/user' => 'sanctum-authenticated',
         'manifest.webmanifest' => 'static', 'offline' => 'static',
         // R-54: the shared sign-in package (packages/dot-sso-client) and the public-page sign-in entry. Every sso/* route answers 404 while DOTSSO_ENABLED is false.
@@ -109,7 +109,7 @@ class RouteAuthorizationMapTest extends TestCase
         'pricing.quotes.show' => 'passenger', 'pricing.rides.fare' => 'passenger',
         'ride.api.places.destroy' => 'passenger', 'ride.api.rides.overview' => 'passenger', 'ride.support.show' => 'passenger',
         'ride.safety.incident' => 'passenger', 'ride.trip' => 'passenger',
-        'rides.show' => 'passenger', 'rides.accept' => 'driver', 'rides.advance' => 'driver', 'rides.cancel' => 'passenger', 'rides.pay' => 'passenger',
+        'rides.show' => 'passenger', 'rides.open' => 'passenger', 'rides.accept' => 'driver', 'rides.advance' => 'driver', 'rides.cancel' => 'passenger', 'rides.pay' => 'passenger',
         'rides.pay.callback' => 'passenger', 'rides.ratings.store' => 'passenger',
         'safety.check-ins.respond' => 'passenger', 'safety.contacts.destroy' => 'passenger', 'safety.contacts.resend' => 'passenger',
         'safety.incidents.show' => 'passenger', 'safety.incidents.location' => 'passenger', 'safety.incidents.safe' => 'passenger',
