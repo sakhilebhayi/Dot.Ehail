@@ -14,6 +14,7 @@ use App\Domain\Safety\Models\SafetyIncident;
 use App\Domain\Support\Models\SupportCase;
 use App\Domain\Verification\Models\VerificationDocument;
 use App\Models\DriverProfile;
+use App\Models\Fleet;
 use App\Models\Ride;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -30,7 +31,7 @@ if (app()->environment('production')) {
 $passenger = User::where('email', 'dev@example.test')->first();
 $driver = User::where('email', 'a11y-driver@example.test')->first();
 $profile = DriverProfile::withoutGlobalScopes()->where('user_id', $driver?->id)->first();
-$fleet = \App\Models\Fleet::withoutGlobalScopes()->where('owner_user_id', $passenger?->id)->first();
+$fleet = Fleet::withoutGlobalScopes()->where('owner_user_id', $passenger?->id)->first();
 $q = fn ($query) => $query->withoutGlobalScopes();
 
 echo json_encode([

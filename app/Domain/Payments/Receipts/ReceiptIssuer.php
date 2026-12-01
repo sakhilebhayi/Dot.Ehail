@@ -4,8 +4,8 @@ namespace App\Domain\Payments\Receipts;
 
 use App\Domain\Payments\Models\Payment;
 use App\Domain\Payments\Models\Receipt;
-use App\Domain\Payments\OperatorIdentity;
 use App\Domain\Payments\Money;
+use App\Domain\Payments\OperatorIdentity;
 use App\Domain\Payments\Seams\FareSource;
 use App\Domain\Pricing\Models\RideFare;
 use App\Models\Ride;

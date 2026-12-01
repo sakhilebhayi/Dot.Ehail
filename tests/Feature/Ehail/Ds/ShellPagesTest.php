@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Ehail\Ds;
 
+use App\Domain\Dispatch\AvailabilityService;
 use App\Models\Fleet;
 use App\Models\User;
 use DOMDocument;
@@ -83,7 +84,7 @@ class ShellPagesTest extends TestCase
         // profile flag, so the driver goes online through dispatch here. Documents are not part of this shell test.
         config(['ehail_safety.verification.require_documents' => false]);
         $online = $this->makeApprovedDriver(online: false);
-        app(\App\Domain\Dispatch\AvailabilityService::class)->goOnline($online);
+        app(AvailabilityService::class)->goOnline($online);
         $xpath = $this->xpath($this->actingAs($online)->get(route('drive.home'))->assertOk()->assertSee('You are online'));
         $this->assertSame(1, $xpath->query('//section[contains(@class, "eh-statebar")][@data-state="online"]')->length);
         $this->assertSame(1, $xpath->query('//main//a[@href="'.route('rides.available').'"]')->length, 'the working driver desk stays reachable');

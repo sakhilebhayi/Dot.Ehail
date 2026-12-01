@@ -6,14 +6,15 @@ use App\Domain\Comms\CommsCategories;
 use App\Domain\Comms\FanOut;
 use App\Domain\Comms\Models\NotificationDelivery;
 use App\Domain\Comms\Notifications\CommsNotification;
-use App\Domain\Payments\Receipts\ReceiptIssuedNotification;
 use App\Domain\Comms\Preferences;
+use App\Domain\Payments\Receipts\ReceiptIssuedNotification;
 use App\Models\Ride;
 use App\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\Events\NotificationFailed;
 use Illuminate\Notifications\Events\NotificationSending;
 use Illuminate\Notifications\Events\NotificationSent;
+use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -142,7 +143,7 @@ final class SourceNotificationListener
         $actorIsRecipient = $type === 'ride_completed' && isset($data['ride_id'])
             && (int) Ride::query()->whereKey((int) $data['ride_id'])->value('driver_id') === (int) $user->id;
 
-        $this->fanOut->plan($user, (string) $record->id, $type, $eventKey, $collapse, $actorIsRecipient, $notification instanceof \Illuminate\Notifications\Notification ? $notification : null);
+        $this->fanOut->plan($user, (string) $record->id, $type, $eventKey, $collapse, $actorIsRecipient, $notification instanceof Notification ? $notification : null);
     }
 
     private function recordMail(User $user, object $notification, string $type, string $status, ?string $reason, ?string $provider = null, ?string $providerId = null): void

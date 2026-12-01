@@ -260,6 +260,7 @@ jobs:
               EXAMPLE_TARIFF="${{ needs.confirm.outputs.tariff }}" \
               REPO_URL="$REPO_URL" \
               BRANCH="$DEPLOY_BRANCH" \
+              TESTED_SHA="$GITHUB_SHA" \
               'bash -s' <<'DEPLOY'
           set -euo pipefail
           cd "$DEPLOY_PATH"
@@ -271,6 +272,13 @@ jobs:
           # its own branch, and `git fetch origin <branch>` alone would then
           # leave origin/<branch> unresolved.
           REFSPEC="+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+          # EA-7 (O-02): the host runs exactly the commit the CI gate tested and the assets were built from, never
+          # whatever origin/$BRANCH is by the time this runs (a merge in between would ship untested code).
+          pin_tested() {
+            git cat-file -e "$TESTED_SHA^{commit}" 2>/dev/null || { echo "::error::tested commit $TESTED_SHA is not on origin/$BRANCH. The live site is untouched."; $PHP artisan up || true; exit 1; }
+            git merge-base --is-ancestor "$TESTED_SHA" "origin/$BRANCH" || { echo "::error::tested commit $TESTED_SHA is not on $BRANCH. The live site is untouched."; $PHP artisan up || true; exit 1; }
+            [ "$(git rev-parse "origin/$BRANCH")" = "$TESTED_SHA" ] || echo "::warning::$BRANCH moved on after this run started; deploying the tested $TESTED_SHA, not the newer head."
+          }
 
           [ -f .env ] || { echo "::error::$DEPLOY_PATH has no .env. This pipeline updates a LIVE install; a first install needs its own bootstrap (docs/deployment.md)."; exit 1; }
           [ -d public/build.incoming ] || { echo "::error::the staged frontend (public/build.incoming) is missing -- the upload step did not run."; exit 1; }
@@ -378,11 +386,12 @@ jobs:
             git init -q
             git remote add origin "$REPO_URL"
             git fetch -q origin "$REFSPEC"
-            git reset -q "origin/$BRANCH"
+            pin_tested
+            git reset -q "$TESTED_SHA"
             echo "== Tracked files that differ on the host (replaced by origin/$BRANCH; copies are in the rollback tar):"
             git status --short | grep -v '^??' || echo "   (none)"
             git checkout -q -- .
-            git checkout -q -B "$BRANCH" "origin/$BRANCH"
+            git checkout -q -B "$BRANCH" "$TESTED_SHA"
           else
             echo "== Current release: $(git rev-parse --short HEAD)"
             if [ "$MODE" = "adopt" ]; then
@@ -399,9 +408,10 @@ jobs:
               git status --short | grep -v '^??' | head -40 || echo "   (none)"
             fi
             git fetch -q origin "$REFSPEC"
+            pin_tested
             $PHP artisan down --retry=30 || true
-            git reset --hard "origin/$BRANCH"
-            git checkout -q -B "$BRANCH" "origin/$BRANCH"
+            git reset --hard "$TESTED_SHA"
+            git checkout -q -B "$BRANCH" "$TESTED_SHA"
           fi
           echo "== Code: $(git rev-parse --short HEAD) ($BRANCH)"
 

@@ -11,6 +11,7 @@ use DOMDocument;
 use DOMXPath;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
 use Tests\Concerns\CreatesEhailFixtures;
 use Tests\TestCase;
@@ -238,7 +239,7 @@ class LandingTest extends TestCase
         $this->assertSame(0, $xpath->query('//nav[@aria-label="Dot ecosystem"]')->length, 'the in-content link list is gone');
 
         // A company member mid-ride whose switcher has no cached answer prints none, so the foot link keeps them from being stranded.
-        \Illuminate\Support\Facades\Http::preventStrayRequests();
+        Http::preventStrayRequests();
         $rider = $this->inCompany(User::factory()->withPersonalTeam()->create(), 'Kloof Street Studio');
         $rider->currentTeam->forceFill(['infodot_team_uuid' => '11111111-1111-4111-8111-111111111111'])->save();
         $driver = $this->makeApprovedDriver();

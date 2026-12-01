@@ -72,7 +72,6 @@ return [
         'alert_every_minutes' => (int) env('EHAIL_HEALTH_ALERT_EVERY_MINUTES', 30),
     ],
 
-
     // Request-driven fallback for background work (EA-2, docs/programme/EA_ENTERPRISE_AUDIT.md section 6).
     // When the host cron has not run schedule:run for scheduler_stale_seconds, a web request may, AFTER its
     // response has been sent, run ONE overdue safety or money task from the list below (each no more often than

@@ -6,6 +6,7 @@ use App\Domain\Earnings\Models\DriverEarning;
 use App\Domain\Fleet\FleetEarnings;
 use App\Domain\Ledger\Account;
 use App\Domain\Ledger\Ledger;
+use App\Domain\Payments\Seams\PayeeResolver;
 use App\Models\DriverProfile;
 use App\Models\Fleet;
 use App\Models\User;
@@ -112,7 +113,7 @@ class FleetEarningsTest extends TestCase
     public function test_the_fleet_payee_arrangement_routes_earnings_and_only_for_approved_fleets(): void
     {
         [$driver] = $this->driverInFleet('Payee Driver');
-        $resolver = app(\App\Domain\Payments\Seams\PayeeResolver::class);
+        $resolver = app(PayeeResolver::class);
 
         $this->assertSame('driver', $resolver->payeeFor($driver)['payee_type']);
         $this->fleet->update(['payee_mode' => 'fleet_owner']);

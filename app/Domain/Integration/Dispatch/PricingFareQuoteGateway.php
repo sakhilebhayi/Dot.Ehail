@@ -2,12 +2,12 @@
 
 namespace App\Domain\Integration\Dispatch;
 
+use App\Domain\Catalog\Models\RideCategory;
 use App\Domain\Dispatch\Contracts\FareQuoteGateway;
 use App\Domain\Dispatch\Data\LockedQuote;
 use App\Domain\Dispatch\Exceptions\DispatchRefused;
 use App\Domain\Geo\Routing\RideRoutePlanner;
 use App\Domain\Geo\Routing\RouteResult;
-use App\Domain\Catalog\Models\RideCategory;
 use App\Domain\Pricing\Contracts\EligibleSupplyCounter;
 use App\Domain\Pricing\Contracts\PricingRoutePlanner;
 use App\Domain\Pricing\Data\GeoPoint;

@@ -11,6 +11,7 @@ use DOMXPath;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Tests\Concerns\CreatesEhailFixtures;
 use Tests\Concerns\FleetFixtures;
@@ -108,7 +109,7 @@ class DashboardBuildTest extends TestCase
 
         $this->makeRide(['status' => 'searching']);
         $this->makeRide(['status' => 'requested']);
-        \Illuminate\Support\Facades\Cache::flush();
+        Cache::flush();
 
         $xpath = $this->xpath($this->actingAs($operator)->get(route('dashboard'))->assertOk());
         $rows = [];
@@ -207,7 +208,7 @@ class DashboardBuildTest extends TestCase
         Http::assertSentCount(1);
 
         // A trip in progress: the page is treated as live, cache only, no new request ever.
-        \Illuminate\Support\Facades\Cache::flush();
+        Cache::flush();
         $driver = $this->makeApprovedDriver();
         $this->makeRide(['status' => 'in_progress', 'driver_id' => $driver->id], $rider);
 

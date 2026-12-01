@@ -355,3 +355,56 @@ jobs:
           path: storage/a11y
           retention-days: 7
           if-no-files-found: ignore
+
+  quality:
+    # EA-7 (O-03, Q-04): style, static analysis and dependency advisories as release gates. Pint and the audits block;
+    # PHPStan blocks on anything not in phpstan-baseline.neon (the debt counted at EA-7), so new errors cannot land.
+    name: Quality (Pint, PHPStan, audits)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+          extensions: ${{ env.PHP_EXTENSIONS }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+
+      - name: Pint (whole tree)
+        run: vendor/bin/pint --test
+
+      - name: composer audit
+        run: composer audit --no-interaction
+
+      - name: npm audit (production dependencies, high and above)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G
+
+      - name: On failure, offer a baseline for review
+        if: failure()
+        run: |
+          vendor/bin/phpstan analyse --no-progress --memory-limit=2G --generate-baseline=phpstan-baseline.neon || true
+          wc -l phpstan-baseline.neon || true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: phpstan-baseline
+          path: phpstan-baseline.neon
+          if-no-files-found: ignore

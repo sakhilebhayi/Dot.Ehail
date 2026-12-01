@@ -7,10 +7,11 @@ use App\Domain\Safety\IncidentService;
 use App\Domain\Safety\Models\SafetyIncident;
 use App\Domain\Safety\Models\UserReport;
 use App\Domain\Safety\Sms\SmsGateway;
-use App\Models\Vehicle;
 use App\Http\Controllers\Controller;
 use App\Models\Ride;
+use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -61,7 +62,7 @@ class SafetyCentreController extends Controller
 
         if ($ride !== null && $ride->driver_id !== null) {
             $vehicle = $ride->vehicle_id ? Vehicle::query()->find($ride->vehicle_id) : null;
-            $driver = trim(\Illuminate\Support\Str::before((string) $ride->driver?->name, ' '));
+            $driver = trim(Str::before((string) $ride->driver?->name, ' '));
             $car = $vehicle ? trim("{$vehicle->color} {$vehicle->make} {$vehicle->model}").($vehicle->plate_number ? ', '.$vehicle->plate_number : '') : null;
             if ($car || $driver !== '') {
                 $parts[] = 'I am in '.($car ? 'a '.$car : 'the car').($driver !== '' ? ' with '.$driver : '').'.';

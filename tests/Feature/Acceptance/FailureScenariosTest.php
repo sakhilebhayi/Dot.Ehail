@@ -6,6 +6,7 @@ use App\Domain\Dispatch\Models\DriverAvailability;
 use App\Domain\Dispatch\Models\RideOffer;
 use App\Domain\Earnings\Models\DriverEarning;
 use App\Domain\Payments\Models\Payment;
+use App\Domain\Pricing\Contracts\EligibleSupplyCounter;
 use App\Domain\Pricing\Models\RideFare;
 use App\Domain\Rides\Models\RideEvent;
 use App\Domain\Verification\Models\VerificationDocument;
@@ -14,6 +15,7 @@ use App\Models\Ride;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\AcceptanceWorld;
+use Tests\Doubles\Pricing\FakeSupplyCounter;
 use Tests\TestCase;
 
 /**
@@ -78,7 +80,7 @@ class FailureScenariosTest extends TestCase
 
         // The counter saw a driver at the moment of the request, who was gone by the time dispatch looked (the race
         // the request gate cannot close): the ride searches and expires.
-        $this->app->instance(\App\Domain\Pricing\Contracts\EligibleSupplyCounter::class, new \Tests\Doubles\Pricing\FakeSupplyCounter(['economy' => 1, 'standard' => 1]));
+        $this->app->instance(EligibleSupplyCounter::class, new FakeSupplyCounter(['economy' => 1, 'standard' => 1]));
         $rideId = $this->requestRide($passenger, $quote['quote_id'])->assertCreated()->assertJsonPath('ride.status', 'searching')->json('ride.id');
         $this->assertSame(0, RideOffer::count());
 
