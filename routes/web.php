@@ -85,6 +85,16 @@ Route::get('/cookies', function () {
     ]);
 })->name('cookies');
 
+// EA-5 (U-07): RFC 9116. Served by the app as well as public/.well-known, whatever the host's docroot copies.
+Route::get('/.well-known/security.txt', fn () => response(file_get_contents(public_path('.well-known/security.txt')), 200, ['Content-Type' => 'text/plain; charset=utf-8', 'Cache-Control' => 'public, max-age=86400']))->name('security.txt');
+
+// EA-5 (U-05): the legal pages link here.
+Route::get('/contact', function () {
+    return view('contact', [
+        'contact' => Str::markdown(file_get_contents(resource_path('markdown/contact.md'))),
+    ]);
+})->name('contact');
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
@@ -103,6 +113,8 @@ Route::middleware([
     Route::post('/rides', [RideRequestController::class, 'store'])->middleware(['throttle:ehail-ride-request', 'ehail.payment-clear'])->name('rides.store');
     Route::get('/rides/available', [RideLifecycleController::class, 'available'])->name('rides.available');
     Route::get('/rides/{ride}', [RideController::class, 'show'])->name('rides.show');
+    // EA-5 (U-02): the link every notice carries; sends each person to their own Route Line ride page.
+    Route::get('/rides/{ride}/open', \App\Http\Controllers\Ehail\RideOpenController::class)->name('rides.open');
     Route::post('/rides/{ride}/accept', [RideLifecycleController::class, 'accept'])->middleware('throttle:ehail-ride-writes')->name('rides.accept');
     Route::patch('/rides/{ride}/advance', [RideLifecycleController::class, 'advance'])->middleware('throttle:ehail-ride-writes')->name('rides.advance');
     Route::post('/rides/{ride}/cancel', [RideLifecycleController::class, 'cancel'])->middleware('throttle:ehail-ride-writes')->name('rides.cancel');

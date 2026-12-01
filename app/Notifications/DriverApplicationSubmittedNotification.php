@@ -34,7 +34,7 @@ class DriverApplicationSubmittedNotification extends Notification
             // No identifying numbers here: notifications are stored in plaintext.
             'message' => "{$this->driverProfile->user?->name} applied to drive.",
             'driver_profile_id' => $this->driverProfile->id,
-            'url' => route('drivers.show', $this->driverProfile),
+            'url' => \Illuminate\Support\Facades\Route::has('fleet.drivers.show') ? route('fleet.drivers.show', $this->driverProfile->id) : route('drivers.show', $this->driverProfile),
         ];
     }
 }

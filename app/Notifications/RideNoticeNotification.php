@@ -47,7 +47,7 @@ class RideNoticeNotification extends Notification
      */
     public function toNotifyEvent(object $notifiable): ?array
     {
-        $url = app(NotifyClient::class)->pageUrl('rides.show', $this->ride);
+        $url = app(NotifyClient::class)->pageUrl('rides.open', $this->ride);
 
         return match ($this->type) {
             'ride_expired' => [
@@ -81,7 +81,7 @@ class RideNoticeNotification extends Notification
             'title' => $this->title,
             'message' => $this->message,
             'ride_id' => $this->ride->id,
-            'url' => route('rides.show', $this->ride),
+            'url' => route('rides.open', $this->ride),
         ];
     }
 }

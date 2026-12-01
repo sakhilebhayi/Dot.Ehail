@@ -37,7 +37,7 @@ class RidePaymentNotification extends Notification
             'title' => $this->title,
             'message' => $this->message,
             'ride_id' => $this->ride->id,
-            'url' => route('rides.show', $this->ride),
+            'url' => route('rides.open', $this->ride),
         ];
     }
 }

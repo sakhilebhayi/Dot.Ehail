@@ -248,7 +248,7 @@ final class Templates
 
     private function rideUrl(Ride $ride): ?string
     {
-        return Route::has('rides.show') ? route('rides.show', $ride, false) : null;
+        return Route::has('rides.open') ? route('rides.open', $ride, false) : null;
     }
 
     private function firstName(?User $user): string

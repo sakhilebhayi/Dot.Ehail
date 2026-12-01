@@ -1,0 +1,6 @@
+# Dot.Ehail vulnerability disclosure (RFC 9116)
+Contact: mailto:privacy@infodot.co.za
+Policy: https://infodot.co.za/security
+Expires: 2027-04-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ehail.infodot.co.za/.well-known/security.txt

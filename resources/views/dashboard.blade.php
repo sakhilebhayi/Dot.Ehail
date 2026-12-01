@@ -238,7 +238,7 @@
                         <dt>Passenger</dt><dd>{{ $riderName($selected) }}</dd>
                         <dt>Requested</dt><dd>{{ $selected->created_at->diffForHumans() }}</dd>
                     </dl>
-                    <p class="eh-dash__after"><x-eh.button :href="route('rides.show', $selected)" variant="secondary">Open this ride</x-eh.button></p>
+                    <p class="eh-dash__after"><x-eh.button :href="route('rides.open', $selected)" variant="secondary">Open this ride</x-eh.button></p>
                 </section>
             @endif
 
