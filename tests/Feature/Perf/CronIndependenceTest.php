@@ -91,6 +91,13 @@ class CronIndependenceTest extends TestCase
         $this->assertNull(app(RequestDrivenWork::class)->due(), 'the request ran the overdue sweep');
     }
 
+    public function test_the_health_alert_also_runs_while_the_cron_is_stale(): void
+    {
+        config(['ehail_perf.request_driven.tasks' => ['ehail:health --alert' => 3600]]);
+
+        $this->assertSame('ehail:health --alert', app(RequestDrivenWork::class)->runOnce());
+    }
+
     public function test_it_can_be_switched_off(): void
     {
         config(['ehail_perf.request_driven.enabled' => false]);

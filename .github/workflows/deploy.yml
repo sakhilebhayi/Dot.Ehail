@@ -668,14 +668,22 @@ jobs:
           if [ -x "$HOME/bin/dot-cron-runner" ] && grep -q '# dot-cron-runner' "$OLD"; then
             CMDS="$(grep -F -- "$MARK" "$NEW" | sed -E 's/^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ //; s/ *# dot-[a-z0-9-]*$//' || true)"
             mkdir -p "$HOME/.dot-cron.d"
+            # EA-8: the owner pauses an app through the Cron Runner workflow ("disable"), which renames its file to
+            # $KEY.cron.disabled. A deploy must not undo that: the fresh commands go into the .disabled file, so the
+            # app stays paused and "enable" later starts exactly this release's commands.
+            TARGET="$HOME/.dot-cron.d/$KEY.cron"
+            if [ -f "$HOME/.dot-cron.d/$KEY.cron.disabled" ] && [ ! -f "$TARGET" ]; then
+              TARGET="$HOME/.dot-cron.d/$KEY.cron.disabled"
+              echo "::warning::$KEY's cron is paused by the owner (Cron Runner: disable). It stays paused; this release's commands were written to $KEY.cron.disabled. Run the Cron Runner workflow with enable to resume."
+            fi
             if [ -n "$CMDS" ]; then
-              printf '%s\n' "$CMDS" > "$HOME/.dot-cron.d/$KEY.cron.tmp" && mv "$HOME/.dot-cron.d/$KEY.cron.tmp" "$HOME/.dot-cron.d/$KEY.cron"
+              printf '%s\n' "$CMDS" > "$TARGET.tmp" && mv "$TARGET.tmp" "$TARGET"
             else
-              rm -f "$HOME/.dot-cron.d/$KEY.cron"
+              rm -f "$TARGET"
             fi
             grep -v -F -- "$MARK" "$NEW" > "$NEW.t" || true; mv "$NEW.t" "$NEW"
             EXPECT_MINE=0
-            echo "== runner mode: $(printf '%s' "$CMDS" | grep -c . || true) command(s) written to ~/.dot-cron.d/$KEY.cron, none left in the crontab"
+            echo "== runner mode: $(printf '%s' "$CMDS" | grep -c . || true) command(s) written to ${TARGET#$HOME/}, none left in the crontab"
           fi
           crontab "$NEW"
           read_crontab "$CHK" || : > "$CHK"
