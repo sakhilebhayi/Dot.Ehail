@@ -1,0 +1,143 @@
+name: Mail Config
+
+# Ported from Dot.Files and Dot.Design (owner, 2026-12-01: "copy InfoDot's mail settings to Ehail"): Dot.Ehail sends mail
+# with the same settings InfoDot uses. The host had MAIL_MAILER=log, so no email reached anyone, SOS alerts to trusted contacts included.
+# Nothing runs until the owner dispatches it; `copy` changes the host .env and needs the owner's go-ahead. Fixed modes only, never a
+# general remote shell, and no value is ever printed (the repository and its logs are public):
+#
+#   status  which MAIL_* names are set in the Dot.Ehail .env, and the mailer and sender in force (names, never secrets)
+#   copy    copy InfoDot's MAIL_MAILER/SCHEME/HOST/PORT/USERNAME/PASSWORD/ENCRYPTION/FROM_ADDRESS lines, on the host,
+#           into the Dot.Ehail .env (previous copy kept as .env.bak-mail, mode 600), set MAIL_FROM_NAME="Dot.Ehail",
+#           then rebuild the config cache. The values go from file to file on the host and never leave it.
+#   test    send one short test email to the address in the MAIL_TEST_TO repository secret (masked in the logs) or,
+#           when that secret is not set, to each platform-operator account; reports sent or failed, counts only
+#
+# InfoDot's folder is found the way InfoDot's own tools/apply-secrets.sh finds it: the single Laravel app under
+# ~/infodot.<domain> (or ~/public_html).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'status, copy or test'
+        required: true
+        default: status
+
+concurrency:
+  group: ehail-production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mail:
+    name: Mail config (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check the mode
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$MODE" in status|copy|test) ;; *) echo "::error::mode must be status, copy or test"; exit 1 ;; esac
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Locate the app on the host
+        # DEPLOY_PATH is optional. Without it the app is found as the single
+        # `artisan` within two levels of the docroot ~/<DEPLOY_HOST>; zero or
+        # several is an error, not a guess.
+        run: |
+          APP="${{ secrets.DEPLOY_PATH }}"
+          if [ -z "$APP" ]; then
+            APP="$(ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+                "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+                SITE="${{ secrets.DEPLOY_HOST }}" \
+                'bash -s' <<'FIND'
+          set -euo pipefail
+          D="$HOME/$SITE"
+          A="$(find "$D" -maxdepth 2 -name artisan -type f -exec dirname {} \; | sort -u)"
+          if [ "$(printf '%s\n' "$A" | grep -c .)" != 1 ]; then
+            echo "expected exactly one Laravel app under the docroot, found: ${A:-none}" >&2
+            exit 1
+          fi
+          printf '%s\n' "$A"
+          FIND
+            )"
+          fi
+          echo "APP_PATH=$APP" >> "$GITHUB_ENV"
+          echo "App directory: ${APP#/home/}"
+
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode }}
+          MAIL_TEST_TO: ${{ secrets.MAIL_TEST_TO }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+              "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+              DEPLOY_PATH="$APP_PATH" MODE="$MODE" MAIL_TEST_TO="$(printf '%q' "$MAIL_TEST_TO")" \
+              'bash -s' <<'MAIL'
+          set -euo pipefail
+          PHP=php
+          cd "$DEPLOY_PATH"
+          [ -f .env ] || { echo "::error::the Dot.Ehail .env is missing"; exit 1; }
+          NAMES="MAIL_MAILER MAIL_SCHEME MAIL_HOST MAIL_PORT MAIL_USERNAME MAIL_PASSWORD MAIL_ENCRYPTION MAIL_FROM_ADDRESS"
+
+          report() {
+            for N in $NAMES MAIL_FROM_NAME; do
+              if grep -q "^$N=" .env; then echo "  $N: set"; else echo "  $N: not set"; fi
+            done
+            INFO="$($PHP artisan tinker --execute 'echo config("mail.default")."|".config("mail.from.address");' 2>/dev/null | tail -1 || true)"
+            echo "== in force: mailer=${INFO%%|*} sender domain=${INFO#*@}"
+          }
+
+          case "$MODE" in
+            status)
+              report ;;
+
+            copy)
+              D="$HOME/infodot.infodot.co.za"; [ -d "$D" ] || D="$HOME/public_html"
+              SRC="$(find "$D" -maxdepth 2 -name artisan -type f -exec dirname {} \; | sort -u)"
+              [ "$(printf '%s\n' "$SRC" | grep -c .)" = 1 ] || { echo "::error::expected exactly one InfoDot app under $D"; exit 1; }
+              [ -f "$SRC/.env" ] || { echo "::error::InfoDot's .env was not found"; exit 1; }
+              [ "$(cd "$SRC" && pwd -P)" != "$(pwd -P)" ] || { echo "::error::the InfoDot folder resolved to Dot.Ehail itself"; exit 1; }
+              grep -q '^MAIL_HOST=' "$SRC/.env" || { echo "::error::InfoDot's .env has no MAIL_HOST; nothing copied"; exit 1; }
+
+              cp .env .env.bak-mail; chmod 600 .env.bak-mail
+              n=0
+              for N in $NAMES; do
+                LINE="$(grep -m1 "^$N=" "$SRC/.env" || true)"
+                grep -v "^$N=" .env > .env.tmp || true
+                if [ -n "$LINE" ]; then printf '%s\n' "$LINE" >> .env.tmp; n=$((n+1)); echo "  $N: copied"; else echo "  $N: not set in InfoDot, removed here"; fi
+                mv .env.tmp .env
+              done
+              grep -v '^MAIL_FROM_NAME=' .env > .env.tmp || true; printf 'MAIL_FROM_NAME="Dot.Ehail"\n' >> .env.tmp; mv .env.tmp .env
+              chmod 600 .env
+              echo "== $n setting(s) copied from InfoDot; MAIL_FROM_NAME set to Dot.Ehail; previous .env kept as .env.bak-mail"
+              $PHP artisan config:cache > /dev/null && echo "== config cache rebuilt"
+              report ;;
+
+            test)
+              $PHP artisan tinker --execute '
+                // The secret may hold a display name, quotes or spaces ("Name <you@example.com>"): take the address in it.
+                $to = preg_match("/[^\\s<>\"\x27,;]+@[^\\s<>\"\x27,;]+/", (string) getenv("MAIL_TEST_TO"), $found) ? $found[0] : trim((string) getenv("MAIL_TEST_TO"));
+                $targets = filter_var($to, FILTER_VALIDATE_EMAIL) ? [$to] : App\Models\User::where("is_platform_operator", true)->whereNotNull("email")->pluck("email")->all();
+                echo "recipients: ".count($targets)." (".(filter_var($to, FILTER_VALIDATE_EMAIL) ? "MAIL_TEST_TO secret" : ($to !== "" ? "MAIL_TEST_TO is not a valid address; operator accounts" : "operator accounts")).")\n";
+                $sent = 0; $failed = 0;
+                foreach ($targets as $address) {
+                    try {
+                        Illuminate\Support\Facades\Mail::raw("This is a one-off test from Dot.Ehail production, sent with the mail settings it now shares with InfoDot. No action is needed.", function ($m) use ($address) { $m->to($address)->subject("Dot.Ehail mail test"); });
+                        $sent++;
+                    } catch (Throwable $e) {
+                        $failed++; echo "failed: ".class_basename($e)."\n";
+                    }
+                }
+                echo "sent: $sent failed: $failed\n";' 2>/dev/null | grep -E '^(recipients|sent|failed):' ;;
+          esac
+          MAIL
