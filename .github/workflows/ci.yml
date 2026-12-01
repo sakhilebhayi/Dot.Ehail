@@ -294,6 +294,11 @@ jobs:
     needs: js
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Job level: the sweep also runs PHP helpers (scripts/dev/a11y/ids.php) that must see the same database.
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ${{ github.workspace }}/database/a11y.sqlite
+      EHAIL_REQUEST_DRIVEN_WORK: "false"
     steps:
       - uses: actions/checkout@v4
 
@@ -323,19 +328,12 @@ jobs:
           path: public/build
 
       - name: Database and fixtures
-        env:
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ${{ github.workspace }}/database/a11y.sqlite
         run: |
           touch database/a11y.sqlite
           php artisan migrate --force --no-interaction
           php scripts/dev/a11y/fixtures.php
 
       - name: Serve
-        env:
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ${{ github.workspace }}/database/a11y.sqlite
-          EHAIL_REQUEST_DRIVEN_WORK: "false"
         run: |
           sh scripts/dev/a11y/serve.sh > storage/logs/a11y-serve.log 2>&1 &
           for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8623/up && exit 0; sleep 1; done
