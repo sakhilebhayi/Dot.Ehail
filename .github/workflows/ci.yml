@@ -236,7 +236,7 @@ jobs:
         run: node scripts/ops/check-vite-manifest.mjs
 
       - name: Keep the build for the smoke job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vite-build
           path: public/build
@@ -349,7 +349,7 @@ jobs:
 
       - name: Keep the report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: a11y-report
           path: storage/a11y
@@ -402,7 +402,7 @@ jobs:
           vendor/bin/phpstan analyse --no-progress --memory-limit=2G --generate-baseline=phpstan-baseline.neon || true
           wc -l phpstan-baseline.neon || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: phpstan-baseline
