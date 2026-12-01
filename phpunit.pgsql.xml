@@ -40,5 +40,7 @@
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
             <env name="ALLOW_REGISTRATION" value="true"/>
+            <env name="EHAIL_REQUEST_DRIVEN_WORK" value="false"/>
+        <env name="EHAIL_SCHEDULE_REQUIRE_SCHEDULER" value="false"/>
     </php>
 </phpunit>

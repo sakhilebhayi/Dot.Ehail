@@ -26,10 +26,13 @@ use App\Models\Ride;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Services\Ehail\InvalidRideTransition;
+use Illuminate\Database\ConcurrencyErrorDetector;
+use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
@@ -92,7 +95,17 @@ class Dispatcher
             return;
         }
 
-        $this->tickDue((int) config('ehail_dispatch.poll.global_tick_batch'));
+        // The global tick is opportunistic work on someone else's poll: a SQLite "database is locked" here must
+        // not turn that poll into a 500 (F-03). The next poll or the scheduler picks the rides up again.
+        try {
+            $this->tickDue((int) config('ehail_dispatch.poll.global_tick_batch'));
+        } catch (QueryException $e) {
+            if (! app(ConcurrencyErrorDetector::class)->causedByConcurrencyError($e)) {
+                throw $e;
+            }
+
+            Log::info('Global dispatch tick skipped: the database was busy.');
+        }
     }
 
     /**

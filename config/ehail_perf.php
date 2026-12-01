@@ -72,4 +72,32 @@ return [
         'alert_every_minutes' => (int) env('EHAIL_HEALTH_ALERT_EVERY_MINUTES', 30),
     ],
 
+
+    // Request-driven fallback for background work (EA-2, docs/programme/EA_ENTERPRISE_AUDIT.md section 6).
+    // When the host cron has not run schedule:run for scheduler_stale_seconds, a web request may, AFTER its
+    // response has been sent, run ONE overdue safety or money task from the list below (each no more often than
+    // its interval) or drain a few queued jobs. Bounded: one task per request, one runner at a time, a time cap.
+    // It never replaces the cron; switch it off with EHAIL_REQUEST_DRIVEN_WORK=false.
+    'request_driven' => [
+        'enabled' => (bool) env('EHAIL_REQUEST_DRIVEN_WORK', true),
+        'scheduler_stale_seconds' => (int) env('EHAIL_SCHEDULER_STALE_SECONDS', 180),
+        'queue_worker_stale_seconds' => (int) env('EHAIL_QUEUE_WORKER_STALE_SECONDS', 300),
+        'queue_drain_every_seconds' => 30,
+        'queue_drain_max_jobs' => 10,
+        'queue_drain_max_seconds' => 20,
+        // command => minimum seconds between runs. Safety and money first; reports, statements, payouts,
+        // incentives and analytics are left to the real cron on purpose.
+        'tasks' => [
+            'ehail:safety-sweep' => 60,
+            'ehail:dispatch-tick' => 60,
+            'ehail:comms-deliver' => 60,
+            'money:sweep' => 120,
+            'ehail:settlement-sweep' => 300,
+            'ehail:expire-rides' => 300,
+            'business:sweep' => 300,
+            'ehail:verification-expiry' => 21600,
+            'ehail:geo-purge' => 86400,
+            'ehail:privacy-purge' => 86400,
+        ],
+    ],
 ];

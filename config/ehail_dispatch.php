@@ -97,6 +97,8 @@ return [
         // Earliest and latest a ride may be booked ahead.
         'min_lead_minutes' => (int) env('EHAIL_SCHEDULE_MIN_LEAD_MINUTES', 30),
         'max_lead_days' => (int) env('EHAIL_SCHEDULE_MAX_LEAD_DAYS', 30),
+        // Refuse booking ahead while the host cron (schedule:run) is not running: nothing would serve the ride (EA-2).
+        'require_scheduler' => (bool) env('EHAIL_SCHEDULE_REQUIRE_SCHEDULER', true),
         // Dispatch starts this long before the pickup time.
         'allocation_lead_minutes' => (int) env('EHAIL_SCHEDULE_ALLOCATION_LEAD_MINUTES', 15),
         // Reminder event this long before pickup.

@@ -38,6 +38,10 @@ class MoneySweep extends Command
         $retried = $charges->retryDue(fn ($ride, $failed) => $routes->retryMethod($ride, $failed));
 
         $webhooks = 0;
+        // A worker that died mid-event leaves it "processing" for ever (F-04): after 15 minutes it is
+        // handed back as failed so the line below picks it up again (the processor is idempotent).
+        WebhookEvent::where('status', 'processing')->where('updated_at', '<=', now()->subMinutes(15))
+            ->update(['status' => 'failed', 'outcome' => 'reclaimed: processing stalled', 'updated_at' => now()->subMinutes(2)]);
         WebhookEvent::whereIn('status', ['received', 'failed'])->where('attempts', '<', 5)->where('updated_at', '<=', now()->subMinute())->orderBy('id')->limit(50)->get()
             ->each(function (WebhookEvent $e) use (&$webhooks) {
                 try {

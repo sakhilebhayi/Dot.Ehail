@@ -63,7 +63,7 @@ class RouteAuthorizationMapTest extends TestCase
         't/{token}' => 'trip share (256-bit token)', 't/{token}/status' => 'trip share (256-bit token)',
         'safety/contact/confirm/{token}' => 'trusted-contact answer (token)', 'safety/contact/decline/{token}' => 'trusted-contact answer (token)',
         'safety/contact/stop/{contact}' => 'signed URL (ValidateSignature)', 'csp-report' => 'browser reports', 'webhooks/paystack' => 'HMAC-signed',
-        'up' => 'health', 'up/realtime' => 'health (ok|degraded only)', 'auth/ecosystem' => 'InfoDot SSO (origin-checked, single-use token)',
+        'up' => 'health', 'up/realtime' => 'health (ok|degraded only)', 'up/ready' => 'readiness for an outside monitor (check states only, EA-2)', 'auth/ecosystem' => 'InfoDot SSO (origin-checked, single-use token)',
         'broadcasting/auth' => 'channel callbacks decide (BroadcastChannelAuthorizationTest)', 'api/user' => 'sanctum-authenticated',
         'manifest.webmanifest' => 'static', 'offline' => 'static',
         // R-54: the shared sign-in package (packages/dot-sso-client) and the public-page sign-in entry. Every sso/* route answers 404 while DOTSSO_ENABLED is false.

@@ -70,7 +70,16 @@ final class QuoteBinder
                 throw new QuoteRejected('promotion_unavailable');
             }
 
-            $quote->forceFill(['consumed_at' => now(), 'ride_id' => $ride->id])->save();
+            // Compare-and-swap, not a plain save: SQLite ignores lockForUpdate, so only the write that still sees
+            // consumed_at null wins and a racing second booking on the same quote is refused (F-06).
+            $consumed = FareQuote::query()->whereKey($quote->id)->whereNull('consumed_at')
+                ->update(['consumed_at' => now(), 'ride_id' => $ride->id, 'updated_at' => now()]);
+
+            if ($consumed !== 1) {
+                throw new QuoteRejected('already_used');
+            }
+
+            $quote->forceFill(['consumed_at' => now(), 'ride_id' => $ride->id])->syncOriginal();
 
             $fare = RideFare::query()->create([
                 'ride_id' => $ride->id,
