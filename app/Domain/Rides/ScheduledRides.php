@@ -5,6 +5,7 @@ namespace App\Domain\Rides;
 use App\Domain\Dispatch\Contracts\FareQuoteGateway;
 use App\Domain\Dispatch\Dispatcher;
 use App\Domain\Dispatch\Exceptions\DispatchRefused;
+use App\Domain\Health\SchedulerHeartbeat;
 use App\Domain\Rides\Events\ScheduledRideReminderDue;
 use App\Domain\Rides\Events\ScheduledRideRequoteRequired;
 use App\Enums\RideActor;
@@ -46,6 +47,13 @@ class ScheduledRides
         $cfg = config('ehail_dispatch.scheduled');
         $earliest = now()->addMinutes((int) $cfg['min_lead_minutes']);
         $latest = now()->addDays((int) $cfg['max_lead_days']);
+
+        // A scheduled ride is only ever reminded, dispatched or expired by the per-minute scheduler. While the
+        // host cron is off nothing would serve it, so booking ahead is refused honestly (EA-2, F-01).
+        if ((bool) ($cfg['require_scheduler'] ?? true) && ! SchedulerHeartbeat::alive()) {
+            throw new DispatchRefused('scheduling_paused',
+                'Booking ahead is paused right now. You can still book a ride for now.', 503);
+        }
 
         if ($at->lt($earliest) || $at->gt($latest)) {
             throw new DispatchRefused('schedule_out_of_range', sprintf(

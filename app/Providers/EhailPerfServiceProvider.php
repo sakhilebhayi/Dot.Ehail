@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Domain\Health\Console\HealthCommand;
 use App\Domain\Health\HealthReport;
+use App\Domain\Health\RequestDrivenWork;
 use App\Domain\Perf\DatabaseOutage;
 use App\Domain\Perf\LazyTouchDatabaseSessionHandler;
 use App\Domain\Perf\LeanPollResponses;
@@ -16,6 +17,7 @@ use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
@@ -69,6 +71,14 @@ class EhailPerfServiceProvider extends ServiceProvider
 
             if ($key !== null && $event->exitCode === 0) {
                 rescue(fn () => Cache::forever($key, now()->getTimestamp()), report: false);
+            }
+        });
+
+        // The queue worker's own heartbeat (a cron line on cPanel), not written by the request-driven fallback,
+        // so RequestDrivenWork and /up/ready can tell whether a real worker is running (EA-2).
+        Queue::looping(function (): void {
+            if (! RequestDrivenWork::isRunning()) {
+                rescue(fn () => Cache::put(RequestDrivenWork::QUEUE_HEARTBEAT_KEY, now()->getTimestamp(), now()->addDay()), report: false);
             }
         });
 

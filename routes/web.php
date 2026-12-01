@@ -18,6 +18,7 @@ use App\Http\Controllers\Ehail\RidePaymentController;
 use App\Http\Controllers\Ehail\RideRatingController;
 use App\Http\Controllers\Ehail\RideRequestController;
 use App\Http\Controllers\Ehail\VehicleController;
+use App\Http\Controllers\ReadinessController;
 use App\Http\Controllers\RealtimeHealthController;
 use App\Http\Middleware\EnsureCompanyEntitled;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -59,6 +60,8 @@ Route::post('/csp-report', CspReportController::class)
 // Real-time infrastructure health check -- unauthenticated like Laravel's
 // own /up, for uptime monitors/load balancers.
 Route::get('/up/realtime', [RealtimeHealthController::class, 'check'])->name('health.realtime');
+// EA-2: for an outside uptime monitor. 503 when the database, the host cron or the queue worker has stopped.
+Route::get('/up/ready', ReadinessController::class)->middleware('throttle:60,1')->name('health.ready');
 
 // Paystack calls this server to server: no session, no CSRF token (excluded in bootstrap/app.php),
 // authenticated by the signature header alone. Throttled so a flood of forgeries stays cheap.

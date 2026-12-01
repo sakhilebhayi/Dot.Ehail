@@ -8,6 +8,7 @@ use App\Domain\Geo\Geocoding\Geocoder;
 use App\Domain\Geo\Models\ServiceArea;
 use App\Domain\Geo\Models\Zone;
 use App\Domain\Geo\Routing\RoutePlanner;
+use App\Domain\Payments\OperatorIdentity;
 use App\Domain\Pricing\Models\CommissionPlan;
 use App\Domain\Pricing\Models\PricingRuleSet;
 use App\Domain\Safety\Sms\SmsGateway;
@@ -704,8 +705,8 @@ class EhailPreflight extends Command
                 'Schedule',
                 'Cron seen',
                 $seen === null
-                    ? 'storage/logs/cron-scheduler.log does not exist yet. Without the every-minute scheduler, offers only move on while someone polls, rides never expire and payments are never retried. deploy.yml installs the line after this check (expected on a first deploy).'
-                    : 'the scheduler log is '.intdiv($seen, 60).' min old: the cron line is not running (offers stall, rides never expire).',
+                    ? 'storage/logs/cron-scheduler.log does not exist yet. Without the every-minute scheduler and the queue line: scheduled rides are never dispatched, SOS incidents never escalate, completed rides are not settled and stuck trips are never flagged; on-demand offers move only while someone polls, and the request-driven fallback (EHAIL_REQUEST_DRIVEN_WORK) covers safety and money only while there is traffic. deploy.yml installs the lines after this check (expected on a first deploy).'
+                    : 'the scheduler log is '.intdiv($seen, 60).' min old: the cron line is not running (scheduled rides, SOS escalation, settlement and retention depend on it; /up/ready reports it).',
             );
         }
     }
@@ -996,7 +997,7 @@ class EhailPreflight extends Command
     /** Operator identity on receipts and statements (D-1905): never invented, so ops must see what is missing. */
     private function operatorIdentity(): void
     {
-        $missing = \App\Domain\Payments\OperatorIdentity::missing();
+        $missing = OperatorIdentity::missing();
 
         $this->add(
             $missing === [] ? self::PASS : self::WARN,
