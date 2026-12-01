@@ -117,6 +117,25 @@ class IncidentTest extends TestCase
         $this->assertSame('Failed', $failed['status_text']);
     }
 
+    public function test_a_failed_sos_email_to_a_contact_is_retried_by_the_safety_sweep(): void
+    {
+        // EA-8 (C-01): a brief SMTP outage used to leave the contact's alert failed for good.
+        $this->makeOperator();
+        // A real SMTP failure: nothing listens on port 1.
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => '127.0.0.1', 'mail.mailers.smtp.port' => 1, 'mail.mailers.smtp.timeout' => 1]);
+        [$ride, $passenger] = $this->makeActiveRide();
+        $this->confirmedContact($passenger, 'retry@example.com');
+        $incident = app(IncidentService::class)->raise($ride, $passenger, IncidentKind::Sos)['incident'];
+        $this->assertSame('failed', $this->outcomes($incident)['Email to Sipho (r***@example.com)']);
+
+        Mail::fake();
+        $this->travel(3)->minutes();
+        $this->artisan('ehail:safety-sweep')->assertSuccessful();
+
+        Mail::assertSent(SosAlertMail::class, fn (SosAlertMail $m) => $m->hasTo('retry@example.com'));
+        $this->assertSame('sent', $this->outcomes($incident->fresh())['Email to Sipho (r***@example.com)'], 'the same row records the retry');
+    }
+
     public function test_opted_out_and_unconfirmed_contacts_are_never_alerted(): void
     {
         Mail::fake();

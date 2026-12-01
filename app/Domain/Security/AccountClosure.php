@@ -117,6 +117,9 @@ class AccountClosure
                 'two_factor_confirmed_at' => null,
                 'email_verified_at' => null,
                 'profile_photo_path' => null,
+                // EA-8 (S-H1): sever the InfoDot link. Left in place, the next InfoDot sign-in found this tombstone by
+                // its uuid, signed it in and copied the real name and email back onto the anonymised history.
+                'infodot_user_uuid' => null,
                 'closed_at' => now(),
             ])->save();
 

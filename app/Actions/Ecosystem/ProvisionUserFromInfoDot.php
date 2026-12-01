@@ -41,11 +41,12 @@ class ProvisionUserFromInfoDot
         $uuid = trim((string) ($identity['user']['uuid'] ?? '')) ?: null;
         $name = trim((string) ($identity['user']['name'] ?? '')) ?: Str::before($email, '@');
 
-        if ($uuid !== null && ($linked = User::query()->where('infodot_user_uuid', $uuid)->first())) {
+        // A closed account is never signed in again (EA-8, S-H1): the person gets a new, empty account instead.
+        if ($uuid !== null && ($linked = User::query()->where('infodot_user_uuid', $uuid)->whereNull('closed_at')->first())) {
             return $linked;
         }
 
-        $user = User::query()->whereRaw('lower(email) = ?', [$email])->first();
+        $user = User::query()->whereRaw('lower(email) = ?', [$email])->whereNull('closed_at')->first();
 
         if ($user) {
             if ($user->infodot_user_uuid !== null && ($uuid === null || ! hash_equals($user->infodot_user_uuid, $uuid))) {
