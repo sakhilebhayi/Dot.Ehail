@@ -78,8 +78,25 @@ export async function setTheme(page, theme) {
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 export const IMPACT = { critical: 4, serious: 3, moderate: 2, minor: 1 };
 
+/**
+ * Known findings in files this repository does not own, each with where it is fixed. Only the named rule on the named
+ * element is set aside; every other rule still runs on it.
+ *   - label-content-name-mismatch on the shared Dot UI account button (.dh-account__btn): its aria-label "Account
+ *     menu: <name>" does not contain the visible initials (WCAG 2.5.3). The component and header are drift-guarded
+ *     copies of dot-ui (DotUiDriftTest), so the fix belongs upstream in dot-ui; EA-5 records it for the owner.
+ */
+const UPSTREAM = [{ rule: 'label-content-name-mismatch', target: '.dh-account__btn' }];
+
 /** axe-core on the settled page. Map tiles are the provider's picture, not the interface; everything else is judged. */
 export async function axe(page) {
+    const found = await axeRaw(page);
+
+    return found
+        .map((v) => ({ ...v, sample: v.sample.filter((n) => !UPSTREAM.some((u) => u.rule === v.id && n.target.includes(u.target))) }))
+        .filter((v) => v.sample.length > 0 || v.nodes > 4);
+}
+
+async function axeRaw(page) {
     await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 2500))]));
     if (!(await page.evaluate(() => typeof window.axe === 'object'))) await page.evaluate(AXE);
     return page.evaluate(async (tags) => {
