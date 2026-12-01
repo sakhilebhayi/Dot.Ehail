@@ -5,11 +5,15 @@ namespace App\Domain\Business\Notifications;
 use App\Domain\Business\BusinessClock;
 use App\Domain\Business\Models\BusinessApproval;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Tells the requester the approver's answer. */
-class ApprovalDecidedNotification extends Notification
+/** Tells the requester the approver's answer. *
+ * EA-3 (E-05/E-08): queued, so an SMTP failure is retried and recorded in failed_jobs instead of
+ * turning the request that caused it into a 500 after its database write.
+ */
+class ApprovalDecidedNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 

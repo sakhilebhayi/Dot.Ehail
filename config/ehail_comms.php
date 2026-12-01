@@ -37,7 +37,7 @@ return [
         ],
         'driver_account' => [
             'label' => 'Documents and verification',
-            'description' => 'Document reviews, and documents about to expire or expired.',
+            'description' => 'Your application, suspensions and appeals, document reviews, and documents about to expire or expired.',
             'channels' => ['push', 'email'],
             'defaults' => ['push' => true, 'email' => true],
         ],
@@ -121,6 +121,12 @@ return [
         'verification_document_expiring' => 'driver_account',
         'verification_document_expired' => 'driver_account',
         'driver_application_submitted' => 'fleet_admin',
+        // EA-3 (E-02, E-03): decisions about a driver's own account.
+        'driver_application_decided' => 'driver_account',
+        'driver_suspension_suspended' => 'driver_account',
+        'driver_suspension_lifted' => 'driver_account',
+        'driver_suspension_appeal_upheld' => 'driver_account',
+        'driver_suspension_appeal_rejected' => 'driver_account',
         'safety_incident_alert' => 'safety',
         'safety_incident_acknowledged' => 'safety',
         'safety_incident_resolved' => 'safety',
@@ -146,6 +152,7 @@ return [
     // Notify owns email for events in its catalogue). Source notifications declare it themselves
     // through toNotifyEvent().
     'notify_handled_types' => [
+        'driver_application_decided' => 'driver.application_decided',
         'driver_assigned' => 'ride.accepted',
         'scheduled_driver_confirmed' => 'ride.accepted',
     ],

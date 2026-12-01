@@ -2,6 +2,8 @@
 
 namespace App\Domain\Fleet;
 
+use App\Domain\Comms\NotificationRouter;
+use App\Domain\Comms\Templates;
 use App\Domain\Fleet\Exceptions\FleetActionRefused;
 use App\Models\AuditLog;
 use App\Models\DriverProfile;
@@ -68,6 +70,11 @@ final class DriverApplications
         });
 
         app(EhailNotifyEvents::class)->driverApplicationDecided($profile, $outcome);
+
+        // The driver's own in-app notice (and push/email per their settings): never told before EA-3 (E-02).
+        if ($message = app(Templates::class)->driverApplicationDecided($profile, $outcome)) {
+            app(NotificationRouter::class)->send($message);
+        }
 
         return $profile;
     }

@@ -34,7 +34,8 @@ class InviteTeamMember implements InvitesTeamMembers
             'role' => $role,
         ]);
 
-        Mail::to($email)->send(new TeamInvitation($invitation));
+        // Queued (EA-3, E-05): an SMTP failure no longer 500s after the invitation row exists.
+        Mail::to($email)->queue(new TeamInvitation($invitation));
     }
 
     /**

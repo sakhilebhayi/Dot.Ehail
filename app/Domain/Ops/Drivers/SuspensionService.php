@@ -2,6 +2,8 @@
 
 namespace App\Domain\Ops\Drivers;
 
+use App\Domain\Comms\NotificationRouter;
+use App\Domain\Comms\Templates;
 use App\Domain\Dispatch\AvailabilityService;
 use App\Domain\Dispatch\Models\DriverAvailability;
 use App\Domain\Ops\Audit\OpsAudit;
@@ -85,10 +87,12 @@ class SuspensionService
             'on_trip' => $row?->state === DriverAvailability::ON_TRIP,
         ]);
 
+        $this->tell($suspension, 'suspended');
+
         return $suspension;
     }
 
-    public function lift(User $operator, DriverSuspension $suspension, string $note): DriverSuspension
+    public function lift(User $operator, DriverSuspension $suspension, string $note, bool $tellDriver = true): DriverSuspension
     {
         if (! $suspension->isActive()) {
             throw ValidationException::withMessages(['suspension' => 'This suspension has already ended.']);
@@ -104,6 +108,10 @@ class SuspensionService
         });
 
         $this->audit->action('ops.driver_reinstated', $operator, $suspension, ['driver_id' => $suspension->user_id]);
+
+        if ($tellDriver) {
+            $this->tell($suspension, 'lifted');
+        }
 
         return $suspension->refresh();
     }
@@ -143,9 +151,22 @@ class SuspensionService
         $this->audit->action('ops.suspension_appeal_decided', $operator, $suspension, ['decision' => $decision]);
 
         if ($decision === 'upheld') {
-            $this->lift($operator, $suspension, 'Appeal upheld: '.$note);
+            $this->lift($operator, $suspension, 'Appeal upheld: '.$note, tellDriver: false);
         }
 
+        $this->tell($suspension, 'appeal_'.$decision);
+
         return $suspension->refresh();
+    }
+
+    /**
+     * The driver is told about every decision on their account (EA-3, E-03): in the app, and by push or email per
+     * their settings. Never throws into the operator's action.
+     */
+    private function tell(DriverSuspension $suspension, string $what): void
+    {
+        if ($message = app(Templates::class)->driverSuspension($suspension, $what)) {
+            app(NotificationRouter::class)->send($message);
+        }
     }
 }
