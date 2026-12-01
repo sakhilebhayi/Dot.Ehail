@@ -1,0 +1,2965 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Actions\\Jetstream\\CreateTeam\:\:create\(\) should return App\\Models\\Team but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Jetstream/CreateTeam.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Team\)\: void given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Actions/Jetstream/DeleteUser.php
+
+		-
+			message: '#^Parameter \#1 \$invitation of class Laravel\\Jetstream\\Mail\\TeamInvitation constructor expects Laravel\\Jetstream\\TeamInvitation, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Jetstream/InviteTeamMember.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Jetstream/RemoveTeamMember.php
+
+		-
+			message: '#^Comparison operation "\>\=" between int\<80300, 80599\> and 80300 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
+			path: app/Console/Commands/EhailPreflight.php
+
+		-
+			message: '#^Parameter \#1 \$driver of method App\\Domain\\Fleet\\FleetAwareDriverEligibility\:\:canGoOnline\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/EhailPreflight.php
+
+		-
+			message: '#^Parameter \#2 \$vehicle of method App\\Domain\\Fleet\\FleetAwareDriverEligibility\:\:canGoOnline\(\) expects App\\Models\\Vehicle, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/EhailPreflight.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$department_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Approvals.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Business/Approvals.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Approvals.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/Approvals.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>approval_window_minutes" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/Approvals.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>email" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Business/Approvals.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Domain/Business/BusinessAccounts.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/BusinessAccounts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$cost_centre\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$currency\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\PolicyEvaluator\:\:accountRefusals\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Business\\Models\\BusinessMember\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Parameter \$account of class App\\Domain\\Business\\Data\\TripRequest constructor expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Parameter \$department of class App\\Domain\\Business\\Data\\TripRequest constructor expects App\\Domain\\Business\\Models\\BusinessDepartment\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Business/BusinessBookings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$billing_email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$billing_mode\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$cardMethod\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$grace_days\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Cannot call method copy\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Comparison operation "\<\=" between int\<1, max\> and 0 is always false\.$#'
+			identifier: smallerOrEqual.alwaysFalse
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\BusinessAccounts\:\:suspend\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\Collections\:\:cardProblem\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\Collections\:\:settleStatements\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Business/Collections.php
+
+		-
+			message: '#^Method App\\Domain\\Business\\Models\\BusinessAccount\:\:defaultPolicy\(\) should return App\\Domain\\Business\\Models\\BusinessPolicy\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Business/Models/BusinessAccount.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/Models/BusinessApproval.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Business/Models/BusinessApproval.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/Models/BusinessApproval.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Models/BusinessMember.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:defaultPolicy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/Models/BusinessMember.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/Models/BusinessMember.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/Models/BusinessTrip.php
+
+		-
+			message: '#^Cannot call method setTimezone\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/Notifications/ApprovalDecidedNotification.php
+
+		-
+			message: '#^Cannot call method setTimezone\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/Notifications/ApprovalRequestedNotification.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Domain/Business/Notifications/MemberInvitedNotification.php
+
+		-
+			message: '#^Cannot call method copy\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Business/Notifications/MemberInvitedNotification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$grace_days\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Notifications/StatementIssuedNotification.php
+
+		-
+			message: '#^Cannot call method copy\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Business/Notifications/StatementIssuedNotification.php
+
+		-
+			message: '#^Offset ''period_label'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Domain/Business/Notifications/StatementIssuedNotification.php
+
+		-
+			message: '#^Call to function is_array\(\) with string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 3
+			path: app/Domain/Business/PolicyEvaluator.php
+
+		-
+			message: '#^Offset \*NEVER\* on array\{1\: ''Mondays'', 2\: ''Tuesdays'', 3\: ''Wednesdays'', 4\: ''Thursdays'', 5\: ''Fridays'', 6\: ''Saturdays'', 7\: ''Sundays''\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Business/PolicyEvaluator.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: app/Domain/Business/PolicyEvaluator.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between \*NEVER\* and array\{\} will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 3
+			path: app/Domain/Business/PolicyEvaluator.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>guest_bookings" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/PolicyEvaluator.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/RiderDetails.php
+
+		-
+			message: '#^Instanceof between App\\Domain\\Business\\Seams\\AccountBusinessBilling and App\\Domain\\Business\\Seams\\AccountBusinessBilling will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Domain/Business/Seams/BusinessChoiceGuard.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/SpendLimits.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$monthly_budget_minor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/SpendLimits.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/SpendLimits.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$booker\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$category_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$cost_centre\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$department_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$idempotency_key\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$payment_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$purpose\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reason\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isOnBehalf\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:riderLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Ledger\\Models\\LedgerEntry\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 2
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Property App\\Domain\\Business\\Statements\:\:\$ledger is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>kind" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>reference" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>tax_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Business/Statements.php
+
+		-
+			message: '#^Offset ''host'' on array\{scheme\?\: string, host\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Comms/DeliveryWorker.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Http\\Request\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Comms/Inbox.php
+
+		-
+			message: '#^Parameter \#1 \$driver of method App\\Domain\\Comms\\Templates\:\:offerReceived\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Comms/Listeners/ModelObservers.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int\<0, max\> and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Domain/Comms/Listeners/ModelObservers.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$currency\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Comms/Templates.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Comms/Templates.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reward_minor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Comms/Templates.php
+
+		-
+			message: '#^Parameter \#1 \$recipient of class App\\Domain\\Comms\\CommsMessage constructor expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 8
+			path: app/Domain/Comms/Templates.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Domain\\Comms\\Templates\:\:firstName\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Domain/Comms/Templates.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Dispatch\\Models\\RideOffer\:\:\$last_miss\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Dispatch/CandidateScorer.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Dispatch\\Models\\RideOffer\:\:\$misses\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Dispatch/CandidateScorer.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\RideRating\:\:\$average\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\RideRating\:\:\$n\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>average" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>n" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>version" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Dispatch/RideFeed.php
+
+		-
+			message: '#^Match arm comparison between ''redispatch'' and ''redispatch'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: app/Domain/Dispatch/RideOperations.php
+
+		-
+			message: '#^Parameter \#5 \$recordedAt of class App\\Domain\\Dispatch\\Data\\DriverPosition constructor expects Illuminate\\Support\\Carbon, Carbon\\Carbon given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Dispatch/Seams/AvailabilityDriverLocator.php
+
+		-
+			message: '#^Parameter \#5 \$recordedAt of class App\\Domain\\Dispatch\\Data\\DriverPosition constructor expects Illuminate\\Support\\Carbon, Carbon\\Carbon\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Dispatch/Seams/AvailabilityDriverLocator.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Domain\\Earnings\\Models\\DriverEarning\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/EarningsService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\<string, mixed\>, Closure\(App\\Domain\\Earnings\\Models\\DriverEarning\)\: array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/EarningsService.php
+
+		-
+			message: '#^Parameter \#1 \$groupBy of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:groupBy\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: string\)\|list\<Closure\|string\>\|string, Closure\(App\\Domain\\Earnings\\Models\\DriverEarning\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/EarningsService.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Carbon\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Earnings/Models/DriverEarning.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Carbon\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Earnings/Models/IncentiveProgram.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$period_end\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Models/Payout.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:toPublicArray\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Earnings/Models/Payout.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$account\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$account_holder\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$account_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$account_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$amount_minor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$bank_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$bank_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$currency\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reference\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Parameter \#1 \$batch of method App\\Domain\\Earnings\\Payouts\\PayoutService\:\:refreshBatch\(\) expects App\\Domain\\Earnings\\Models\\PayoutBatch\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Domain\\Earnings\\Models\\Payout\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Domain\\Earnings\\Models\\Payout\)\: App\\Domain\\Earnings\\Models\\Payout given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Parameter \#1 \$payout of method App\\Domain\\Earnings\\Payouts\\PayoutService\:\:markFailed\(\) expects App\\Domain\\Earnings\\Models\\Payout, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Parameter \#1 \$payout of method App\\Domain\\Earnings\\Payouts\\PayoutService\:\:syncTransfer\(\) expects App\\Domain\\Earnings\\Models\\Payout, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>account_holder" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Earnings/Payouts/PayoutService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/DocumentOverview.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/DocumentOverview.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Fleet/DocumentOverview.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/FleetAccess.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Fleet/FleetAlerts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/FleetAlerts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/FleetAlerts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Fleet/FleetAlerts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/FleetAlerts.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Domain/Fleet/FleetAlerts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$vehicle_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/FleetEarnings.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>vehicle_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Fleet/FleetEarnings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Fleet/FleetPerformance.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>n" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Fleet/FleetPerformance.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Fleet/FleetPerformance.php
+
+		-
+			message: '#^Parameter \#1 \$collection of method Illuminate\\Pagination\\AbstractPaginator\<int,App\\Models\\Ride\>\:\:setCollection\(\) expects Illuminate\\Support\\Collection\<int, App\\Models\\Ride\>, Illuminate\\Support\\Collection\<int, array\{id\: int, status\: string, at\: Carbon\\Carbon\|null, driver\: string, vehicle\: string\|null, passenger_first_name\: string, distance_m\: int\|null, fare_minor\: int\|null, \.\.\.\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Fleet/FleetTrips.php
+
+		-
+			message: '#^Method App\\Domain\\Fleet\\FleetVehicles\:\:nextService\(\) should return array\{on\: Illuminate\\Support\\Carbon\|null, km\: int\|null, km_left\: int\|null, overdue\: bool, due_soon\: bool, last\: App\\Domain\\Fleet\\Models\\VehicleMaintenanceRecord\|null\} but returns array\{on\: Carbon\\Carbon\|null, km\: int\|null, km_left\: int\|null, overdue\: bool, due_soon\: bool, last\: App\\Domain\\Fleet\\Models\\VehicleMaintenanceRecord\|null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Fleet/FleetVehicles.php
+
+		-
+			message: '#^Cannot call method diffInSeconds\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Geo/Deviation/DeviationDetector.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Domain\\Geo\\Models\\RideRoute\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Geo/Deviation/DeviationDetector.php
+
+		-
+			message: '#^Cannot call method diffInMilliseconds\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Geo/Distance/DistanceMeter.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{float\|int\|string, float\|int\|string\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Geo/Geometry/Polygon.php
+
+		-
+			message: '#^Comparison operation "\<" between 2 and 2 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: app/Domain/Geo/Geometry/Polygon.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{float\|int\|string, float\|int\|string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Domain/Geo/Geometry/Polygon.php
+
+		-
+			message: '#^Parameter \#1 \$array \(non\-empty\-list\<App\\Domain\\Geo\\LatLng\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Domain/Geo/Geometry/Polygon.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Domain/Geo/Geometry/Polygon.php
+
+		-
+			message: '#^Cannot call method diffInSeconds\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Geo/Http/Controllers/DriverLocationController.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Geo/Http/Controllers/DriverLocationController.php
+
+		-
+			message: '#^Cannot call method diffInSeconds\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Geo/Locations/LocationStore.php
+
+		-
+			message: '#^Parameter \#2 \$recordedAt of class App\\Domain\\Geo\\LocationSample constructor expects Carbon\\CarbonImmutable, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Geo/Locations/LocationStore.php
+
+		-
+			message: '#^Parameter \#1 \$date of static method Carbon\\Carbon\:\:instance\(\) expects DateTimeInterface, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Integration/Dispatch/GeoDriverLocator.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>location_version" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Integration/Dispatch/GeoDriverLocator.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<App\\Domain\\Geo\\LocationSample\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Domain/Integration/Geo/MirroringLocationStore.php
+
+		-
+			message: '#^Instanceof between Symfony\\Component\\HttpKernel\\Exception\\HttpExceptionInterface and Throwable will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: app/Domain/Integration/Http/JsonErrorPolicy.php
+
+		-
+			message: '#^Method App\\Domain\\Integration\\Pricing\\DispatchSupplyCounter\:\:supplyAround\(\) should return array\{key\: string, groups\: list\<array\{int, App\\Models\\Vehicle, App\\Models\\DriverProfile\}\>\} but returns array\{key\: non\-falsy\-string, rows\: Illuminate\\Support\\Collection, vehicles\: Illuminate\\Support\\Collection, profiles\: Illuminate\\Support\\Collection\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Integration/Pricing/DispatchSupplyCounter.php
+
+		-
+			message: '#^Property App\\Domain\\Integration\\Pricing\\DispatchSupplyCounter\:\:\$supply \(array\{key\: string, rows\: Illuminate\\Support\\Collection, vehicles\: Illuminate\\Support\\Collection, profiles\: Illuminate\\Support\\Collection\}\|null\) does not accept array\{key\: non\-falsy\-string, groups\: list\<array\{int\<1, max\>, App\\Models\\Vehicle, App\\Models\\DriverProfile\}\>\}\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Domain/Integration/Pricing/DispatchSupplyCounter.php
+
+		-
+			message: '#^Property App\\Domain\\Integration\\Pricing\\DispatchSupplyCounter\:\:\$supply \(array\{key\: string, rows\: Illuminate\\Support\\Collection, vehicles\: Illuminate\\Support\\Collection, profiles\: Illuminate\\Support\\Collection\}\|null\) is never assigned array\{key\: string, rows\: Illuminate\\Support\\Collection, vehicles\: Illuminate\\Support\\Collection, profiles\: Illuminate\\Support\\Collection\} so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: app/Domain/Integration/Pricing/DispatchSupplyCounter.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Integration/Safety/GeoSafetyLocationSource.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,App\\Domain\\Geo\\Models\\TripPoint\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Integration/Safety/GeoSafetyLocationSource.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Integration/Safety/GeoSafetyLocationSource.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Ledger\\Models\\LedgerEntry\:\:\$c\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Domain/Ledger/Ledger.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Ledger\\Models\\LedgerEntry\:\:\$d\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Domain/Ledger/Ledger.php
+
+		-
+			message: '#^Method App\\Domain\\Ledger\\Ledger\:\:trialBalance\(\) should return Illuminate\\Support\\Collection\<int, array\{account\: string, label\: string, nature\: string, debit_minor\: int, credit_minor\: int, balance_minor\: int\}\> but returns Illuminate\\Support\\Collection\<int, array\{account\: mixed, label\: string, nature\: ''asset''\|''expense''\|''liability''\|''revenue'', debit_minor\: int, credit_minor\: int, balance_minor\: int\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Ledger/Ledger.php
+
+		-
+			message: '#^Method App\\Domain\\Ledger\\Ledger\:\:unbalancedJournals\(\) should return Illuminate\\Support\\Collection\<int, object\{journal_id\: int, d\: int, c\: int\}\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, App\\Domain\\Ledger\\Models\\LedgerEntry\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Ledger/Ledger.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$dropoff_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$dropoff_lat\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$dropoff_lng\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pickup_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pickup_lat\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pickup_lng\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Call to function is_array\(\) with \*NEVER\* will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Call to function is_array\(\) with string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 3
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''driver_position'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 3
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''dropoff'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''dropoff_address'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''pickup'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''pickup_address'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''ride'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''trail'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Offset ''vehicle'' on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{\}\) to function array_filter is empty, call has no effect\.$#'
+			identifier: arrayFilter.empty
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{\}\) to function array_values is empty, call has no effect\.$#'
+			identifier: arrayValues.empty
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>dropoff_address" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>pickup_address" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Ops/Live/IncidentPresenter.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Ops/Live/LiveBoard.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 2
+			path: app/Domain/Ops/Live/LiveBoard.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Dispatch\\Models\\DriverAvailability\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Ops/Live/LiveBoard.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\RideStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Domain/Ops/Live/LiveBoard.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Ops/Live/LiveBoard.php
+
+		-
+			message: '#^Method App\\Domain\\Ops\\Live\\StuckRides\:\:enteredStateAt\(\) should return Illuminate\\Support\\Carbon\|null but returns Carbon\\Carbon\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Ops/Live/StuckRides.php
+
+		-
+			message: '#^Method App\\Domain\\Passenger\\PickupEtas\:\:estimate\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Domain/Passenger/PickupEtas.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>currency" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Passenger/RideOverview.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>method" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Passenger/RideOverview.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/ChargeAttempts.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Payments/ChargeAttempts.php
+
+		-
+			message: '#^Parameter \#1 \$ride of method App\\Domain\\Payments\\ChargeAttempts\:\:charge\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Payments/ChargeAttempts.php
+
+		-
+			message: '#^Parameter \#2 \$traveller of method App\\Domain\\Payments\\Seams\\BusinessBilling\:\:canCharge\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Payments/Gateways/BusinessAccountGateway.php
+
+		-
+			message: '#^Parameter \#2 \$traveller of method App\\Domain\\Payments\\Seams\\BusinessBilling\:\:record\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Payments/Gateways/BusinessAccountGateway.php
+
+		-
+			message: '#^Instanceof between App\\Domain\\Integration\\Money\\PricingCancellationFeeSource and App\\Domain\\Payments\\Seams\\NoCancellationFee will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 2
+			path: app/Domain/Payments/Listeners/MoneyRideListener.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$color\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$make\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$model\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:maskedLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>components" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>promotionMinor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>taxMinor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Payments/Receipts/ReceiptIssuer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$passenger\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Refunds.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$provider\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Refunds.php
+
+		-
+			message: '#^Parameter \#1 \$ride of class App\\Notifications\\RidePaymentNotification constructor expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Payments/Refunds.php
+
+		-
+			message: '#^Parameter \#2 \$payment of method App\\Domain\\Payments\\Contracts\\PaymentGateway\:\:refund\(\) expects App\\Domain\\Payments\\Models\\Payment, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Payments/Refunds.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isChargeable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Payments/RideSettlement.php
+
+		-
+			message: '#^Method App\\Domain\\Payments\\RideSettlement\:\:routeFor\(\) should return array\{''business_account''\|''card''\|''cash''\|''checkout''\|''none'', App\\Domain\\Payments\\Models\\PaymentMethod\|null\} but returns array\{''business_account'', Illuminate\\Database\\Eloquent\\Model\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Payments/RideSettlement.php
+
+		-
+			message: '#^Method App\\Domain\\Payments\\RideSettlement\:\:routeFor\(\) should return array\{''business_account''\|''card''\|''cash''\|''checkout''\|''none'', App\\Domain\\Payments\\Models\\PaymentMethod\|null\} but returns array\{''card'', Illuminate\\Database\\Eloquent\\Model\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Payments/RideSettlement.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$business_account_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Settlement.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>business_account_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Payments/Settlement.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>country" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Pricing/Earnings/DriverArrangement.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Domain\\Rides\\RideNotices\:\:notify\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Rides/RideNotices.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Domain\\Rides\\RideNotices\:\:notify\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 6
+			path: app/Domain/Rides/RideNotices.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isApprover\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Rides/TripChanges.php
+
+		-
+			message: '#^Offset ''service_area_ids'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Rides/TripChanges.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between array\{\} and array\{\} will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: app/Domain/Rides/TripChanges.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ride\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/CancellationPatternMonitor.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ride\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/CancellationPatternMonitor.php
+
+		-
+			message: '#^Parameter \#1 \$incident of method App\\Domain\\Safety\\IncidentTimeline\:\:add\(\) expects App\\Domain\\Safety\\Models\\SafetyIncident, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/CheckInService.php
+
+		-
+			message: '#^Parameter \#1 \$incident of method App\\Domain\\Safety\\IncidentService\:\:whatWeDid\(\) expects App\\Domain\\Safety\\Models\\SafetyIncident, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/Http/CheckInController.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Safety/Http/IncidentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$actor_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,App\\Domain\\Safety\\Models\\SafetyIncident\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Safety/Http/OpsIncidentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$comment\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rating\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ride_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Safety\\Models\\RatingAppeal\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,App\\Domain\\Safety\\Models\\UserReport\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Safety/Http/OpsTrustController.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/Http/RideSafetyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Domain/Safety/Http/TrustedContactController.php
+
+		-
+			message: '#^Offset ''vehicle'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Safety/IncidentNotifier.php
+
+		-
+			message: '#^Parameter \#1 \$incident of method App\\Domain\\Safety\\IncidentTimeline\:\:add\(\) expects App\\Domain\\Safety\\Models\\SafetyIncident, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/IncidentNotifier.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Offset ''driver_position'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Offset ''trail'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Safety\\Models\\IncidentNotification\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: app/Domain/Safety/IncidentService.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Safety/Models/SafetyCheckIn.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Safety/Models/SafetyCheckIn.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Safety/Models/TrustedContact.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments ''rejected''\|''upheld'', array\{''upheld'', ''rejected''\} and true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Safety/RatingModeration.php
+
+		-
+			message: '#^Method App\\Domain\\Safety\\RideSafety\:\:endedAt\(\) should return Illuminate\\Support\\Carbon\|null but returns Carbon\\Carbon\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Safety/RideSafety.php
+
+		-
+			message: '#^Call to function interface_exists\(\) with ''App\\\\Domain\\\\Dispatch…'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{version\: int, body\: array\<string, mixed\>\|null\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Call to function method_exists\(\) with \*NEVER\* and ''toArray'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Offset ''eta_s'' on array\{version\: int, body\: array\<string, mixed\>\|null\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Offset ''eta_seconds'' on array\{version\: int, body\: array\<string, mixed\>\|null\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Offset ''ride'' on array\{version\: int, body\: array\<string, mixed\>\|null\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: app/Domain/Safety/Seams/RideRecordProgressSource.php
+
+		-
+			message: '#^Cannot call method getTimestamp\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/TripShareRoute.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Vehicle\>\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$driver\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$driver_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$dropoff_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$passenger\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$passenger_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pickup_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$vehicle_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Cannot call method copy\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of method App\\Domain\\Safety\\Seams\\TripProgressSource\:\:progress\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of static method App\\Domain\\Geo\\Locations\\RideTracking\:\:isTracking\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of static method App\\Domain\\Safety\\RideSafety\:\:endedAt\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of static method App\\Domain\\Safety\\RideSafety\:\:isTerminal\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of static method App\\Domain\\Safety\\RideSafety\:\:roleOf\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of static method App\\Domain\\Safety\\TripShareRoute\:\:key\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#1 \$ride of static method App\\Domain\\Safety\\TripShareRoute\:\:trimmed\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Parameter \#2 \$user of static method App\\Domain\\Safety\\RideSafety\:\:roleOf\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TripShareService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Safety/TrustSignals.php
+
+		-
+			message: '#^Cannot call method gt\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/TrustedContactService.php
+
+		-
+			message: '#^Cannot call method lt\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Safety/TrustedContactService.php
+
+		-
+			message: '#^Parameter \#2 \$owner of method App\\Domain\\Safety\\TrustedContactService\:\:sendConfirmation\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Safety/TrustedContactService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Safety/UserReportService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments ''actioned''\|''dismissed''\|''reviewing'', array\{''reviewing'', ''actioned'', ''dismissed''\} and true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Safety/UserReportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Search/HeaderSearch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Search/HeaderSearch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Search/HeaderSearch.php
+
+		-
+			message: '#^Parameter \#1 \$ride of method App\\Domain\\Search\\HeaderSearch\:\:route\(\) expects App\\Models\\Ride, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Search/HeaderSearch.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Domain/Search/HeaderSearch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Security/PersonalDataExport.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Security/PersonalDataExport.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: app/Domain/Support/Http/OpsSupportController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, author_id\: int\<0, max\>\|null, author_role\: string, visibility\: string, body\: string, attachment\: array\{name\: string\|null, mime\: string\|null, url\: string\}\|null, at\: string\}, Closure\(App\\Domain\\Support\\Models\\SupportMessage\)\: array\{id\: int, author_id\: int\<0, max\>\|null, author_role\: string, visibility\: string, body\: string, attachment\: array\{name\: string\|null, mime\: string\|null, url\: string\}\|null, at\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Support/Http/OpsSupportController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Carbon\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Support/Http/OpsSupportController.php
+
+		-
+			message: '#^Offset ''fare_review'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Support/Http/SupportCaseController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\<string, mixed\>, Closure\(App\\Domain\\Support\\Models\\SupportMessage\)\: array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Support/Http/SupportCaseController.php
+
+		-
+			message: '#^Parameter \#1 \$case of method App\\Domain\\Support\\SupportCaseService\:\:visibleTo\(\) expects App\\Domain\\Support\\Models\\SupportCase, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Support/Http/SupportCaseController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Carbon\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Support/Http/SupportCaseController.php
+
+		-
+			message: '#^Cannot call method lte\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Support/SupportCaseService.php
+
+		-
+			message: '#^Offset ''first_response…'' on array\{\}\|array\{string\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: app/Domain/Support/SupportCaseService.php
+
+		-
+			message: '#^Offset ''resolution_breached'' on array\{\}\|array\{string\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: app/Domain/Support/SupportCaseService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$action\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$actor_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$note\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reason\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$to_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Verification/Http/VerificationDocumentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$action\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$actor_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$color\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$from_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$make\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$model\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$note\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reason\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$to_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Cannot call method diffInMinutes\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Parameter \#1 \$profile of method App\\Domain\\Verification\\VerificationService\:\:driverStatus\(\) expects App\\Models\\DriverProfile, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Parameter \#1 \$vehicle of method App\\Domain\\Verification\\VerificationService\:\:vehicleStatus\(\) expects App\\Models\\Vehicle, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Verification/Http/VerificationReviewController.php
+
+		-
+			message: '#^Cannot call method lt\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Verification/Models/VerificationDocument.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Verification/Models/VerificationDocument.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Verification/Models/VerificationDocument.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Verification/Models/VerificationDocument.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Verification/Notifications/VerificationDocumentExpiringNotification.php
+
+		-
+			message: '#^Cannot call method lt\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Verification/VerificationService.php
+
+		-
+			message: '#^Cannot call method lte\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Verification/VerificationService.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Verification/VerificationService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Domain\\Verification\\Models\\VerificationDocument\)\: null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Verification/VerificationService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Domain\\Verification\\Models\\VerificationDocument\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Verification/VerificationService.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/Auth/EcosystemAuthController.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Http/Controllers/Auth/EcosystemAuthController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$department_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/ApprovalController.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Business/ApprovalController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Business/InvitationController.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Business/InvitationController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 10
+			path: app/Http/Controllers/Business/PortalController.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\SpendLimits\:\:creditAvailable\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Business/PortalController.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\SpendLimits\:\:outstanding\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Business/PortalController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>reserved_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/PortalController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>spent_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/PortalController.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\SpendLimits\:\:creditAvailable\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Business/SettingsController.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\SpendLimits\:\:outstanding\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Business/SettingsController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$currency\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/StatementController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Business/StatementController.php
+
+		-
+			message: '#^Offset ''lines'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/Business/StatementController.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\SpendLimits\:\:outstanding\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Business/StatementController.php
+
+		-
+			message: '#^Parameter \#1 \$account of method App\\Domain\\Business\\Statements\:\:figures\(\) expects App\\Domain\\Business\\Models\\BusinessAccount, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Business/StatementController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$amount_minor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$currency\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$dropoff_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$kind\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pickup_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$recorded_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reference\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tax_minor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Anonymous function should return Illuminate\\Support\\Collection\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, \.\.\.\}\> but returns Illuminate\\Support\\Collection\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, \.\.\.\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:displayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:flatMap\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:flatMap\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: \(array\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, purpose\: string\|null, category\: string\|null, pickup\: mixed, dropoff\: mixed, amount_minor\: int, tax_minor\: int\}\>\|Illuminate\\Support\\Collection\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, purpose\: string\|null, category\: string\|null, pickup\: mixed, dropoff\: mixed, amount_minor\: int, tax_minor\: int\}\>\), Closure\(App\\Domain\\Business\\Models\\BusinessTrip\)\: Illuminate\\Support\\Collection\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, purpose\: string\|null, category\: string\|null, pickup\: mixed, dropoff\: mixed, amount_minor\: int, tax_minor\: int\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,null\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>amount_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>kind" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>recorded_at" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>reference" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>tax_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Business/TripController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{code\: string, label\: string, amount_minor\: int, detail\: string\|null\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: app/Http/Controllers/Driver/DriverApiController.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Http/Controllers/Driver/EarningsController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Driver/HomeController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 4
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>adjustments" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>currency" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>earnings" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>estimated_components" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>estimated_total_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>final_components" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>final_total_minor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Driver/Support/TripSummary.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/DriverDispatchController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$actor_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$actor_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$context\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$driver_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$eta_method\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$from_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$occurred_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pickup_eta_s\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$radius_m\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reason\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reason_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$responded_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$round\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$score_terms\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$seen_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sent_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sequence\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$to_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Pagination\\LengthAwarePaginator\:\:getCollection\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 2
+			path: app/Http/Controllers/Ehail/Dispatch/OpsRideController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/DriverApplicationController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:reject\(\) expects bool\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|Illuminate\\Database\\Eloquent\\Model, Closure\(App\\Models\\User\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Ehail/DriverApplicationController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner_user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Ehail/DriverController.php
+
+		-
+			message: '#^Parameter \#1 \$profile of method App\\Http\\Controllers\\Ehail\\VehicleController\:\:rules\(\) expects App\\Models\\DriverProfile, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Ehail/VehicleController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$vehicle_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Fleet/FleetEarningsController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Http/Controllers/Fleet/FleetMaintenanceController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Fleet/FleetOverviewController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/Fleet/FleetVehicleController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Fleet/FleetVehicleController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Controllers/Fleet/FleetVehicleController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$kind\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$posted_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reason\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ride_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: App\\Domain\\Earnings\\Models\\Payout, Closure\(App\\Domain\\Earnings\\Models\\Payout\)\: App\\Domain\\Earnings\\Models\\Payout given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\<string, mixed\>, Closure\(App\\Domain\\Payments\\Models\\Refund\)\: array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: non\-empty\-array\<string, mixed\>, Closure\(App\\Domain\\Earnings\\Models\\Payout\)\: non\-empty\-array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Money/OpsMoneyController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>display_order" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Ops/PricingController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Ops\\SafetyController\:\:driverWhere\(\) never returns string so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Offset ''driver_position'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Offset ''lat'' on null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Offset ''lng'' on null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 2
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Http/Controllers/Ops/SafetyController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Vehicle\:\:\$plate_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Passenger/SafetyCentreController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Passenger/SafetyCentreController.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{''default\-src \\''self\\'''', non\-falsy\-string, ''style\-src \\''self\\'' …'', ''font\-src \\''self\\''…'', non\-falsy\-string, non\-falsy\-string, ''worker\-src \\''self\\'''', ''manifest\-src \\''self\\'''', \.\.\.\}\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
+			count: 1
+			path: app/Http/Middleware/SecurityHeaders.php
+
+		-
+			message: '#^Method App\\Models\\DriverProfile\:\:activeVehicle\(\) should return App\\Models\\Vehicle\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/DriverProfile.php
+
+		-
+			message: '#^Unsafe call to private method App\\Models\\DriverProfile\:\:indexTaken\(\) through static\:\:\.$#'
+			identifier: staticClassAccess.privateMethod
+			count: 2
+			path: app/Models/DriverProfile.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\Team\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/Team.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$appends is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$appends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$hidden is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$hidden\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<\(int\|string\)\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Models/Vehicle.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Notifications/DriverApplicationSubmittedNotification.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Observers/RideObserver.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$fleet\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/DriverDocumentPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Policies/DriverDocumentPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner_user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/DriverProfilePolicy.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:identityReviewGranted\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Policies/DriverProfilePolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/VehiclePolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/VehiclePolicy.php
+
+		-
+			message: '#^Call to function method_exists\(\) with NunoMaduro\\Collision\\Adapters\\Laravel\\ExceptionHandler and ''renderable'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Providers/EhailBusinessServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/EhailCommsServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>driver_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/EhailOpsServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>owner_user_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/EhailOpsServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>passenger_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/EhailOpsServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>payee_user_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/EhailOpsServiceProvider.php
+
+		-
+			message: '#^Call to function method_exists\(\) with NunoMaduro\\Collision\\Adapters\\Laravel\\ExceptionHandler and ''renderable'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Providers/EhailPerfServiceProvider.php
+
+		-
+			message: '#^Parameter \#2 \$vehicle of method App\\Domain\\Fleet\\FleetAwareDriverEligibility\:\:canGoOnline\(\) expects App\\Models\\Vehicle, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Providers/EhailSafetyServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Providers/EhailSafetyServiceProvider.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>timestamp" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Ehail/RideLifecycle.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Services\\Ehail\\RidePayments\:\:notify\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Services/Ehail/RidePayments.php
+
+		-
+			message: '#^Method App\\Services\\Ehail\\VehicleManager\:\:add\(\) should return App\\Models\\Vehicle but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Ehail/VehicleManager.php
+
+		-
+			message: '#^Parameter \#1 \$profile of method App\\Services\\Ehail\\VehicleManager\:\:lock\(\) expects App\\Models\\DriverProfile, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/Ehail/VehicleManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Notify/EhailNotifyEvents.php
+
+		-
+			message: '#^Parameter \#1 \$recipient of method App\\Services\\Notify\\NotifyClient\:\:queue\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Services/Notify/EhailNotifyEvents.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Sso/EhailProvisioner.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Sso/EhailProvisioner.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$infodot_team_uuid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/Ui/AppsSwitcher.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$personal_team\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/Ui/AppsSwitcher.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/Ui/HeaderNav.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/Ui/HeaderNav.php
