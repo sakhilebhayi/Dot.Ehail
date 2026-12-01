@@ -41,9 +41,12 @@ return [
             // Concurrent writers (polls from many phones) need a wait instead of an instant "database is locked";
             // WAL + IMMEDIATE is dispatch's recommendation for any SQLite deployment (docs/R46_PERF.md).
             'busy_timeout' => env('DB_BUSY_TIMEOUT', 10000),
-            'journal_mode' => env('DB_JOURNAL_MODE'),
-            'synchronous' => env('DB_SYNCHRONOUS'),
-            'transaction_mode' => env('DB_TRANSACTION_MODE', 'DEFERRED'),
+            // EA-6 (P-01): WAL and IMMEDIATE by default, not only when the host .env remembers to set them. WAL lets
+            // readers run while one request writes; IMMEDIATE takes the write lock at BEGIN, so two writers queue on
+            // busy_timeout instead of one failing at its first write ("database is locked" mid-transaction).
+            'journal_mode' => env('DB_JOURNAL_MODE', 'wal'),
+            'synchronous' => env('DB_SYNCHRONOUS', 'normal'),
+            'transaction_mode' => env('DB_TRANSACTION_MODE', 'IMMEDIATE'),
         ],
 
         'mysql' => [

@@ -15,7 +15,8 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    // EA-6 (P-02): file by default, so rate limiters, locks and heartbeats stop writing to the SQLite file on most requests.
+    'default' => env('CACHE_STORE', 'file'),
 
     // The store the rate limiter counts in (null = the default store). Every throttled request reads and increments a
     // counter: on the database store that is about four statements and one write per poll. "file" keeps that off the
