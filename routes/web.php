@@ -100,28 +100,28 @@ Route::middleware([
     Route::post('/rides', [RideRequestController::class, 'store'])->middleware(['throttle:ehail-ride-request', 'ehail.payment-clear'])->name('rides.store');
     Route::get('/rides/available', [RideLifecycleController::class, 'available'])->name('rides.available');
     Route::get('/rides/{ride}', [RideController::class, 'show'])->name('rides.show');
-    Route::post('/rides/{ride}/accept', [RideLifecycleController::class, 'accept'])->name('rides.accept');
-    Route::patch('/rides/{ride}/advance', [RideLifecycleController::class, 'advance'])->name('rides.advance');
-    Route::post('/rides/{ride}/cancel', [RideLifecycleController::class, 'cancel'])->name('rides.cancel');
-    Route::post('/rides/{ride}/pay', [RidePaymentController::class, 'store'])->name('rides.pay');
+    Route::post('/rides/{ride}/accept', [RideLifecycleController::class, 'accept'])->middleware('throttle:ehail-ride-writes')->name('rides.accept');
+    Route::patch('/rides/{ride}/advance', [RideLifecycleController::class, 'advance'])->middleware('throttle:ehail-ride-writes')->name('rides.advance');
+    Route::post('/rides/{ride}/cancel', [RideLifecycleController::class, 'cancel'])->middleware('throttle:ehail-ride-writes')->name('rides.cancel');
+    Route::post('/rides/{ride}/pay', [RidePaymentController::class, 'store'])->middleware('throttle:money-pay')->name('rides.pay');
     Route::get('/rides/{ride}/pay/callback', [RidePaymentController::class, 'callback'])->name('rides.pay.callback');
-    Route::post('/rides/{ride}/ratings', [RideRatingController::class, 'store'])->name('rides.ratings.store');
+    Route::post('/rides/{ride}/ratings', [RideRatingController::class, 'store'])->middleware('throttle:ehail-ride-writes')->name('rides.ratings.store');
     Route::get('/drivers/{driverProfile}', [DriverController::class, 'show'])->name('drivers.show');
-    Route::patch('/drivers/{driverProfile}/toggle-online', [DriverController::class, 'toggleOnline'])->name('drivers.toggle-online');
+    Route::patch('/drivers/{driverProfile}/toggle-online', [DriverController::class, 'toggleOnline'])->middleware('throttle:ehail-ride-writes')->name('drivers.toggle-online');
 
-    Route::post('/drive/documents', [DriverDocumentController::class, 'store'])->name('drivers.documents.store');
+    Route::post('/drive/documents', [DriverDocumentController::class, 'store'])->middleware('throttle:ehail-driver-forms')->name('drivers.documents.store');
     Route::get('/drive/documents/{document}', [DriverDocumentController::class, 'show'])->name('drivers.documents.show');
-    Route::delete('/drive/documents/{document}', [DriverDocumentController::class, 'destroy'])->name('drivers.documents.destroy');
+    Route::delete('/drive/documents/{document}', [DriverDocumentController::class, 'destroy'])->middleware('throttle:ehail-driver-forms')->name('drivers.documents.destroy');
 
     Route::get('/drive/vehicles', [VehicleController::class, 'index'])->name('drivers.vehicles.index');
-    Route::post('/drive/vehicles', [VehicleController::class, 'store'])->name('drivers.vehicles.store');
+    Route::post('/drive/vehicles', [VehicleController::class, 'store'])->middleware('throttle:fleet-writes')->name('drivers.vehicles.store');
     Route::get('/drive/vehicles/{vehicle}/edit', [VehicleController::class, 'edit'])->name('drivers.vehicles.edit');
-    Route::patch('/drive/vehicles/{vehicle}', [VehicleController::class, 'update'])->name('drivers.vehicles.update');
-    Route::post('/drive/vehicles/{vehicle}/activate', [VehicleController::class, 'activate'])->name('drivers.vehicles.activate');
-    Route::post('/drive/vehicles/{vehicle}/deactivate', [VehicleController::class, 'deactivate'])->name('drivers.vehicles.deactivate');
+    Route::patch('/drive/vehicles/{vehicle}', [VehicleController::class, 'update'])->middleware('throttle:fleet-writes')->name('drivers.vehicles.update');
+    Route::post('/drive/vehicles/{vehicle}/activate', [VehicleController::class, 'activate'])->middleware('throttle:fleet-writes')->name('drivers.vehicles.activate');
+    Route::post('/drive/vehicles/{vehicle}/deactivate', [VehicleController::class, 'deactivate'])->middleware('throttle:fleet-writes')->name('drivers.vehicles.deactivate');
 
     Route::get('/drive/apply', [DriverApplicationController::class, 'create'])->name('drive.apply');
-    Route::post('/drive/apply', [DriverApplicationController::class, 'store'])->name('drive.apply.store');
+    Route::post('/drive/apply', [DriverApplicationController::class, 'store'])->middleware('throttle:ehail-driver-forms')->name('drive.apply.store');
 
     // R-46 domain routes (docs/R46_ARCHITECTURE.md section 1): one file per owner.
     foreach (['geo', 'pricing', 'dispatch', 'safety', 'money', 'passenger', 'driver', 'ops', 'business', 'fleet', 'comms', 'security', 'search'] as $ehailRoutes) {

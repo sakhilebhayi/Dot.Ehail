@@ -3,6 +3,7 @@
 namespace App\Domain\Rides;
 
 use App\Domain\Dispatch\Exceptions\DispatchRefused;
+use App\Domain\Rides\Models\RideEvent;
 use App\Enums\RideActor;
 use App\Models\AuditLog;
 use App\Models\Ride;
@@ -72,9 +73,17 @@ class TripPin
             $attempts = $locked->pin_attempts + 1;
             $lock = $attempts >= (int) config('ehail_dispatch.pin.max_attempts');
 
+            // Each further lockout on the same ride doubles the wait (10, 20, 40 ... minutes, capped), so the
+            // 4-digit PIN cannot be walked through in a day (X-03, EA-1).
+            $minutes = 0;
+            if ($lock) {
+                $earlier = RideEvent::where('ride_id', $locked->id)->where('type', 'pin_rejected')->where('reason_code', 'pin_locked')->count();
+                $minutes = min((int) config('ehail_dispatch.pin.lock_minutes') * (2 ** min($earlier, 10)), (int) config('ehail_dispatch.pin.max_lock_minutes', 720));
+            }
+
             $locked->forceFill([
                 'pin_attempts' => $lock ? 0 : $attempts,
-                'pin_locked_until' => $lock ? now()->addMinutes((int) config('ehail_dispatch.pin.lock_minutes')) : null,
+                'pin_locked_until' => $lock ? now()->addMinutes($minutes) : null,
             ])->save();
 
             app(RideTimeline::class)->append($locked, 'pin_rejected', RideActor::Driver, $driver->id,

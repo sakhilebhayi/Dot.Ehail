@@ -64,6 +64,10 @@ class NotifyIngestTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // These tests cover the ride lifecycle, not driver verification: their drivers carry no documents, which the
+        // EA-1 assignment gate would refuse. The gate itself is covered by tests/Feature/Safety/AssignmentGateTest.php.
+        config(['ehail_safety.verification.require_documents' => false]);
         Carbon::setTestNow('2026-11-05 09:00:00');
         Cache::flush();
         // R-46: the open board opens at once here; these tests are about Notify, not the board delay.

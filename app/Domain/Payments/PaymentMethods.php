@@ -8,6 +8,7 @@ use App\Domain\Payments\Models\Payment;
 use App\Domain\Payments\Models\PaymentMethod;
 use App\Domain\Payments\Models\RidePaymentChoice;
 use App\Domain\Payments\Seams\BusinessBilling;
+use App\Enums\RideStatus;
 use App\Exceptions\Payments\PaymentGatewayException;
 use App\Models\Ride;
 use App\Models\User;
@@ -196,7 +197,10 @@ class PaymentMethods
             throw new PaymentMethodRefused('Only the passenger can choose how to pay.');
         }
 
-        if (in_array($ride->status, ['completed', 'cancelled', 'expired'], true)) {
+        // Every terminal status (cancelled_by_*, no_show, failed, ...), not the pre-R-46 list: switching to
+        // cash after a cancellation would make its fee uncollectable (M-01).
+        $status = $ride->statusEnum();
+        if ($status->isTerminal() || $status === RideStatus::NeedsReview || $status->isCancelled()) {
             throw new PaymentMethodRefused('The payment method can only be changed before the trip ends.');
         }
 

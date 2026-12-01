@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Ops;
 use App\Domain\Ops\Audit\OpsAudit;
 use App\Domain\Ops\Insights\InsightsQuery;
 use App\Http\Controllers\Controller;
+use App\Support\CsvCell;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -77,7 +78,7 @@ class InsightsController extends Controller
             fputcsv($out, ['metric', 'period', 'measure', 'value'], escape: '');
             foreach ($rows as $row) {
                 // Formula-neutralised: any cell starting with = + - @ is prefixed with an apostrophe.
-                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) ? "'".$v : $v, $row), escape: '');
+                fputcsv($out, CsvCell::row($row), escape: '');
             }
             fclose($out);
         }, $name, ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);

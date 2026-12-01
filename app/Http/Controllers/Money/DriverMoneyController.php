@@ -14,6 +14,7 @@ use App\Domain\Payments\Models\DriverMoneySetting;
 use App\Http\Controllers\Controller;
 use App\Models\DriverProfile;
 use App\Models\Ride;
+use App\Support\CsvCell;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -150,7 +151,7 @@ class DriverMoneyController extends Controller
 
             foreach ($rows as $row) {
                 // Neutralise spreadsheet formulas in any text cell.
-                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@]/', $v) && ! is_numeric($v) ? "'".$v : $v, $row), escape: '');
+                fputcsv($out, CsvCell::row($row), escape: '');
             }
 
             fclose($out);

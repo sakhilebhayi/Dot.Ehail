@@ -30,6 +30,10 @@ class RideCancellationTest extends TestCase
     {
         parent::setUp();
 
+        // These tests cover the ride lifecycle, not driver verification: their drivers carry no documents, which the
+        // EA-1 assignment gate would refuse. The gate itself is covered by tests/Feature/Safety/AssignmentGateTest.php.
+        config(['ehail_safety.verification.require_documents' => false]);
+
         config(['ehail_dispatch.open_board_after_seconds' => 0]);
     }
 

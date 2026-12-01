@@ -7,6 +7,7 @@ use App\Domain\Dispatch\Contracts\CancellationFees;
 use App\Domain\Dispatch\Contracts\CategoryEligibility;
 use App\Domain\Dispatch\Contracts\TripFareFinaliser;
 use App\Domain\Dispatch\Models\RideOffer;
+use App\Domain\Ops\Access\OpsAccess;
 use App\Domain\Rides\Events\DriverArrived;
 use App\Domain\Rides\Events\DriverArriving;
 use App\Domain\Rides\Events\DriverAssigned;
@@ -21,6 +22,7 @@ use App\Domain\Rides\Events\RideRequested;
 use App\Domain\Rides\Events\RideRequeued;
 use App\Domain\Rides\Events\TripCompleted;
 use App\Domain\Rides\Events\TripStarted;
+use App\Domain\Verification\AssignmentGate;
 use App\Enums\RideActor;
 use App\Enums\RideStatus;
 use App\Models\DriverProfile;
@@ -240,7 +242,32 @@ class RideStateMachine
             throw new InvalidRideTransition('Your active vehicle cannot serve this ride\'s vehicle type.');
         }
 
+        // Every assignment path (claim, offer, operator) re-runs the go-online gate (X-01). Dispatcher
+        // callers check first and take the driver offline; this is the backstop for any other path.
+        if (($refusal = app(AssignmentGate::class)->refusal($driver, $vehicle)) !== null) {
+            throw new InvalidRideTransition(AssignmentGate::message($refusal));
+        }
+
         return ['driver_id' => $driver->id, 'vehicle_id' => $vehicle->id, 'accepted_at' => now()];
+    }
+
+    /**
+     * An operator-entered final fare is charged to the rider's saved card. Above the quote plus a margin
+     * (config ehail_dispatch.operator_completion) only an Ops admin may enter it (EA-1, M-03).
+     */
+    private function assertOperatorFareWithinBound(Ride $ride, ?User $user, int $minor): void
+    {
+        $reference = $ride->quoted_total_minor ?? ($ride->estimated_fare !== null ? (int) round((float) $ride->estimated_fare * 100) : null);
+        $percent = (int) config('ehail_dispatch.operator_completion.max_over_quote_percent', 50);
+        $headroom = (int) config('ehail_dispatch.operator_completion.min_headroom_minor', 20000);
+        $limit = $reference === null ? $headroom : $reference + max(intdiv($reference * $percent, 100), $headroom);
+
+        if ($minor > $limit && ! app(OpsAccess::class)->isAdmin($user)) {
+            throw new InvalidRideTransition(sprintf(
+                'That fare is more than the quote allows an operator to enter (up to %s). Ask an Ops admin to complete this ride.',
+                number_format($limit / 100, 2, '.', ' '),
+            ));
+        }
     }
 
     /**
@@ -250,6 +277,7 @@ class RideStateMachine
     {
         if ($actor === RideActor::Operator && ($options->finalFareMinor !== null || $options->finalFareDecimal !== null)) {
             $minor = $options->finalFareMinor ?? (int) round($options->finalFareDecimal * 100);
+            $this->assertOperatorFareWithinBound($ride, $user, $minor);
 
             return [
                 'completed_at' => now(),

@@ -6,6 +6,8 @@ use App\Domain\Earnings\Models\DriverEarning;
 use App\Domain\Fleet\FleetEarnings;
 use App\Domain\Payments\Money;
 use App\Models\User;
+use App\Support\CsvCell;
+use App\Support\Ui\LocalTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
@@ -46,7 +48,7 @@ class FleetEarningsController extends FleetController
         foreach ($statement['rows']->sortBy('earned_at') as $e) {
             /** @var DriverEarning $e */
             $rows[] = [
-                \App\Support\Ui\LocalTime::at($e->earned_at)->toIso8601String(), $names[$e->driver_id] ?? $e->driver_id, $e->kind, $e->ride_id, $e->ride?->vehicle_id, $e->currency,
+                LocalTime::at($e->earned_at)->toIso8601String(), $names[$e->driver_id] ?? $e->driver_id, $e->kind, $e->ride_id, $e->ride?->vehicle_id, $e->currency,
                 Money::toDecimalString($e->fare_minor), Money::toDecimalString($e->commission_minor), Money::toDecimalString($e->deductions_minor),
                 Money::toDecimalString($e->net_minor), Money::toDecimalString($e->cash_collected_minor), $e->status, $e->payee_type,
             ];
@@ -57,7 +59,7 @@ class FleetEarningsController extends FleetController
 
             foreach ($rows as $row) {
                 // Neutralise spreadsheet formulas in text cells.
-                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'".$v : $v, $row), escape: '');
+                fputcsv($out, CsvCell::row($row), escape: '');
             }
 
             fclose($out);
