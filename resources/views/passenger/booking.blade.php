@@ -40,7 +40,7 @@
                 <div class="pax-from" data-pax-from>
                     <button type="button" class="pax-from__chip" data-pax-pickup-chip aria-expanded="false" aria-controls="pax-pickup-edit">
                         <span class="pax-from__dot" aria-hidden="true"></span>
-                        <span class="pax-from__text"><span class="pax-from__label">Pickup</span><span class="pax-from__value" data-pax-pickup-value>Set your pickup</span></span>
+                        <span class="pax-from__text"><span class="pax-from__label">Pickup</span> <span class="pax-from__value" data-pax-pickup-value>Set your pickup</span></span>
                         <x-eh.icon name="edit" class="pax-from__edit" />
                     </button>
                     <button type="button" class="pax-from__when" data-pax-when-chip aria-expanded="false" aria-controls="pax-later">

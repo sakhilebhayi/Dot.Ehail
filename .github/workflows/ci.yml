@@ -299,6 +299,8 @@ jobs:
       DB_CONNECTION: sqlite
       DB_DATABASE: ${{ github.workspace }}/database/a11y.sqlite
       EHAIL_REQUEST_DRIVEN_WORK: "false"
+      # The error pages are rendered to files (render-errors.php): their asset URLs must point at the sweep's server.
+      APP_URL: http://127.0.0.1:8623
     steps:
       - uses: actions/checkout@v4
 

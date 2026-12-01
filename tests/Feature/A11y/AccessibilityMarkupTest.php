@@ -40,7 +40,7 @@ class AccessibilityMarkupTest extends TestCase
 
         // R-52: the account menu is dot-ui's: a button named "Account menu: <name>" whose avatar is hidden from assistive tech.
         $button = $xpath->query('//header//div[contains(@class, "dh-account")]/button')->item(0);
-        $this->assertSame('Account menu: Thandi Mokoena', $button->getAttribute('aria-label'));
+        $this->assertSame('TM, Account menu: Thandi Mokoena', $button->getAttribute('aria-label'), 'WCAG 2.5.3: the visible initials are part of the name (EA-5)');
         $this->assertSame('true', $xpath->query('.//span[contains(@class, "dh-avatar")]', $button)->item(0)->getAttribute('aria-hidden'));
         $this->assertSame('TM', trim($xpath->query('.//span[contains(@class, "dh-avatar")]', $button)->item(0)->textContent));
 
