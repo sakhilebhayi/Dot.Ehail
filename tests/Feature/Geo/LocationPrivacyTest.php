@@ -23,6 +23,8 @@ class LocationPrivacyTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Frozen clock: age_seconds is measured against "now", and a slow CI runner made 3 s read as 4.
+        $this->freezeSecond();
         $this->driver = $this->makeApprovedDriver();
         $this->passenger = User::factory()->withPersonalTeam()->create();
         DriverLocation::create([
