@@ -3,8 +3,8 @@
 Brief: `~/Dot/briefs/ENTERPRISE_READINESS_AUDIT.md`. Baseline: `docs/programme/EA_ENTERPRISE_AUDIT.md` (EA-0, main `370bb4f`,
 **6.2/10**). Owner instruction 2026-12-01: "merge #45, start EA-1 and continue until everything is done".
 
-**Status at the end of this run (2026-12-01):** EA-0 to EA-7 merged (#45 to #52). EA-8 (this PR) fixes what the independent
-re-score found. **Nothing has been deployed**: the production deploy is waiting for the owner (section 6).
+**Status at the end of this run (2026-12-01):** EA-0 to EA-8 merged (#45 to #52, #69, plus #70, a deploy workflow fix).
+**Deployed** on the owner's go-ahead: `f3b48ef`, deploy run 46720919586, 2026-12-01 19:04 UTC (section 6).
 
 ## 1. Executive summary
 
@@ -93,29 +93,36 @@ in section 4, which are what keep any area below 9.
   - **Quality**: Pint, PHPStan with baseline, composer audit, npm audit (new).
 - `composer audit`: clean. `npm audit` (production): clean.
 
-## 6. Deployment (not done)
+## 6. Deployment (done 2026-12-01)
 
-Production still runs `370bb4f`.
-
-Ready:
-- `main` passed every gate.
-- A pre-deploy backup was taken and verified: InfoDot `backups.yml` run `46712493051`, verify `46712695148`, archive
-  `ehail-20261201-181513` (integrity ok, 94 tables, 656 rows).
-
-The deploy itself (`deploy.yml`, `confirm=deploy`) was refused by this session's permission system and needs the owner's go-ahead.
-
-**Deploy after EA-8 merges.** That version keeps the paused cron paused; earlier versions would have re-enabled it.
-
-What changes live:
-- The migrations are none.
-- SQLite switches to WAL on first connection (the `-wal` and `-shm` files appear beside the database).
-- The cache moves to files only if the host `.env` does not set `CACHE_STORE`.
-- `/up/ready` will answer 503 while the cron is paused.
+- **Backup first:** InfoDot `backups.yml` run 46718861841 and verify 46718975576, archive `ehail-20261201-184748` (integrity ok,
+  94 tables, 662 rows). The deploy also took its own rollback tar and an integrity-checked SQLite restore point.
+- **The first dispatch was refused by GitHub:** "Exceeded max expression length 21000". The deploy step had grown past the limit
+  with `${{ }}` values in it, and CI never parses deploy.yml. #70 moved those values into the step's env and added
+  `WorkflowLimitsTest`. Nothing ran.
+- **Deploy run 46720919586:** success, after the full CI gate, including Accessibility and Quality. The host went from
+  `370bb4f` to `f3b48ef`. No migrations pending; preflight passed.
+- **Cron pause kept:** `ehail.cron.disabled` was rewritten and no crontab lines were installed. This is the EA-8 fix, proved on its
+  first deploy.
+- **Live, checked from outside:**
+  - `/`, `/fares`, `/contact`, `/.well-known/security.txt` and the legal pages (dated 1 December 2026) answer 200;
+  - `/login` goes to `/sso/login`;
+  - `/up/realtime` answers `ok` (the fallback runs the dispatch tick on traffic);
+  - `/up/ready` answers 503 with `cron` and `queue_worker` failing, the honest state;
+  - `.env`, the SQLite file and logs answer 403;
+  - `/fares` sends a nonce `script-src`.
+- **Preflight warnings that are owner items:**
+  - **`MAIL_MAILER=log`: no email reaches anyone.** That includes SOS alerts to trusted contacts, which are recorded as not delivered.
+  - No safety escalation contacts are set.
+  - No routing key and no Paystack key, so nobody can book.
+  - The operator's legal details are not set.
+  - Service areas are flagged approximate.
 
 ## 7. Owner items
 
-1. Approve the production deploy (after EA-8 merges). Take a fresh `backups.yml` run+verify (`keys=ehail`) first if the one above is
-   older than the last change.
+1. **Mail:** production runs `MAIL_MAILER=log`, so no email is delivered, including SOS alerts to trusted contacts. Set real
+   SMTP (or copy InfoDot's settings, as on Files and Design), do one controlled send, and set
+   `EHAIL_SAFETY_ONCALL_EMAILS`/`_USER_IDS` and the safety manager contacts.
 2. Decide on Ehail's cron. EA-2 and EA-8 make the pause safe and visible, but not equivalent to a running cron.
 3. Point an uptime monitor at `/up/ready`.
 4. Host `.env`:
@@ -123,7 +130,7 @@ What changes live:
    - leave the SQLite DB settings unset, or set them to WAL/IMMEDIATE;
    - `LOG_LEVEL=warning`;
    - `APP_ENV=production`.
-5. Mail: confirm the host's `MAIL_*` (or copy InfoDot's, as on Files and Design), do one controlled send, and move DMARC beyond `p=none`.
+5. DMARC beyond `p=none` (DNS).
 6. Legal:
    - confirm the responsible party's name ("BluePin Inc" today);
    - name the Information Officer;
