@@ -8,6 +8,7 @@ use App\Domain\Comms\NotificationRouter;
 use App\Domain\Comms\Preferences;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\Concerns\CreatesCommsFixtures;
 use Tests\TestCase;
 
@@ -25,7 +26,7 @@ class PreferencesAndInboxTest extends TestCase
         $this->configurePush();
         $user = User::factory()->create();
         $this->subscribe($user);
-        \Illuminate\Support\Facades\Http::fake(['*' => \Illuminate\Support\Facades\Http::response('', 201)]);
+        Http::fake(['*' => Http::response('', 201)]);
 
         $this->actingAs($user)->getJson(route('ehail.comms.preferences', ['surface' => 'driver']))->assertOk()
             ->assertJsonPath('categories.earnings.channels.push.enabled', true)

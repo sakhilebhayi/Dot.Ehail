@@ -8,6 +8,8 @@ use App\Domain\Fleet\Models\FleetVehicleAssignment;
 use App\Domain\Fleet\VehicleAssignments;
 use App\Domain\Verification\DriverEligibility;
 use App\Domain\Verification\Models\VerificationDocument;
+use App\Domain\Verification\VerificationService;
+use App\Models\DriverProfile;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -92,7 +94,7 @@ class VehicleAssignmentTest extends TestCase
         $this->assertSame(1, FleetVehicleAssignment::query()->open()->where('vehicle_id', $vehicle->id)->count());
         $this->assertSame('reassigned', FleetVehicleAssignment::where('driver_profile_id', $firstProfile->id)->value('end_reason'));
         $this->assertSame(0, VerificationDocument::where('vehicle_id', $vehicle->id)->where('driver_profile_id', $firstProfile->id)->count());
-        $this->assertSame('verified', app(\App\Domain\Verification\VerificationService::class)->vehicleStatus($vehicle->fresh())['status']);
+        $this->assertSame('verified', app(VerificationService::class)->vehicleStatus($vehicle->fresh())['status']);
         // The documents' uploader (who may open the files) is unchanged.
         $this->assertSame([$first->id], VerificationDocument::where('vehicle_id', $vehicle->id)->distinct()->pluck('user_id')->all());
     }
@@ -111,7 +113,7 @@ class VehicleAssignmentTest extends TestCase
     public function test_a_drivers_own_car_cannot_be_assigned_by_the_fleet(): void
     {
         $driver = $this->makeApprovedDriver();
-        $profile = \App\Models\DriverProfile::withoutGlobalScope('user')->where('user_id', $driver->id)->first();
+        $profile = DriverProfile::withoutGlobalScope('user')->where('user_id', $driver->id)->first();
         $vehicle = $profile->vehicles()->first();
         $fleet = $profile->fleet;
 

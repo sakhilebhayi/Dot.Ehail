@@ -4,6 +4,7 @@ namespace Tests\Concerns;
 
 use App\Domain\Fleet\FleetVehicles;
 use App\Domain\Fleet\VehicleAssignments;
+use App\Domain\Verification\DocumentRequirements;
 use App\Models\DriverProfile;
 use App\Models\Fleet;
 use App\Models\User;
@@ -33,7 +34,7 @@ trait FleetFixtures
         $user = User::factory()->withPersonalTeam()->create(['name' => $name]);
         $profile = DriverProfile::factory()->for($user)->create(['fleet_id' => $fleet->id, 'status' => $status]);
 
-        foreach (app(\App\Domain\Verification\DocumentRequirements::class)->required('driver', null) as $type => $rule) {
+        foreach (app(DocumentRequirements::class)->required('driver', null) as $type => $rule) {
             $this->approvedDocument($profile, $type, null, $rule['expiry_required'] ? now()->addYear()->toDateString() : null);
         }
 
@@ -60,7 +61,7 @@ trait FleetFixtures
         $vehicle->refresh();
 
         if ($documents) {
-            foreach (app(\App\Domain\Verification\DocumentRequirements::class)->required('vehicle', $vehicle->type) as $type => $rule) {
+            foreach (app(DocumentRequirements::class)->required('vehicle', $vehicle->type) as $type => $rule) {
                 $this->approvedDocument($profile, $type, $vehicle, $rule['expiry_required'] ? now()->addYear()->toDateString() : null);
             }
         }

@@ -73,7 +73,7 @@ class TripShareService
                 (string) $contact->name,
                 RideSafety::firstName($creator->name, 'Someone'),
                 $url,
-                $share->expires_at->copy()->timezone(\App\Support\Ui\LocalTime::timezone())->format('j M Y, H:i').' '.\App\Support\Ui\LocalTime::label(),
+                $share->expires_at->copy()->timezone(LocalTime::timezone())->format('j M Y, H:i').' '.LocalTime::label(),
                 $this->contacts->optOutUrl($contact),
             ));
         }

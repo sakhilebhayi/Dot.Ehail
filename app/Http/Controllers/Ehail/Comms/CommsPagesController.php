@@ -11,10 +11,11 @@ use App\Domain\Comms\Preferences;
 use App\Domain\Comms\Push\PushSubscriptions;
 use App\Domain\Comms\Push\VapidKeys;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Support\Ui\RoleHome;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\View\View;
 
 /**
@@ -57,6 +58,7 @@ class CommsPagesController extends Controller
     public function settings(Request $request, ChannelStatus $status, VapidKeys $vapid, PushSubscriptions $subscriptions): View
     {
         $surface = self::surfaceOf($request);
+
         return view('comms.pages.settings', [
             'surface' => $surface,
             'routePrefix' => self::routePrefix($surface),
@@ -70,7 +72,7 @@ class CommsPagesController extends Controller
      *
      * @return array<string, array{title: string, at: string}>
      */
-    private function recentByCategory(\App\Models\User $user): array
+    private function recentByCategory(User $user): array
     {
         $latest = NotificationDelivery::where('user_id', $user->id)->where('channel', NotificationDelivery::IN_APP)
             ->whereNotNull('notification_id')->orderByDesc('id')->limit(300)->get(['category', 'notification_id', 'created_at'])

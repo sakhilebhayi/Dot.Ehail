@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Ride;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 /**
@@ -61,7 +62,7 @@ class BookingController extends Controller
      * then the place is left out). The passenger's own history only; nothing is shared or stored anew.
      *
      * @param  list<string>  $saved
-     * @return \Illuminate\Support\Collection<int, array{name: string, detail: string, label: string, lat: float, lng: float}>
+     * @return Collection<int, array{name: string, detail: string, label: string, lat: float, lng: float}>
      */
     private function recentDestinations(int $userId, array $saved)
     {

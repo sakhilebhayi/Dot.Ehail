@@ -5,16 +5,24 @@
 // -> prints one JSON line. It refuses to run against any database but the suite's own temporary file.
 
 use App\Domain\Business\BusinessAccounts;
+use App\Domain\Dispatch\AvailabilityService;
+use App\Domain\Dispatch\Models\DriverAvailability;
 use App\Domain\Fleet\FleetRegistration;
 use App\Domain\Ops\Access\OpsRoleAssignment;
+use App\Domain\Rides\RideStateMachine;
+use App\Domain\Rides\TransitionOptions;
 use App\Domain\Verification\DocumentRequirements;
 use App\Domain\Verification\DocumentStatus;
 use App\Domain\Verification\Models\VerificationDocument;
+use App\Enums\RideActor;
+use App\Enums\RideStatus;
 use App\Models\DriverProfile;
 use App\Models\Fleet;
+use App\Models\Ride;
 use App\Models\User;
 use App\Models\Vehicle;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -111,7 +119,7 @@ switch ($cmd) {
         $updates = [];
         foreach ($in['columns'] as $column) {
             if ($row->{$column} !== null) {
-                $updates[$column] = \Illuminate\Support\Carbon::parse($row->{$column})->subSeconds((int) $in['seconds'])->format('Y-m-d H:i:s');
+                $updates[$column] = Carbon::parse($row->{$column})->subSeconds((int) $in['seconds'])->format('Y-m-d H:i:s');
             }
         }
         DB::table($in['table'])->where('id', $in['id'])->update($updates);
@@ -125,12 +133,12 @@ switch ($cmd) {
 
     case 'offline-all':
         // Between specs: nobody from an earlier spec stays online to take the next spec's offers.
-        $service = app(\App\Domain\Dispatch\AvailabilityService::class);
-        $ids = \App\Domain\Dispatch\Models\DriverAvailability::query()->whereIn('state', ['online', 'paused'])->pluck('user_id');
+        $service = app(AvailabilityService::class);
+        $ids = DriverAvailability::query()->whereIn('state', ['online', 'paused'])->pluck('user_id');
         foreach ($ids as $id) {
             try {
                 $service->goOffline(User::findOrFail($id));
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 // On a trip: offline is refused until the trip ends (that driver is never reused).
             }
         }
@@ -138,11 +146,11 @@ switch ($cmd) {
         $operator = User::where('is_platform_operator', true)->first() ?? $makeUser(['email' => 'e2e-reset-operator@example.test', 'name' => 'E2E Reset']);
         $operator->forceFill(['is_platform_operator' => true])->save();
         $cancelled = 0;
-        foreach (\App\Models\Ride::query()->whereIn('status', ['requested', 'searching', 'driver_assigned', 'driver_arriving', 'driver_arrived'])->get() as $ride) {
+        foreach (Ride::query()->whereIn('status', ['requested', 'searching', 'driver_assigned', 'driver_arriving', 'driver_arrived'])->get() as $ride) {
             try {
-                app(\App\Domain\Rides\RideStateMachine::class)->transition($ride, \App\Enums\RideStatus::CancelledByOperator, \App\Enums\RideActor::Operator, $operator, new \App\Domain\Rides\TransitionOptions(reason: 'e2e_reset'));
+                app(RideStateMachine::class)->transition($ride, RideStatus::CancelledByOperator, RideActor::Operator, $operator, new TransitionOptions(reason: 'e2e_reset'));
                 $cancelled++;
-            } catch (\Throwable) {
+            } catch (Throwable) {
                 // Already moved on.
             }
         }

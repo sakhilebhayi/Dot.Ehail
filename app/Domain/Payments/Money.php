@@ -2,6 +2,8 @@
 
 namespace App\Domain\Payments;
 
+use App\Support\Ui\MoneyFormatter;
+
 /**
  * Integer minor-unit helpers. No float arithmetic on amounts: decimals are converted by string,
  * percentages by basis points with half-up rounding.
@@ -42,7 +44,7 @@ final class Money
     public static function format(int $minor, ?string $currency = null): string
     {
         // The platform's one money text (D-1903).
-        return \App\Support\Ui\MoneyFormatter::format($minor, $currency ?? self::currency());
+        return MoneyFormatter::format($minor, $currency ?? self::currency());
     }
 
     /** Minor units as a plain decimal string for CSV ("125.50"). */

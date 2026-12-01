@@ -14,6 +14,7 @@ use App\Http\Controllers\Ehail\OperatorRideController;
 use App\Http\Controllers\Ehail\PaystackWebhookController;
 use App\Http\Controllers\Ehail\RideController;
 use App\Http\Controllers\Ehail\RideLifecycleController;
+use App\Http\Controllers\Ehail\RideOpenController;
 use App\Http\Controllers\Ehail\RidePaymentController;
 use App\Http\Controllers\Ehail\RideRatingController;
 use App\Http\Controllers\Ehail\RideRequestController;
@@ -114,7 +115,7 @@ Route::middleware([
     Route::get('/rides/available', [RideLifecycleController::class, 'available'])->name('rides.available');
     Route::get('/rides/{ride}', [RideController::class, 'show'])->name('rides.show');
     // EA-5 (U-02): the link every notice carries; sends each person to their own Route Line ride page.
-    Route::get('/rides/{ride}/open', \App\Http\Controllers\Ehail\RideOpenController::class)->name('rides.open');
+    Route::get('/rides/{ride}/open', RideOpenController::class)->name('rides.open');
     Route::post('/rides/{ride}/accept', [RideLifecycleController::class, 'accept'])->middleware('throttle:ehail-ride-writes')->name('rides.accept');
     Route::patch('/rides/{ride}/advance', [RideLifecycleController::class, 'advance'])->middleware('throttle:ehail-ride-writes')->name('rides.advance');
     Route::post('/rides/{ride}/cancel', [RideLifecycleController::class, 'cancel'])->middleware('throttle:ehail-ride-writes')->name('rides.cancel');

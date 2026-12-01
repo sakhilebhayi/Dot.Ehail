@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers\Ehail;
 
-use App\Http\Controllers\Controller;
 use App\Domain\Dispatch\Models\DriverAvailability;
 use App\Domain\Earnings\EarningsService;
 use App\Domain\Fleet\FleetAccess;
 use App\Domain\Fleet\FleetAlerts;
 use App\Domain\Ops\Access\OpsAccess;
 use App\Domain\Ops\Live\LiveBoard;
+use App\Http\Controllers\Controller;
 use App\Models\DriverProfile;
 use App\Models\Fleet;
-use App\Models\Vehicle;
 use App\Models\Ride;
 use App\Models\Team;
+use App\Models\Vehicle;
+use App\Support\Ui\AppsSwitcher;
 use App\Support\Ui\BookingReadiness;
 use App\Support\Ui\LandingAction;
 use Illuminate\Http\Request;
@@ -40,7 +41,7 @@ class DashboardController extends Controller
             ->where(fn ($q) => $q->where('active_passenger_id', $user->id)->orWhere('active_driver_id', $user->id))
             ->first();
         if ($activeTrip !== null) {
-            $request->attributes->set(\App\Support\Ui\AppsSwitcher::CACHE_ONLY_ATTRIBUTE, true);
+            $request->attributes->set(AppsSwitcher::CACHE_ONLY_ATTRIBUTE, true);
         }
 
         $isOperator = $user->isPlatformOperator();

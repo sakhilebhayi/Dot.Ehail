@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Comms;
 
+use App\Domain\Comms\ChannelStatus;
 use App\Domain\Comms\CommsMessage;
 use App\Domain\Comms\DeliveryWorker;
 use App\Domain\Comms\Mail\CommsMail;
@@ -9,24 +10,27 @@ use App\Domain\Comms\Models\NotificationDelivery;
 use App\Domain\Comms\Models\PushSubscription;
 use App\Domain\Comms\NotificationRouter;
 use App\Domain\Comms\Push\Base64Url;
+use App\Domain\Comms\Push\EcKeys;
 use App\Domain\Comms\Push\PayloadEncrypter;
+use App\Domain\Comms\Push\VapidKeys;
 use App\Domain\Comms\Push\WebPushClient;
-use App\Domain\Comms\Models\SmsNumber;
 use App\Domain\Safety\Notifications\SafetyUpdateNotification;
 use App\Domain\Safety\Sms\SmsGateway;
 use App\Domain\Safety\Sms\SmsResult;
 use App\Jobs\SendNotifyEvent;
+use App\Models\Ride;
 use App\Models\User;
 use App\Notifications\RideCompletedNotification;
 use App\Notifications\RideNoticeNotification;
-use App\Models\Ride;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Tests\Concerns\CreatesCommsFixtures;
 use Tests\TestCase;
+use Tests\Unit\Comms\PayloadEncrypterTest;
 
 /**
  * Idempotency, retries with backoff, honest mail status, push subscription lifecycle against a
@@ -96,7 +100,7 @@ class DeliveryTest extends TestCase
     public function test_the_vapid_token_is_a_valid_es256_jwt_for_the_push_service_origin(): void
     {
         $this->configurePush();
-        $header = app(\App\Domain\Comms\Push\VapidKeys::class)->authorization('https://fcm.googleapis.com');
+        $header = app(VapidKeys::class)->authorization('https://fcm.googleapis.com');
         preg_match('/^vapid t=([^.]+)\.([^.]+)\.([^,]+), k=(.+)$/', $header, $m);
 
         $claims = json_decode(Base64Url::decode($m[2]), true);
@@ -104,8 +108,8 @@ class DeliveryTest extends TestCase
         $this->assertSame('mailto:no-reply@infodot.co.za', $claims['sub']);
         $this->assertLessThanOrEqual(now()->addDay()->timestamp, $claims['exp'], 'RFC 8292: at most 24 hours');
 
-        $public = \App\Domain\Comms\Push\EcKeys::publicKey(Base64Url::decode($m[4]));
-        $this->assertSame(1, openssl_verify($m[1].'.'.$m[2], \Tests\Unit\Comms\PayloadEncrypterTest::der(Base64Url::decode($m[3])), $public, OPENSSL_ALGO_SHA256));
+        $public = EcKeys::publicKey(Base64Url::decode($m[4]));
+        $this->assertSame(1, openssl_verify($m[1].'.'.$m[2], PayloadEncrypterTest::der(Base64Url::decode($m[3])), $public, OPENSSL_ALGO_SHA256));
     }
 
     public function test_a_gone_subscription_is_revoked_and_the_delivery_failed_never_sent(): void
@@ -220,7 +224,7 @@ class DeliveryTest extends TestCase
     public function test_push_subscription_lifecycle_through_the_api(): void
     {
         $user = User::factory()->create();
-        $keys = \App\Domain\Comms\Push\EcKeys::generate();
+        $keys = EcKeys::generate();
         $body = ['endpoint' => 'https://fcm.googleapis.com/fcm/send/abc', 'keys' => ['p256dh' => Base64Url::encode($keys['public']), 'auth' => Base64Url::encode(random_bytes(16))]];
 
         $this->actingAs($user)->postJson(route('ehail.comms.push.subscribe'), $body)->assertStatus(503)->assertJsonPath('error', 'push_not_configured');
@@ -353,7 +357,7 @@ class DeliveryTest extends TestCase
         $passenger = User::factory()->withPersonalTeam()->create();
         $driver = User::factory()->withPersonalTeam()->create();
         foreach ([$passenger, $driver] as $person) {
-            $person->currentTeam->forceFill(['infodot_team_uuid' => (string) \Illuminate\Support\Str::uuid()])->save();
+            $person->currentTeam->forceFill(['infodot_team_uuid' => (string) Str::uuid()])->save();
         }
         $ride = Ride::forceCreate(['passenger_id' => $passenger->id, 'driver_id' => $driver->id, 'status' => 'cancelled_by_passenger', 'pickup_address' => 'A', 'dropoff_address' => 'B', 'vehicle_type' => 'standard']);
 
@@ -404,8 +408,8 @@ class DeliveryTest extends TestCase
             }
         };
         $this->app->instance(SmsGateway::class, $fake);
-        $this->app->forgetInstance(\App\Domain\Comms\ChannelStatus::class);
-        $this->app->forgetInstance(\App\Domain\Comms\DeliveryWorker::class);
+        $this->app->forgetInstance(ChannelStatus::class);
+        $this->app->forgetInstance(DeliveryWorker::class);
 
         return $fake;
     }

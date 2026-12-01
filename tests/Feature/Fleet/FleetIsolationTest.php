@@ -2,7 +2,11 @@
 
 namespace Tests\Feature\Fleet;
 
+use App\Domain\Fleet\FleetAccess;
 use App\Domain\Fleet\FleetRegistration;
+use App\Domain\Fleet\Models\FleetMember;
+use App\Models\DriverProfile;
+use App\Models\Fleet;
 use App\Models\Ride;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -23,7 +27,7 @@ class FleetIsolationTest extends TestCase
     private const PAGES = ['fleet.home', 'fleet.drivers', 'fleet.vehicles', 'fleet.maintenance', 'fleet.documents', 'fleet.earnings', 'fleet.trips', 'fleet.alerts', 'fleet.settings'];
 
     /**
-     * @return array{a: \App\Models\Fleet, b: \App\Models\Fleet, ownerA: User, ownerB: User, manager: User, operator: User, stranger: User, vehicleA: Vehicle, vehicleB: Vehicle}
+     * @return array{a: Fleet, b: Fleet, ownerA: User, ownerB: User, manager: User, operator: User, stranger: User, vehicleA: Vehicle, vehicleB: Vehicle}
      */
     private function world(): array
     {
@@ -63,7 +67,7 @@ class FleetIsolationTest extends TestCase
         $this->actingAs($w['ownerA'])->get(route('fleet.vehicles', ['fleet' => $w['b']->id]))->assertNotFound();
         $this->actingAs($w['ownerA'])->get(route('fleet.vehicles.show', $w['vehicleB']))->assertNotFound();
         $this->actingAs($w['ownerA'])->post(route('fleet.vehicles.unassign', $w['vehicleB']))->assertNotFound();
-        $profileB = \App\Models\DriverProfile::withoutGlobalScope('user')->where('fleet_id', $w['b']->id)->first();
+        $profileB = DriverProfile::withoutGlobalScope('user')->where('fleet_id', $w['b']->id)->first();
         $this->actingAs($w['ownerA'])->get(route('fleet.drivers.show', $profileB->id))->assertNotFound();
         $this->assertNotNull($w['vehicleB']->fresh()->driver_profile_id);
     }
@@ -82,8 +86,8 @@ class FleetIsolationTest extends TestCase
     public function test_identity_numbers_never_appear_by_default_and_documents_are_status_only(): void
     {
         $w = $this->world();
-        $profileA = \App\Models\DriverProfile::withoutGlobalScope('user')->where('fleet_id', $w['a']->id)->first();
-        $pending = \App\Models\DriverProfile::factory()->create(['fleet_id' => $w['a']->id, 'status' => 'pending', 'license_number' => 'LIC-PENDING-4455']);
+        $profileA = DriverProfile::withoutGlobalScope('user')->where('fleet_id', $w['a']->id)->first();
+        $pending = DriverProfile::factory()->create(['fleet_id' => $w['a']->id, 'status' => 'pending', 'license_number' => 'LIC-PENDING-4455']);
 
         foreach ([route('fleet.drivers'), route('fleet.drivers.show', $profileA->id), route('fleet.documents', ['show' => 'all'])] as $url) {
             $this->actingAs($w['ownerA'])->get($url)->assertOk()
@@ -95,7 +99,7 @@ class FleetIsolationTest extends TestCase
         $this->actingAs($w['ownerA'])->get(route('fleet.drivers'))->assertSee('•••• 4455')->assertDontSee('LIC-PENDING-4455');
         // Managers never, even when the owner was granted the right.
         $this->actingAs($w['manager'])->get(route('fleet.vehicles'))->assertOk();
-        $this->assertFalse(app(\App\Domain\Fleet\FleetAccess::class)->seesMaskedIdentity($w['manager'], $w['a']));
+        $this->assertFalse(app(FleetAccess::class)->seesMaskedIdentity($w['manager'], $w['a']));
     }
 
     public function test_a_manager_sees_only_the_areas_they_were_given(): void
@@ -112,7 +116,7 @@ class FleetIsolationTest extends TestCase
         $this->actingAs($w['manager'])->get(route('fleet.vehicles'))->assertSee('ALPHA 1 GP')->assertDontSee('BRAVO 2 GP');
 
         // Revoked: the fleet is gone for them.
-        $member = \App\Domain\Fleet\Models\FleetMember::where('user_id', $w['manager']->id)->sole();
+        $member = FleetMember::where('user_id', $w['manager']->id)->sole();
         app(FleetRegistration::class)->revokeManager($w['a'], $member, $w['ownerA']);
         $this->actingAs($w['manager'])->get(route('fleet.vehicles', ['fleet' => $w['a']->id]))->assertNotFound();
     }

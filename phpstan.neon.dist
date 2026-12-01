@@ -1,9 +1,9 @@
 includes:
     - vendor/larastan/larastan/extension.neon
+    # EA-7 (Q-04): the debt PHPStan found on its first run (2026-12-01). New errors fail CI; shrink this, never grow it.
+    - phpstan-baseline.neon
 
 parameters:
     level: 5
     paths:
         - app
-    excludePaths:
-        - app/Console/Kernel.php
