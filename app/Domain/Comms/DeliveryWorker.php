@@ -30,6 +30,8 @@ final class DeliveryWorker
     /** Push about a trip that is this old is no longer useful. */
     private const TRIP_PUSH_STALE_MINUTES = 30;
 
+    private const TRIP_EMAIL_STALE_MINUTES = 60;
+
     public function __construct(
         private readonly WebPushClient $push,
         private readonly PushSubscriptions $subscriptions,
@@ -97,6 +99,15 @@ final class DeliveryWorker
 
         if ($user === null) {
             $this->finish($delivery, NotificationDelivery::SKIPPED, 'recipient_gone');
+
+            return;
+        }
+
+        // A trip email that could not leave for an hour (the cron or queue was down) describes a moment that has
+        // passed ("your driver is arriving"): skipped, and recorded as expired, rather than sent days late (E-07).
+        if ($delivery->channel === NotificationDelivery::EMAIL && $delivery->category === 'trip'
+            && $delivery->created_at?->lt(now()->subMinutes(self::TRIP_EMAIL_STALE_MINUTES))) {
+            $this->finish($delivery, NotificationDelivery::SKIPPED, 'expired');
 
             return;
         }
@@ -256,8 +267,7 @@ final class DeliveryWorker
         match (true) {
             $result->wasSent() => $this->finish($delivery, NotificationDelivery::SENT),
             $result->status === 'skipped' => $this->finish($delivery, NotificationDelivery::SKIPPED, (string) $result->error),
-            in_array($result->error, ['provider_unreachable', 'provider_error'], true) || str_starts_with((string) $result->error, 'provider_http_5') || $result->error === 'provider_http_429'
-                => $this->retryOrFail($delivery, (string) $result->error),
+            in_array($result->error, ['provider_unreachable', 'provider_error'], true) || str_starts_with((string) $result->error, 'provider_http_5') || $result->error === 'provider_http_429' => $this->retryOrFail($delivery, (string) $result->error),
             default => $this->finish($delivery, NotificationDelivery::FAILED, (string) $result->error),
         };
     }

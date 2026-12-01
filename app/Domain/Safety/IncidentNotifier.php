@@ -52,21 +52,9 @@ class IncidentNotifier
         $numbers = $this->emergencyNumbers();
         $firstName = RideSafety::firstName($person->name, 'Your contact');
 
+        // SMS to every contact first, then email (EA-3, E-04): a slow or hung SMTP server must not hold back the
+        // faster channel to the next contact. SMTP itself is capped by MAIL_TIMEOUT (config/mail.php).
         foreach ($contacts as $contact) {
-            $row = $this->record($incident, 'mail', 'trusted_contact', $contact->id, 'Email to '.$contact->maskedLabel(), 'sos_alert', IncidentNotification::PENDING);
-            $result = $this->mail->send((string) $contact->email, new SosAlertMail(
-                (string) $contact->name,
-                $firstName,
-                $incident->reference,
-                $incident->created_at->copy()->timezone(LocalTime::timezone())->format('j M Y, H:i').' '.LocalTime::label(),
-                $shareUrl,
-                $vehicle,
-                $location,
-                $numbers,
-                $this->contacts->optOutUrl($contact),
-            ));
-            $this->finish($row, $result['status'], $result['error']);
-
             if (blank($contact->phone)) {
                 continue;
             }
@@ -85,6 +73,22 @@ class IncidentNotifier
                 .' Dot.Ehail does not dispatch emergency services. Police 10111, ambulance 10177, mobile 112.';
             $sent = $this->sms->send((string) $contact->phone, $text);
             $this->finish($smsRow, $sent->status, $sent->error, $sent->providerMessageId);
+        }
+
+        foreach ($contacts as $contact) {
+            $row = $this->record($incident, 'mail', 'trusted_contact', $contact->id, 'Email to '.$contact->maskedLabel(), 'sos_alert', IncidentNotification::PENDING);
+            $result = $this->mail->send((string) $contact->email, new SosAlertMail(
+                (string) $contact->name,
+                $firstName,
+                $incident->reference,
+                $incident->created_at->copy()->timezone(LocalTime::timezone())->format('j M Y, H:i').' '.LocalTime::label(),
+                $shareUrl,
+                $vehicle,
+                $location,
+                $numbers,
+                $this->contacts->optOutUrl($contact),
+            ));
+            $this->finish($row, $result['status'], $result['error']);
         }
     }
 

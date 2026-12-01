@@ -5,13 +5,17 @@ namespace App\Domain\Payments\Receipts;
 use App\Domain\Payments\Models\Receipt;
 use App\Domain\Payments\Money;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
  * Emails the receipt (link to the print-friendly page, which is the receipt of record).
+ *
+ * EA-3 (E-05/E-08): queued, so an SMTP failure is retried and recorded in failed_jobs instead of
+ * turning the request that caused it into a 500 after its database write.
  */
-class ReceiptIssuedNotification extends Notification
+class ReceiptIssuedNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 

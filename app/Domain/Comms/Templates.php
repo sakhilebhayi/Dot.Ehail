@@ -4,8 +4,10 @@ namespace App\Domain\Comms;
 
 use App\Domain\Earnings\Models\IncentiveProgress;
 use App\Domain\Earnings\Models\Payout;
+use App\Domain\Ops\Drivers\DriverSuspension;
 use App\Domain\Payments\Models\Receipt;
 use App\Domain\Payments\Money;
+use App\Models\DriverProfile;
 use App\Models\Ride;
 use App\Models\User;
 use App\Models\Vehicle;
@@ -193,6 +195,55 @@ final class Templates
             Route::has('drive.home') ? route('drive.home', [], false) : null,
             "offer-{$driver->id}", replaceUnread: true,
             data: ['ride_id' => $rideId, 'offer_id' => $offerId, 'expires_at' => $expiresAt?->toIso8601String()]);
+    }
+
+    /**
+     * A fleet decided a driver's application (EA-3, E-02). Notify, when configured, owns the email.
+     */
+    public function driverApplicationDecided(DriverProfile $profile, string $decision): ?CommsMessage
+    {
+        $driver = User::find($profile->user_id);
+
+        if ($driver === null || ! in_array($decision, ['approved', 'rejected'], true)) {
+            return null;
+        }
+
+        $url = Route::has('drive.onboarding') ? route('drive.onboarding', [], false) : null;
+
+        return $decision === 'approved'
+            ? new CommsMessage($driver, 'driver_application_decided', "driver-application:{$profile->id}:approved",
+                'Your driver application was approved',
+                'You can now finish your documents and go online from the Drive screen.', $url, null,
+                data: ['driver_profile_id' => $profile->id, 'decision' => 'approved'])
+            : new CommsMessage($driver, 'driver_application_decided', "driver-application:{$profile->id}:rejected",
+                'Your driver application was not approved',
+                'Reason: '.mb_substr((string) ($profile->rejected_reason ?: 'not given'), 0, 160).'. Contact the fleet or support if you think this is wrong.',
+                $url, null, data: ['driver_profile_id' => $profile->id, 'decision' => 'rejected']);
+    }
+
+    /**
+     * Ops suspended a driver, lifted a suspension, or decided an appeal (EA-3, E-03).
+     *
+     * @param  'suspended'|'lifted'|'appeal_upheld'|'appeal_rejected'  $what
+     */
+    public function driverSuspension(DriverSuspension $suspension, string $what): ?CommsMessage
+    {
+        $driver = User::find($suspension->user_id);
+
+        if ($driver === null) {
+            return null;
+        }
+
+        $url = Route::has('drive.account') ? route('drive.account', [], false) : null;
+        [$title, $body] = match ($what) {
+            'suspended' => ['Your driver account is suspended', 'You have been taken offline and cannot take rides for now. You can appeal from your account page.'],
+            'lifted' => ['Your suspension was lifted', 'You can go online again from the Drive screen.'],
+            'appeal_upheld' => ['Your appeal was upheld', 'The suspension is lifted. You can go online again from the Drive screen.'],
+            'appeal_rejected' => ['Your appeal was not upheld', 'The suspension stays in place. Contact support if anything has changed.'],
+        };
+
+        return new CommsMessage($driver, 'driver_suspension_'.$what, "driver-suspension:{$suspension->id}:{$what}",
+            $title, $body, $url, null, data: ['suspension_id' => $suspension->id]);
     }
 
     private function rideUrl(Ride $ride): ?string

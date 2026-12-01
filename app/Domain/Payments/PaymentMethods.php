@@ -12,10 +12,12 @@ use App\Enums\RideStatus;
 use App\Exceptions\Payments\PaymentGatewayException;
 use App\Models\Ride;
 use App\Models\User;
+use App\Notifications\SecurityNotices;
 use App\Services\Payments\Paystack\PaystackAuthorization;
 use App\Services\Payments\Paystack\PaystackClient;
 use App\Services\Payments\Paystack\PaystackConfig;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
 /**
@@ -138,6 +140,12 @@ class PaymentMethods
             $fresh = $payment->fresh();
             $this->settlement->paymentSucceeded($fresh);
             app(Refunds::class)->refundCardSetup($fresh);
+
+            if ($saved !== null && ($owner = User::find($payment->user_id))) {
+                SecurityNotices::send($owner, 'card_added', 'A card was added',
+                    'A card ending in '.($saved->last4 ?? '????').' was saved to your Dot.Ehail account.',
+                    Route::has('money.wallet') ? route('money.wallet') : null);
+            }
         }
 
         return ['status' => $outcome, 'method' => $saved];
@@ -165,6 +173,11 @@ class PaymentMethods
                 $next?->forceFill(['is_default' => true])->save();
             }
         });
+
+        if ($owner = User::find($method->user_id)) {
+            SecurityNotices::send($owner, 'card_removed', 'A card was removed',
+                'The card ending in '.($method->last4 ?? '????').' was removed from your Dot.Ehail account.');
+        }
     }
 
     /**
