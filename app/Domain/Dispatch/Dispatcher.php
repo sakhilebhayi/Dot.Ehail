@@ -15,6 +15,9 @@ use App\Domain\Rides\RideStateMachine;
 use App\Domain\Rides\RideTimeline;
 use App\Domain\Rides\TransitionOptions;
 use App\Domain\Rides\TripPin;
+use App\Domain\Verification\AssignmentGate;
+use App\Domain\Verification\DocumentStatus;
+use App\Domain\Verification\Models\VerificationDocument;
 use App\Enums\CancelReason;
 use App\Enums\RideActor;
 use App\Enums\RideStatus;
@@ -204,7 +207,14 @@ class Dispatcher
             throw new DispatchRefused('not_your_offer', 'That offer was not made to you.', 403);
         }
 
-        return $answer === 'accept' ? $this->accept($offer, $driver) : $this->decline($offer, $driver, $reason);
+        if ($answer === 'accept') {
+            $this->assertMayTakeRides($driver, $offer->vehicle_id ? Vehicle::find($offer->vehicle_id) : null,
+                fn (string $message) => new DispatchRefused('not_eligible', $message, 403));
+
+            return $this->accept($offer, $driver);
+        }
+
+        return $this->decline($offer, $driver, $reason);
     }
 
     public function markSeen(RideOffer $offer, User $driver): void
@@ -219,12 +229,33 @@ class Dispatcher
      */
     public function claimFromBoard(Ride $ride, User $driver): Ride
     {
-        if (! $this->onBoard($ride) && ! RideOffer::where('pending_ride_id', $ride->id)->where('driver_id', $driver->id)->exists()) {
+        // Off the board, only the driver holding a live (pending, unexpired) offer may claim (F-05).
+        if (! $this->onBoard($ride) && ! RideOffer::where('pending_ride_id', $ride->id)->where('driver_id', $driver->id)
+            ->where('status', RideOffer::PENDING)->where('expires_at', '>', now())->exists()) {
             throw new InvalidRideTransition('That ride is not open to claim yet.');
         }
 
+        $this->assertMayTakeRides($driver, null, fn (string $message) => new InvalidRideTransition($message));
+
         return $this->machine->transition($ride, RideStatus::DriverAssigned, RideActor::Driver, $driver,
             new TransitionOptions(key: "board:{$ride->id}:{$driver->id}:{$ride->reassignment_count}", reason: 'open_board_claim'));
+    }
+
+    /**
+     * The go-online gate again, at the moment of taking a ride (X-01). A driver who fails is taken offline.
+     *
+     * @param  callable(string): \Throwable  $refuse
+     */
+    private function assertMayTakeRides(User $driver, ?Vehicle $vehicle, callable $refuse): void
+    {
+        $gate = app(AssignmentGate::class);
+        $refusal = $gate->refusal($driver, $vehicle);
+
+        if ($refusal !== null) {
+            $gate->takeOffline($driver, $refusal->codes(), 'take_ride');
+
+            throw $refuse(AssignmentGate::message($refusal));
+        }
     }
 
     public function onBoard(Ride $ride): bool
@@ -506,7 +537,7 @@ class Dispatcher
             ->whereIn('user_id', array_map(fn (DriverPosition $p) => $p->userId, $positions))
             ->where('status', 'approved')->get()->keyBy('user_id');
 
-        return array_values(array_filter($positions, function (DriverPosition $p) use ($vehicles, $profiles, $category, $ride) {
+        $matching = array_values(array_filter($positions, function (DriverPosition $p) use ($vehicles, $profiles, $category, $ride) {
             $vehicle = $p->vehicleId ? ($vehicles[$p->vehicleId] ?? null) : null;
             $profile = $profiles[$p->userId] ?? null;
 
@@ -517,6 +548,39 @@ class Dispatcher
             $vehicle->setRelation('driverProfile', $profile);
 
             return $this->categories->vehicleCanServe($vehicle, $category);
+        }));
+
+        // Documents can expire or be rejected while a driver stays online (X-01, F-02). One query finds the
+        // candidates with an out-of-date or no-longer-approved current document; only those (rare) get the
+        // full go-online gate, so the tick's query count does not grow with the candidate list.
+        $profileIds = array_values(array_filter(array_map(fn (DriverPosition $p) => $profiles[$p->userId]->id ?? null, $matching)));
+        $suspect = $profileIds === [] ? [] : VerificationDocument::query()->current()
+            ->whereIn('driver_profile_id', $profileIds)
+            ->where(fn ($q) => $q->where(fn ($q) => $q->where('status', DocumentStatus::Approved->value)->whereNotNull('expires_on')->whereDate('expires_on', '<', today()->toDateString()))
+                ->orWhereIn('status', [DocumentStatus::Expired->value, DocumentStatus::Rejected->value, DocumentStatus::ResubmissionRequested->value]))
+            ->distinct()->pluck('driver_profile_id')->all();
+
+        if ($suspect === []) {
+            return $matching;
+        }
+
+        $gate = app(AssignmentGate::class);
+
+        return array_values(array_filter($matching, function (DriverPosition $p) use ($gate, $profiles, $vehicles, $suspect) {
+            $profile = $profiles[$p->userId];
+
+            if (! in_array($profile->id, $suspect, true)) {
+                return true;
+            }
+
+            $driver = User::find($p->userId);
+            $refusal = $driver === null ? null : $gate->refusal($driver, $vehicles[$p->vehicleId]);
+
+            if ($driver !== null && $refusal !== null) {
+                $gate->takeOffline($driver, $refusal->codes(), 'dispatch_candidate');
+            }
+
+            return $driver !== null && $refusal === null;
         }));
     }
 

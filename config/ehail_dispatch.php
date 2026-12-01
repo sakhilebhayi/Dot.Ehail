@@ -75,10 +75,19 @@ return [
     'no_show_wait_minutes' => (int) env('EHAIL_NO_SHOW_WAIT_MINUTES', 5),
 
     // Trip PIN (4 digits). Required to start a trip on rides that carry one.
+    // An operator completing a stuck ride may enter a final fare up to the quote plus the larger of this
+    // percentage and this headroom (minor units); above it only an Ops admin may (EA-1, M-03).
+    'operator_completion' => [
+        'max_over_quote_percent' => (int) env('EHAIL_OPERATOR_FARE_MAX_OVER_PERCENT', 50),
+        'min_headroom_minor' => (int) env('EHAIL_OPERATOR_FARE_HEADROOM_MINOR', 20000),
+    ],
+
     'pin' => [
         'required' => (bool) env('EHAIL_PIN_REQUIRED', true),
         'max_attempts' => (int) env('EHAIL_PIN_MAX_ATTEMPTS', 5),
         'lock_minutes' => (int) env('EHAIL_PIN_LOCK_MINUTES', 10),
+        // Repeat lockouts on one ride double the wait up to this cap (EA-1, X-03).
+        'max_lock_minutes' => (int) env('EHAIL_PIN_MAX_LOCK_MINUTES', 720),
     ],
 
     // Idempotency-Key responses are kept this long.

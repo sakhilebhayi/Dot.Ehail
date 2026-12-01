@@ -69,6 +69,8 @@ class EhailDispatchServiceProvider extends ServiceProvider
     {
         // Polling: passenger every 3 s, driver every 2 s, plus headroom for retries and a second tab.
         RateLimiter::for('ehail-feed', fn (Request $request) => Limit::perMinute(90)->by('feed:'.($request->user()?->id ?: $request->ip())));
+        // EA-1 (S-03): the older ride and driver write routes (accept, advance with the trip PIN, cancel, rate, toggle-online).
+        RateLimiter::for('ehail-ride-writes', fn (Request $request) => Limit::perMinute(30)->by('ride-writes:'.($request->user()?->id ?: $request->ip())));
         RateLimiter::for('ehail-heartbeat', fn (Request $request) => Limit::perMinute(60)->by('hb:'.($request->user()?->id ?: $request->ip())));
         RateLimiter::for('ehail-ride-request', fn (Request $request) => Limit::perMinute(10)->by('req:'.($request->user()?->id ?: $request->ip())));
         RateLimiter::for('ehail-ride-action', fn (Request $request) => Limit::perMinute(60)->by('act:'.($request->user()?->id ?: $request->ip())));
