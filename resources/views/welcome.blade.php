@@ -26,7 +26,7 @@
         ['How are drivers checked?', 'Drivers upload their licence, ID and vehicle papers. A person reviews them before the first trip and again when they expire.'],
         ['How can I pay?', 'By card through Paystack, or in cash where the driver accepts it. Business trips go on the company account.'],
         ['Where can I ride?', 'Dot.Ehail starts in South Africa. When you set a pickup, the app tells you straight away whether rides are available there.'],
-        ['Will it eat my data?', 'It is built to be light. Fonts and icons come from our own server and nothing loads from other sites.'],
+        ['Will it eat my data?', 'It is built to be light. Fonts and icons come from our own server; only the map images come from OpenStreetMap, and only on pages that show a map.'],
     ];
 @endphp
 <!DOCTYPE html>

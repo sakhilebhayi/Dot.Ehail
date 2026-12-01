@@ -1,31 +1,32 @@
-_Last updated: 6 August 2026_
+_Last updated: 1 December 2026_
 
-This page explains the cookies Dot.Ehail actually sets. There aren't many. Dot.Ehail doesn't run advertising or analytics trackers, so every cookie below exists to make the platform work, not to profile you or serve you ads.
+This page lists the cookies Dot.Ehail sets and what it keeps in your browser. Dot.Ehail runs no advertising or analytics trackers, so everything below exists to make the service work.
 
 ## Cookies we set
 
 | Cookie | Purpose | Duration |
 |---|---|---|
-| `dot-ehail-session` | Keeps you signed in and remembers your session state as you move around Dot.Ehail. Strictly necessary. | Ends when your session expires or you sign out. |
-| `XSRF-TOKEN` | A security token that protects forms and requests on Dot.Ehail from being forged by another site. Strictly necessary. | Ends when your session expires or you sign out. |
-| `remember_web_...` | Only set if you tick "Remember me" when signing in. Keeps you signed in on that browser after you close it. | Up to 5 years, or until you sign out or clear it. |
+| `dotehail-session` | Keeps you signed in and remembers your session as you move around Dot.Ehail. Strictly necessary. | Until you sign out, or 2 hours of inactivity. |
+| `XSRF-TOKEN` | Protects your forms and requests from being forged by another site. Strictly necessary. | Same as the session. |
+| `eh_device` | A random identifier for this browser, so we can warn you by email when your account is used from a new device. We keep only a keyed fingerprint of it. | 400 days. |
+| `remember_web_...` | Set only on the local sign-in page, which is a fallback, and only if you tick "Remember me". Signing in through InfoDot never sets it. | Until you sign out, or up to 5 years. |
 
-## What we don't use
+## What your browser keeps
 
-Dot.Ehail does not use advertising cookies, third-party analytics or tracking pixels, or cross-site marketing cookies.
+| Key | Where | Purpose |
+|---|---|---|
+| `eh-theme` (and similar theme keys) | local storage | Your light, dark or night theme choice. |
+| `eh-drive-prefs` | local storage | Driver preferences on that phone: navigation app, offer sound, vibration. |
+| `ops-toast` | session storage | A one-off confirmation message on the operations pages. |
 
-## Cookies set by connected platforms
+## Requests to other sites
 
-If you use single sign-on to move between Dot.Ehail and another Dot Ecosystem platform, that platform may set its own cookies once you land on it. Those are covered by that platform's own Cookie Policy, not this one.
+The map is drawn from OpenStreetMap's tile servers, so your browser asks them for map images. That request includes your IP address and the area you are looking at; no cookie is set. Nothing else on our pages loads from another site.
 
 ## Managing cookies
 
-Because Dot.Ehail's cookies are strictly necessary, turning them off in your browser will likely break sign-in and core functionality, including real-time trip tracking. Most browsers let you view, delete, or block cookies through their settings if you'd still like to manage them yourself.
+These cookies are strictly necessary. If you block them, sign-in and trip tracking stop working. You can still view or delete them in your browser settings.
 
-## Changes to this policy
+## Contact
 
-We may update this Cookie Policy if the cookies Dot.Ehail sets change. We'll change the "Last updated" date above when we do.
-
-## Contact us
-
-Questions about this Cookie Policy can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za). See also our [Privacy Policy](/policy) and [Terms & Conditions](/terms).
+Questions: [privacy@infodot.co.za](mailto:privacy@infodot.co.za). See also the [Privacy Policy](/privacy-policy) and the [Terms of Service](/terms-of-service).

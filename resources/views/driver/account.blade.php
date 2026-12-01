@@ -61,7 +61,11 @@
             @if (Route::has('drive.notifications.settings'))
                 <x-eh.list-row title="Notification settings" meta="Push, email and SMS, and what each one reached" icon="settings" :href="route('drive.notifications.settings')" />
             @endif
-            <x-eh.list-row title="Profile and password" icon="account" :href="route('profile.show')" />
+            @if (config('dotsso.enabled') && Route::has('account.settings'))
+                <x-eh.list-row title="Account and sign-in" meta="Your InfoDot sign-in, signed-in devices, closing your account" icon="account" :href="route('account.settings')" />
+            @else
+                <x-eh.list-row title="Profile and password" icon="account" :href="route('profile.show')" />
+            @endif
             @if (Route::has('account.data-export'))
                 <x-eh.list-row title="Download my data" meta="A copy of what Dot.Ehail holds about you" icon="download" :href="route('account.data-export')" />
             @endif

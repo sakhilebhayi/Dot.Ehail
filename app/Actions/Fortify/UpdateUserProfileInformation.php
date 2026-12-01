@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\UpdatesUserProfileInformation;
 
 class UpdateUserProfileInformation implements UpdatesUserProfileInformation
@@ -22,6 +23,14 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
         ])->validateWithBag('updateProfileInformation');
+
+        // Under InfoDot sign-in the name and email are InfoDot's: a local change would drift from the identity and
+        // clear the verified address that business invitations rely on (EA-4, U-04). The photo stays local.
+        if (config('dotsso.enabled') && $user->infodot_user_uuid !== null
+            && ($input['name'] !== $user->name || strtolower((string) $input['email']) !== strtolower((string) $user->email))) {
+            throw ValidationException::withMessages(['email' => 'Your name and email come from InfoDot. Change them there; Dot.Ehail picks them up the next time you sign in.'])
+                ->errorBag('updateProfileInformation');
+        }
 
         if (isset($input['photo'])) {
             $user->updateProfilePhoto($input['photo']);
