@@ -120,14 +120,14 @@ class IncidentNotifier
             ->where('status', IncidentNotification::FAILED)
             ->where('created_at', '>=', now()->subMinutes(30))
             ->where(fn ($q) => $q->whereNull('attempted_at')->orWhere('attempted_at', '<=', now()->subMinutes(2)))
-            ->with('incident')->limit(50)->get()
+            ->limit(50)->get()
             ->groupBy('safety_incident_id');
 
         $tried = 0;
 
         foreach ($failed as $rows) {
-            $incident = $rows->first()->incident;
-            $person = $incident ? User::find($incident->reporter_id) : null;
+            $incident = SafetyIncident::find($rows->first()->safety_incident_id);
+            $person = $incident !== null ? User::find($incident->reporter_id) : null;
 
             if ($person === null) {
                 continue;
