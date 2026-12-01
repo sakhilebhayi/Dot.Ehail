@@ -7,6 +7,7 @@ use App\Mail\SsoClaimCodeMail;
 use App\Models\User;
 use Dot\SsoClient\Contracts\UserProvisioner;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -55,9 +56,33 @@ class EhailProvisioner implements UserProvisioner
 
     public function afterSignIn(Authenticatable $user, array $claims): void
     {
-        // Nothing to stamp here: the session's `ehail.signed_in_at` (RequireRecentSignIn) and the known-device record are set by the
-        // Login event, which the package's session-guard login fires, so a central sign-in satisfies the recent-sign-in gate by itself.
-        // Company teams are not in the OIDC token (phase 3/4). The personal workspace is made at creation.
+        // The session's `ehail.signed_in_at` (RequireRecentSignIn) and the known-device record are set by the Login event.
+        // EA-4 (U-04): the name and email are InfoDot's, and local edits are refused, so InfoDot's current values are
+        // copied here at each sign-in. An email another local account already uses is left alone (and logged).
+        if (! $user instanceof User) {
+            return;
+        }
+
+        $name = trim((string) ($claims['name'] ?? ''));
+        $email = mb_strtolower(trim((string) ($claims['email'] ?? '')));
+        $changes = [];
+
+        if ($name !== '' && $name !== $user->name) {
+            $changes['name'] = mb_substr($name, 0, 255);
+        }
+
+        if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) && $email !== mb_strtolower((string) $user->email)) {
+            if (User::whereRaw('lower(email) = ?', [$email])->whereKeyNot($user->id)->exists()) {
+                Log::warning('InfoDot email not copied: another local account uses it.', ['user_id' => $user->id]);
+            } else {
+                $changes['email'] = $email;
+                $changes['email_verified_at'] = now();
+            }
+        }
+
+        if ($changes !== []) {
+            $user->forceFill($changes)->save();
+        }
     }
 
     public function sendClaimCode(Authenticatable $user, string $code, int $minutes): void

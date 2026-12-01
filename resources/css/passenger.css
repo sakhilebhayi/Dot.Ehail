@@ -456,3 +456,10 @@ a.pax-trip-row:hover { background: var(--eh-surface-2); }
 @media (prefers-reduced-motion: reduce) {
     .pax-progress__bar, .pax-option { transition: none; }
 }
+
+/* Account and sign-in (EA-4): resources/views/account/_settings-body.blade.php */
+.acc-section h2 { margin: 0 0 var(--eh-space-3); font-size: var(--eh-text-xl); }
+.acc-lead { margin: 0 0 var(--eh-space-4); max-width: 65ch; color: var(--eh-ink-2); }
+.acc-note { margin: var(--eh-space-3) 0 0; font-size: var(--eh-text-sm); color: var(--eh-ink-2); }
+.acc-actions { display: flex; flex-wrap: wrap; gap: var(--eh-space-2); margin-top: var(--eh-space-4); }
+.acc-close { max-width: 28rem; }

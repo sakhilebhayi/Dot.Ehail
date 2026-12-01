@@ -51,7 +51,9 @@
         <section aria-labelledby="acc-more">
             <h2 id="acc-more">Your account</h2>
             <ul class="eh-list">
-                @if (Route::has('profile.show'))
+                @if (config('dotsso.enabled') && Route::has('account.settings'))
+                    <li><a class="eh-row" href="{{ route('account.settings') }}"><span class="eh-row__icon"><x-eh.icon name="account" /></span><span class="eh-row__main"><span class="eh-row__title">Account and sign-in</span><span class="eh-row__meta">Your InfoDot sign-in, signed-in devices, closing your account</span></span><span class="eh-row__trail"><x-eh.icon name="chevron-right" /></span></a></li>
+                @elseif (Route::has('profile.show'))
                     <li><a class="eh-row" href="{{ route('profile.show') }}"><span class="eh-row__icon"><x-eh.icon name="account" /></span><span class="eh-row__main"><span class="eh-row__title">Profile and password</span><span class="eh-row__meta">Name, email, password, two-step sign-in, signed-in devices</span></span><span class="eh-row__trail"><x-eh.icon name="chevron-right" /></span></a></li>
                 @endif
                 @if ($inboxRoute)

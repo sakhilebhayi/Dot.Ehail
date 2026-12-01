@@ -1,10 +1,10 @@
-_Last updated: 6 August 2026_
+_Last updated: 1 December 2026_
 
 These Terms & Conditions ("Terms") govern your use of Dot.Ehail and any connected Dot Ecosystem platform you sign in to through it. Dot.Ehail is operated by **BluePin Inc** ("BluePin", "we", "us", "our"). By creating an account or using Dot.Ehail, you agree to these Terms.
 
 ## 1. Your account
 
-You need an account to use Dot.Ehail as a rider, driver, or operator. You're responsible for keeping your password confidential and for everything that happens under your account.
+You need an account to use Dot.Ehail as a rider, driver, or operator. You sign in with your InfoDot account. You're responsible for keeping your InfoDot sign-in safe and for everything that happens under your account.
 
 ## 2. Ecosystem single sign-on
 
@@ -17,6 +17,19 @@ Dot.Ehail lets an operator run a branded e-hailing business: onboard drivers, re
 ## 4. Fares and settlement
 
 Fares are calculated and settled according to the operator's configured pricing. Dot.Ehail facilitates dispatch, tracking, and settlement. The underlying transportation service is provided by the operator and driver, not by BluePin directly.
+
+## 4A. Paying for rides
+
+- **Price.** Before you book, you see a quote for the trip. The fare you pay is the agreed fare, unless you change the trip along the way (a new destination or an extra stop). In that case the fare is re-priced, and your receipt shows the final amount. You get a receipt for every payment.
+- **Cards.** Card payments are processed by Paystack. When you save a card, Paystack charges a small verification amount (R1.00 unless a different amount is shown), which is refunded straight away. A completed card trip is charged to the card you chose.
+- **Cash.** Cash is accepted only where the booking screen offers it. You pay the driver the fare shown in the app.
+- **Business accounts.** Rides billed to a company follow that company's spending rules and approvals. The company is invoiced on its statement and pays on the terms in its agreement with us.
+- **Cancellations and no-shows.** Where a cancellation or no-show fee applies, it appears on your receipt. If an unpaid fare is still outstanding, you may not be able to book until it is settled.
+- **Refunds and disputes.** If you think a charge is wrong, contact support from the trip or your receipt. Refunds go back to the original payment method.
+
+## 4B. Drivers and payouts
+
+Drivers earn the trip fare less the platform commission that applies to their market or fleet. Earnings are paid out to the verified bank account on the driver's account, on the regular payout schedule. A new or changed bank account is held for 72 hours before it can be paid. Drivers must keep their documents and vehicle valid: Dot.Ehail takes a driver offline when a required document expires or is rejected.
 
 ## 5. Acceptable use
 
@@ -49,4 +62,4 @@ These Terms are governed by the laws of the Republic of South Africa, and any di
 
 ## 11. Contact us
 
-Questions about these Terms can be sent to [support@infodot.co.za](mailto:support@infodot.co.za), or via our [Contact page](/contact). For anything about your personal information specifically, see our [Privacy Policy](/policy).
+Questions about these Terms can be sent to [support@infodot.co.za](mailto:support@infodot.co.za). For anything about your personal information, see the [Privacy Policy](/privacy-policy).
