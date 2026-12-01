@@ -131,6 +131,7 @@ class RouteAuthorizationMapTest extends TestCase
         'safety.rides.driver-photo' => 'ride is completed (photo only during an active ride)',
         'geo.rides.driver-location' => 'ride is completed (position only while tracking)',
         'rides.pay.callback' => 'no checkout to confirm (redirects back)',
+        'rides.open' => 'redirects the owner to their own ride page (RideOpenLinkTest covers who lands where)',
         'business.statements.csv' => 'download',
         'money.fleets.earnings.csv' => 'download',
         'pricing.quotes.show' => 'no stored quote fixture (QuotesAndRidesTest covers ownership)',
