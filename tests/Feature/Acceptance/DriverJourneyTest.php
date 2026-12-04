@@ -9,6 +9,8 @@ use App\Domain\Verification\Models\VerificationDocument;
 use App\Models\DriverProfile;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Support\Ui\LocalTime;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\AcceptanceWorld;
 use Tests\TestCase;
@@ -22,6 +24,9 @@ class DriverJourneyTest extends TestCase
 
     public function test_a_driver_onboards_drives_a_trip_and_is_paid_in_the_weekly_batch(): void
     {
+        // Fixed clock at midday local time: the earnings day is the local (SAST) day, which differs from the UTC day for two hours every evening.
+        $this->travelTo(CarbonImmutable::now(LocalTime::timezone())->setTime(12, 0));
+
         $fleet = $this->approvedFleet();
         $operator = $this->operator();
 

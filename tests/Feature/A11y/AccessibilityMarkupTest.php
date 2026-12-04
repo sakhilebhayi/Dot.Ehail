@@ -39,8 +39,10 @@ class AccessibilityMarkupTest extends TestCase
         $xpath = $this->xpath($this->actingAs($user)->get('/ride/trips')->assertOk());
 
         // R-52: the account menu is dot-ui's: a button named "Account menu: <name>" whose avatar is hidden from assistive tech.
+        // dot-ui 0.6.2 (WCAG 2.5.3): the name is a visually hidden span inside the button, not an aria-label.
         $button = $xpath->query('//header//div[contains(@class, "dh-account")]/button')->item(0);
-        $this->assertSame('Account menu: Thandi Mokoena', $button->getAttribute('aria-label'));
+        $this->assertSame('', $button->getAttribute('aria-label'));
+        $this->assertSame('Account menu: Thandi Mokoena', trim($xpath->query('.//span[contains(@class, "dh-sr")]', $button)->item(0)->textContent));
         $this->assertSame('true', $xpath->query('.//span[contains(@class, "dh-avatar")]', $button)->item(0)->getAttribute('aria-hidden'));
         $this->assertSame('TM', trim($xpath->query('.//span[contains(@class, "dh-avatar")]', $button)->item(0)->textContent));
 

@@ -15,6 +15,7 @@ use App\Models\DriverProfile;
 use App\Models\Fleet;
 use App\Models\Ride;
 use App\Models\User;
+use App\Support\Ui\LocalTime;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -32,6 +33,9 @@ class MoneyPermissionsAndReceiptsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // A fixed clock at midday local time: the driver's day is the local (SAST) day, and a run between 22:00 and 24:00 UTC is already
+        // the next local day while the fixtures stamp trips in UTC, which made this file fail for two hours of every day.
+        $this->travelTo(CarbonImmutable::now(LocalTime::timezone())->setTime(12, 0));
         $this->enablePaystack();
         $this->fakeMoneyPaystack();
         config(['money.commission.percent' => 20]);
