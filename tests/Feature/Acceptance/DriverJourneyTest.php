@@ -4,6 +4,8 @@ namespace Tests\Feature\Acceptance;
 
 use App\Domain\Earnings\Models\DriverEarning;
 use App\Domain\Earnings\Models\Payout;
+use App\Domain\Pricing\Models\CommissionPlan;
+use App\Domain\Pricing\Models\PricingRuleSet;
 use App\Domain\Verification\DocumentRequirements;
 use App\Domain\Verification\Models\VerificationDocument;
 use App\Models\DriverProfile;
@@ -26,6 +28,10 @@ class DriverJourneyTest extends TestCase
     {
         // Fixed clock at midday local time: the earnings day is the local (SAST) day, which differs from the UTC day for two hours every evening.
         $this->travelTo(CarbonImmutable::now(LocalTime::timezone())->setTime(12, 0));
+        // The example tariff was published in setUp at the real clock; after midday local time that is later than the pinned clock, so no tariff
+        // would be in force and every quote would say no_tariff. Put its effective date a day before the pinned clock.
+        PricingRuleSet::query()->update(['effective_from' => now()->subDay(), 'published_at' => now()->subDay()]);
+        CommissionPlan::query()->update(['effective_from' => now()->subDay(), 'published_at' => now()->subDay()]);
 
         $fleet = $this->approvedFleet();
         $operator = $this->operator();
