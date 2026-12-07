@@ -19,6 +19,7 @@ use App\Providers\EhailSafetyServiceProvider;
 use App\Providers\EhailSecurityServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\JetstreamServiceProvider;
+use Dot\Connect\DotConnectServiceProvider;
 use Dot\SsoClient\DotSsoServiceProvider;
 
 return [
@@ -43,4 +44,5 @@ return [
     // Must stay last: binds every cross-domain seam to its real implementation (docs/R46_INTEGRATION.md).
     EhailIntegrationServiceProvider::class,
     DotSsoServiceProvider::class,
+    DotConnectServiceProvider::class,
 ];

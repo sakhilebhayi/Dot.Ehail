@@ -71,6 +71,10 @@ class RouteAuthorizationMapTest extends TestCase
         'sso/claim' => 'claim by emailed code (pending record in the session)', 'sso/claim/resend' => 'claim by emailed code', 'sso/claim/cancel' => 'claim by emailed code',
         'sso/logout' => 'sign out here and at InfoDot', 'sso/backchannel-logout' => 'signed logout token from InfoDot',
         'sign-in' => 'public-page sign-in entry (return path checked as a same-origin deep link)',
+        // R-81: Dot Connect's server-to-server routes (packages/dot-connect). Registered always; every one answers 404 while
+        // DOTCONNECT_ENABLED is false, and needs a pass signed by InfoDot (RS256, checked against its keys; never a session) when it is on.
+        'api/connect/v1/events' => 'InfoDot posts changes to people and companies (signed pass, events scope)', 'api/connect/v1/health' => 'signed pass from InfoDot',
+        'api/connect/v1/summary' => 'signed pass (summary scope)', 'api/connect/v1/records' => 'signed pass (records scope, for a person)', 'api/connect/v1/open' => 'signed pass (for a person)',
     ];
 
     /**
