@@ -3,6 +3,9 @@
 // R-46 business routes, loaded from routes/web.php. Routes only: no limiters, gates, aliases or bindings here (route:cache).
 // docs/R46_BUSINESS.md. Every page resolves the signed-in person's membership and checks the role (Abilities);
 // record ids in URLs are looked up inside that account only.
+// R-81: people, departments, policies and settings carry FollowBusinessContext (off unless DOTCONNECT_ENABLED;
+// bootstrap/app.php runs it just ahead of the company check). The landing page, applying, switching, invitations,
+// approvals, booking and its JSON, trips, invoices, statements and billing do NOT: see FollowBusinessContext::DESK.
 
 use App\Http\Controllers\Business\ApprovalController;
 use App\Http\Controllers\Business\BookingController;
@@ -16,6 +19,7 @@ use App\Http\Controllers\Business\ProfileApiController;
 use App\Http\Controllers\Business\SettingsController;
 use App\Http\Controllers\Business\StatementController;
 use App\Http\Controllers\Business\TripController;
+use App\Http\Middleware\FollowBusinessContext;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('business')->name('business.')->group(function () {
@@ -27,18 +31,18 @@ Route::prefix('business')->name('business.')->group(function () {
     Route::post('/invitations/{token}', [InvitationController::class, 'accept'])->name('invitations.accept');
     Route::post('/invitations/listed/{member}', [InvitationController::class, 'acceptListed'])->whereNumber('member')->name('invitations.accept-listed');
 
-    Route::get('/people', [PeopleController::class, 'index'])->name('people');
-    Route::post('/people', [PeopleController::class, 'invite'])->name('people.invite');
-    Route::patch('/people/{member}', [PeopleController::class, 'update'])->whereNumber('member')->name('people.update');
-    Route::delete('/people/{member}', [PeopleController::class, 'destroy'])->whereNumber('member')->name('people.destroy');
+    Route::get('/people', [PeopleController::class, 'index'])->middleware(FollowBusinessContext::class)->name('people');
+    Route::post('/people', [PeopleController::class, 'invite'])->middleware(FollowBusinessContext::class)->name('people.invite');
+    Route::patch('/people/{member}', [PeopleController::class, 'update'])->whereNumber('member')->middleware(FollowBusinessContext::class)->name('people.update');
+    Route::delete('/people/{member}', [PeopleController::class, 'destroy'])->whereNumber('member')->middleware(FollowBusinessContext::class)->name('people.destroy');
 
-    Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
-    Route::patch('/departments/{department}', [DepartmentController::class, 'update'])->whereNumber('department')->name('departments.update');
-    Route::delete('/departments/{department}', [DepartmentController::class, 'destroy'])->whereNumber('department')->name('departments.destroy');
+    Route::post('/departments', [DepartmentController::class, 'store'])->middleware(FollowBusinessContext::class)->name('departments.store');
+    Route::patch('/departments/{department}', [DepartmentController::class, 'update'])->whereNumber('department')->middleware(FollowBusinessContext::class)->name('departments.update');
+    Route::delete('/departments/{department}', [DepartmentController::class, 'destroy'])->whereNumber('department')->middleware(FollowBusinessContext::class)->name('departments.destroy');
 
-    Route::get('/policies', [PolicyController::class, 'index'])->name('policies');
-    Route::post('/policies', [PolicyController::class, 'store'])->name('policies.store');
-    Route::patch('/policies/{policy}', [PolicyController::class, 'update'])->whereNumber('policy')->name('policies.update');
+    Route::get('/policies', [PolicyController::class, 'index'])->middleware(FollowBusinessContext::class)->name('policies');
+    Route::post('/policies', [PolicyController::class, 'store'])->middleware(FollowBusinessContext::class)->name('policies.store');
+    Route::patch('/policies/{policy}', [PolicyController::class, 'update'])->whereNumber('policy')->middleware(FollowBusinessContext::class)->name('policies.update');
 
     Route::get('/approvals', [ApprovalController::class, 'index'])->name('approvals');
     Route::post('/approvals/{approval}/approve', [ApprovalController::class, 'approve'])->whereNumber('approval')->name('approvals.approve');
@@ -53,8 +57,8 @@ Route::prefix('business')->name('business.')->group(function () {
     Route::get('/statements/{statement}', [StatementController::class, 'show'])->whereNumber('statement')->name('statements.show');
     Route::get('/statements/{statement}/csv', [StatementController::class, 'csv'])->whereNumber('statement')->name('statements.csv');
 
-    Route::get('/settings', [SettingsController::class, 'show'])->name('settings');
-    Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
+    Route::get('/settings', [SettingsController::class, 'show'])->middleware(FollowBusinessContext::class)->name('settings');
+    Route::patch('/settings', [SettingsController::class, 'update'])->middleware(FollowBusinessContext::class)->name('settings.update');
     Route::put('/settings/billing', [SettingsController::class, 'billing'])->name('settings.billing');
 
     Route::get('/book', [BookingController::class, 'create'])->name('book');
