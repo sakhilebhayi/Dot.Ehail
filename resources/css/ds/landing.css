@@ -35,6 +35,9 @@ html.lp body { font-size: var(--lp-step-2); }
 .lp-hero h1 { font-family: var(--eh-font-display); font-weight: 700; font-size: clamp(3rem, 6.4vw, 6rem); line-height: 0.92; letter-spacing: -0.02em; margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 11ch; text-wrap: balance; }
 .lp-hero__sentence { font-size: var(--lp-step-2); line-height: 1.45; margin: 0; max-width: 32ch; }
 .lp-hero__actions { display: flex; flex-wrap: wrap; gap: var(--eh-space-3); }
+/* The "not taking rides yet" note under the hero button (EHAIL-01). */
+.lp-hero__status { margin-top: var(--eh-space-5); max-width: 46ch; }
+.lp-close .lp-lede { margin: var(--eh-space-3) 0 0; }
 .lp-hero__links { display: flex; flex-wrap: wrap; gap: var(--eh-space-1) var(--eh-space-5); margin: 0; padding: 0; list-style: none; }
 .lp-hero__links a { display: inline-flex; align-items: center; min-height: var(--eh-target); color: var(--eh-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--eh-rule-strong); text-underline-offset: 0.3em; }
 .lp-hero__links a:hover { text-decoration-color: var(--eh-accent); }

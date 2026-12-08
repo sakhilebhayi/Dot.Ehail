@@ -75,7 +75,8 @@ class PublicPagesTest extends TestCase
         }
         $response->assertSee('SOS does not dispatch police or an ambulance');
         $this->assertSame(8, $xpath->query('//*[@data-lp-stop]')->length, 'every fare term has a stop');
-        $this->assertGreaterThanOrEqual(1, $xpath->query('//section[contains(@class, "lp-hero")]//a[@href="'.route('login').'"][contains(@class, "eh-btn")][contains(., "Sign in to ride")]')->length);
+        $this->assertGreaterThanOrEqual(1, $xpath->query('//section[contains(@class, "lp-hero")]//a[@href="'.route('login').'"][contains(@class, "eh-btn")][contains(., "Sign in and get ready")]')->length, 'bookings are closed in a fresh install, so the button does not promise a ride (EHAIL-01)');
+        $response->assertSee('Not taking rides yet');
 
         $text = preg_replace('/\s+/', ' ', $xpath->query('//body')->item(0)->textContent);
         $this->assertStringNotContainsString("\u{2014}", $text, 'no em dashes');

@@ -293,4 +293,24 @@ class LandingTest extends TestCase
 
         $this->assertSame([], array_values(array_diff(array_keys(config('ecosystem.platforms')), $current)));
     }
+
+    /** EHAIL-01 (ecosystem audit): the public front page invited people to "Sign in to ride" while nobody could book. */
+    public function test_the_public_front_page_says_rides_are_not_available_yet(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Not taking rides yet')
+            ->assertSee('Opening soon')
+            ->assertDontSee('Sign in to ride')
+            ->assertDontSee('Ready when you are');
+    }
+
+    public function test_the_public_front_page_invites_people_to_ride_once_bookings_are_open(): void
+    {
+        $this->openBookings();
+
+        $this->get('/')->assertOk()
+            ->assertSee('Sign in to ride')
+            ->assertSee('Ready when you are')
+            ->assertDontSee('Not taking rides yet');
+    }
 }

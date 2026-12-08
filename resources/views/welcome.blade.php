@@ -2,6 +2,8 @@
     $signInUrl = \App\Support\CentralSignIn::login();
     $registerUrl = \App\Support\CentralSignIn::active() ? \App\Support\CentralSignIn::register(route('register')) : null;
     $driveUrl = Route::has('drive.apply') ? route('drive.apply') : $signInUrl;
+    // The same answer the signed-in home gives: while a passenger cannot book, the front page says so (EHAIL-01).
+    $bookingOpen = app(\App\Support\Ui\BookingReadiness::class)->isOpen();
     $fareStops = [
         ['base', '', 'Base fare', 'A fixed amount for starting the trip, set for each city and ride type.'],
         ['distance', '+', 'Distance', 'A rate per kilometre on the road route to your drop-off. Never a straight line on a map.'],
@@ -74,9 +76,12 @@
                     @auth
                         <x-eh.button size="lg" :href="route('home')" icon-right="arrow-right">Open the app</x-eh.button>
                     @else
-                        <x-eh.button size="lg" :href="$signInUrl" icon-right="arrow-right">Sign in to ride</x-eh.button>
+                        <x-eh.button size="lg" :href="$signInUrl" icon-right="arrow-right">{{ $bookingOpen ? 'Sign in to ride' : 'Sign in and get ready' }}</x-eh.button>
                     @endauth
                 </div>
+                @unless ($bookingOpen)
+                    <x-eh.banner tone="info" title="Not taking rides yet" class="lp-hero__status">Dot.Ehail is still being set up, so nobody can book a ride for now. You can sign in, add your trusted contacts and see how fares work, and booking opens here when it is ready.</x-eh.banner>
+                @endunless
                 <ul class="lp-hero__links">
                     <li><a href="#fares">How fares work</a></li>
                     <li><a href="#safety">Safety on every ride</a></li>
@@ -217,12 +222,15 @@
 
         <section class="lp-section" aria-labelledby="close-title">
             <div class="lp-wrap lp-close" data-lp-reveal>
-                <h2 class="lp-h2" id="close-title">Ready when you are</h2>
+                <div>
+                    <h2 class="lp-h2" id="close-title">{{ $bookingOpen ? 'Ready when you are' : 'Opening soon' }}</h2>
+                    @unless ($bookingOpen)<p class="lp-lede">Rides are not available yet. Sign in now and you are set up for the day booking opens.</p>@endunless
+                </div>
                 <div class="lp-hero__actions">
                     @auth
                         <x-eh.button size="lg" :href="route('home')" icon-right="arrow-right">Open the app</x-eh.button>
                     @else
-                        <x-eh.button size="lg" :href="$signInUrl" icon-right="arrow-right">Sign in to ride</x-eh.button>
+                        <x-eh.button size="lg" :href="$signInUrl" icon-right="arrow-right">{{ $bookingOpen ? 'Sign in to ride' : 'Sign in and get ready' }}</x-eh.button>
                     @endauth
                     <x-eh.button size="lg" variant="secondary" :href="$driveUrl" icon="steering-wheel">Drive with Dot.Ehail</x-eh.button>
                 </div>
