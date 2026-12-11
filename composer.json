@@ -91,6 +91,11 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-dy2g-9q4m-kp74": "laravel/mcp is development-only (pulled in by laravel/boost); production installs with --no-dev and the app uses no MCP client. Owner approved 2026-12-11 with the Laravel patch plan. Remove when boost allows a fixed laravel/mcp."
+            }
         }
     },
     "minimum-stability": "stable",
