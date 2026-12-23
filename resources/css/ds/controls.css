@@ -10,8 +10,8 @@
 .eh-place__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--eh-map-pickup); box-shadow: inset 0 0 0 2px var(--eh-signal-ink); }
 .eh-place__dot--dropoff { border-radius: 3px; background: var(--eh-map-dropoff); box-shadow: none; }
 .eh-place__box { position: relative; display: flex; align-items: center; }
-.eh-place__lead { position: absolute; left: var(--eh-space-4); --eh-icon: 20px; color: var(--eh-ink-2); pointer-events: none; }
-.eh-place__input.eh-input { padding-left: calc(var(--eh-space-4) + 20px + var(--eh-space-3)); padding-right: calc(2 * var(--eh-target)); min-width: 0; text-overflow: ellipsis; }
+/* The field is the Dot header's search pill (dot-ui .dsr-filter); the clear button and the arrow sit inside it, the arrow drawn as the header's. */
+.eh-place__input.dsr-filter { padding-right: calc(2 * var(--eh-target)); min-width: 0; text-overflow: ellipsis; }
 .eh-place__input::-webkit-search-cancel-button, .eh-place__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
 .eh-place__clear, .eh-place__go {
     position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center;
@@ -19,14 +19,14 @@
     cursor: pointer; --eh-icon: 20px;
     transition: background-color var(--eh-duration-fast) var(--eh-ease), color var(--eh-duration-fast) var(--eh-ease);
 }
-.eh-place__go { right: 4px; background: var(--eh-accent); color: var(--eh-accent-ink); }
-.eh-place__go:hover { background: var(--eh-accent-hover); }
+.eh-place__go { right: 4px; background: var(--dsr-btn-bg); color: var(--dsr-btn-ink); }
+.eh-place__go:hover { background: var(--dsr-btn-bg-hover); }
 .eh-place__go[hidden] { display: none; }
-.eh-place__clear { right: 48px; }
-.eh-place__clear:hover { background: var(--eh-surface-2); color: var(--eh-ink); }
+.eh-place__clear { right: 48px; color: var(--dsr-pill-ink); }
+.eh-place__clear:hover { background: rgba(27, 33, 36, 0.08); color: var(--dsr-pill-ink); }
 .eh-place__clear[hidden] { display: none; }
 .eh-place:has(.eh-place__go[hidden]) .eh-place__clear { right: 4px; }
-.eh-place:has(.eh-place__go[hidden]) .eh-place__input.eh-input { padding-right: var(--eh-target); }
+.eh-place:has(.eh-place__go[hidden]) .eh-place__input.dsr-filter { padding-right: var(--eh-target); }
 .eh-place[aria-busy="true"] .eh-place__go { opacity: 0.7; }
 .eh-place__hint, .eh-place__status { margin: 0; font-size: var(--eh-text-xs); color: var(--eh-ink-2); }
 .eh-place__hint:empty, .eh-place__status:empty { display: none; }
@@ -43,8 +43,9 @@
 .eh-place .eh-search__option.is-active .eh-search__detail, .eh-place .eh-search__option:hover .eh-search__detail { color: inherit; }
 
 /* The large field: the one "Where to?" of the booking sheet. */
-.eh-place--lg .eh-place__input.eh-input { min-height: 56px; font-size: var(--eh-text-lg); font-weight: 600; border-width: 2px; border-color: var(--eh-ink); border-radius: var(--eh-radius-pill); }
-.eh-place--lg .eh-place__input.eh-input::placeholder { font-weight: 500; }
+.eh-place--lg { --dsr-h: 56px; }
+.eh-place--lg .eh-place__input.dsr-filter { height: var(--dsr-h); min-height: var(--dsr-h); font-size: var(--eh-text-lg); font-weight: 600; }
+.eh-place--lg .eh-place__input.dsr-filter::placeholder { font-weight: 500; }
 .eh-place--lg .eh-place__go { width: 44px; height: 44px; right: 6px; }
 .eh-place--lg .eh-place__clear { right: 54px; }
 .eh-place__input.eh-input:focus-visible { outline: 3px solid var(--eh-focus); outline-offset: 2px; border-color: var(--eh-accent); }

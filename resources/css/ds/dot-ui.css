@@ -1,5 +1,5 @@
 /* Host token mapping for the shared Dot UI (dot-ui 0.6.0, public/dot-ui, copied by dot-ui/sync.sh; never edited here).
-   The shared header (--dh-*), the search pill and its dropdown and the compact in-page filter (--dsr-*) and the platform switcher (--dsw-*)
+   The shared header (--dh-*), the search pill and its dropdown and the in-page filter, which since 0.7.0 is the pill itself (--dsr-*), and the platform switcher (--dsw-*)
    are mapped here. Every package default is under :where() (zero specificity), so this plain mapping wins in light and dark,
    in either load order. Route Line tokens only: the surfaces flip with the theme because the --eh-* tokens do. */
 body {
@@ -12,13 +12,6 @@ body {
     --dsr-text-3: var(--eh-ink-3);
     --dsr-radius-panel: var(--eh-radius-sm);
     /* The package derives the filter tokens from the ones above on :root, so they are restated for the body values. */
-    --dsr-filter-radius: var(--eh-radius-sm);
-    --dsr-filter-bg: var(--eh-surface);
-    --dsr-filter-ink: var(--eh-ink);
-    --dsr-filter-placeholder: var(--eh-ink-3);
-    --dsr-filter-border: var(--eh-rule-strong);
-    --dsr-filter-border-hover: var(--eh-ink-3);
-    --dsr-filter-border-focus: var(--eh-ink);
 }
 
 .dsw {
