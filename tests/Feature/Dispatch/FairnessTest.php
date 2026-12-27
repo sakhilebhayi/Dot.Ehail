@@ -68,6 +68,7 @@ class FairnessTest extends TestCase
 
     public function test_idle_time_breaks_a_tie_in_favour_of_the_driver_waiting_longest(): void
     {
+        $this->freezeSecond(); // the credit is per second: a tick during the test makes it 60.1
         [$lat, $lng] = $this->northOfPickup(500);
         $longWaiting = $this->onlineDriverAt($lat, $lng);
         $this->travel(10)->minutes();
