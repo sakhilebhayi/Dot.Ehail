@@ -1,10 +1,10 @@
-_Last updated: 1 December 2026_
+_Last updated: 29 December 2026_
 
-This Privacy Policy explains how **BluePin Inc** ("BluePin", "we", "us", "our"), the company responsible for Dot.Ehail, collects, uses, shares, keeps and protects personal information when you use Dot.Ehail as a passenger, driver, fleet owner, business traveller or operator. It is written to meet South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
+This Privacy Policy explains how **BluePin Media, trading as BluPin Inc** ("BluPin", "we", "us", "our"), the company responsible for Dot.Ehail, collects, uses, shares, keeps and protects personal information when you use Dot.Ehail as a passenger, driver, fleet owner, business traveller or operator. It is written to meet South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
 
 ## 1. Who we are and how to reach us
 
-BluePin Inc is the responsible party for the personal information Dot.Ehail processes. Our Information Officer can be reached at [privacy@infodot.co.za](mailto:privacy@infodot.co.za) for any question, request or complaint about your personal information.
+BluePin Media is the responsible party for the personal information Dot.Ehail processes. Our Information Officer can be reached at [privacy@infodot.co.za](mailto:privacy@infodot.co.za) for any question, request or complaint about your personal information.
 
 ## 2. What we collect
 
