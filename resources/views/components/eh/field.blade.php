@@ -8,7 +8,12 @@
     $message = $error ?? (($errors ?? new \Illuminate\Support\ViewErrorBag)->getBag($bag)->first(str_replace(['[', ']'], ['.', ''], $name)) ?: null);
     $describedBy = trim(($hint ? $id.'-hint ' : '').($message ? $id.'-error' : ''));
     $old = $type === 'password' ? null : old($name, $value);
-    $inputClass = $type === 'textarea' ? 'eh-textarea' : 'eh-input'.($size === 'driver' ? ' eh-input--driver' : '');
+    // A search field is the Dot header's search pill (dot-ui .dsr-filter; owner, 2026-12-15: every search box looks like the header's).
+    $inputClass = match (true) {
+        $type === 'textarea' => 'eh-textarea',
+        $type === 'search' => 'dsr-filter',
+        default => 'eh-input'.($size === 'driver' ? ' eh-input--driver' : ''),
+    };
 @endphp
 <div class="eh-field">
     <label class="eh-field__label" for="{{ $id }}">{{ $label }}@if($optional) <span class="eh-field__optional">(optional)</span>@endif</label>
