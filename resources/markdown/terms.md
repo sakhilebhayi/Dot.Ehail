@@ -1,6 +1,16 @@
-_Last updated: 1 December 2026_
+_Last updated: 29 December 2026_
 
-These Terms & Conditions ("Terms") govern your use of Dot.Ehail and any connected Dot Ecosystem platform you sign in to through it. Dot.Ehail is operated by **BluePin Inc** ("BluePin", "we", "us", "our"). By creating an account or using Dot.Ehail, you agree to these Terms.
+These Terms & Conditions ("Terms") govern your use of Dot.Ehail and any connected Dot Ecosystem platform you sign in to through it. Dot.Ehail is operated by **BluePin Media, trading as BluPin Inc** ("BluPin", "we", "us", "our"). By creating an account or using Dot.Ehail, you agree to these Terms.
+
+## Please read this first: general guidance, not advice
+
+**Dot.Ehail is a tool to help with your work. Any guidance, templates, examples, calculations and suggestions in it are general information. They are not financial, investment, tax, legal, accounting or other professional advice, and they are not business advice written for your situation.**
+
+- **The guidance has not been tested in real businesses.** Unless a page says otherwise, we have not tried this content out in real businesses, and we do not promise that it suits you or that it will bring a particular result.
+- **Ask a professional.** Rules and facts change, and we can make mistakes. Check the official source, and speak to a registered professional who knows your situation before a decision that matters.
+- **You decide.** You are responsible for your decisions and for what happens in your business.
+
+As far as the law allows, we are not liable for loss or damage that comes from relying on this content. Nothing in these terms takes away a right that the law says cannot be taken away, including your rights under the Consumer Protection Act, and nothing here excludes liability for our own gross negligence.
 
 ## 1. Your account
 
@@ -16,7 +26,7 @@ Dot.Ehail lets an operator run a branded e-hailing business: onboard drivers, re
 
 ## 4. Fares and settlement
 
-Fares are calculated and settled according to the operator's configured pricing. Dot.Ehail facilitates dispatch, tracking, and settlement. The underlying transportation service is provided by the operator and driver, not by BluePin directly.
+Fares are calculated and settled according to the operator's configured pricing. Dot.Ehail facilitates dispatch, tracking, and settlement. The underlying transportation service is provided by the operator and driver, not by BluPin directly.
 
 ## 4A. Paying for rides
 
@@ -50,7 +60,7 @@ We aim to keep Dot.Ehail available and reliable, but we don't guarantee uninterr
 
 ## 7. Disclaimers and limitation of liability
 
-Dot.Ehail is a dispatch, tracking, and settlement platform. The actual transportation service is provided by independent operators and drivers, not by BluePin. To the fullest extent permitted by law, BluePin is not liable for the conduct of operators, drivers, or riders, or for indirect, incidental, or consequential loss arising from a trip or your use of Dot.Ehail.
+Dot.Ehail is a dispatch, tracking, and settlement platform. The actual transportation service is provided by independent operators and drivers, not by BluPin. To the fullest extent permitted by law, BluPin is not liable for the conduct of operators, drivers, or riders, or for indirect, incidental, or consequential loss arising from a trip or your use of Dot.Ehail.
 
 ## 8. Termination
 
