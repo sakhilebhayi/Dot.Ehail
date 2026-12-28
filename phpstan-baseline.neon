@@ -25,7 +25,7 @@ parameters:
 			path: app/Actions/Jetstream/RemoveTeamMember.php
 
 		-
-			message: '#^Comparison operation "\>\=" between int\<80300, 80599\> and 80300 is always true\.$#'
+			message: '#^Comparison operation "\>\=" between int\<80300, 80699\> and 80300 is always true\.$#'
 			identifier: greaterOrEqual.alwaysTrue
 			count: 1
 			path: app/Console/Commands/EhailPreflight.php
@@ -823,13 +823,7 @@ parameters:
 			path: app/Domain/Fleet/FleetPerformance.php
 
 		-
-			message: '#^Parameter \#1 \$collection of method Illuminate\\Pagination\\AbstractPaginator\<int,App\\Models\\Ride\>\:\:setCollection\(\) expects Illuminate\\Support\\Collection\<int, App\\Models\\Ride\>, Illuminate\\Support\\Collection\<int, array\{id\: int, status\: string, at\: Carbon\\Carbon\|null, driver\: string, vehicle\: string\|null, passenger_first_name\: string, distance_m\: int\|null, fare_minor\: int\|null, \.\.\.\}\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Domain/Fleet/FleetTrips.php
-
-		-
-			message: '#^Method App\\Domain\\Fleet\\FleetVehicles\:\:nextService\(\) should return array\{on\: Illuminate\\Support\\Carbon\|null, km\: int\|null, km_left\: int\|null, overdue\: bool, due_soon\: bool, last\: App\\Domain\\Fleet\\Models\\VehicleMaintenanceRecord\|null\} but returns array\{on\: Carbon\\Carbon\|null, km\: int\|null, km_left\: int\|null, overdue\: bool, due_soon\: bool, last\: App\\Domain\\Fleet\\Models\\VehicleMaintenanceRecord\|null\}\.$#'
+			message: '#^Method App\\Domain\\Fleet\\FleetVehicles\:\:nextService\(\) should return array\{on\: Illuminate\\Support\\Carbon\|null, km\: int\|null, km_left\: int\|null, overdue\: bool, due_soon\: bool, last\: App\\Domain\\Fleet\\Models\\VehicleMaintenanceRecord\|null\} but returns array\{on\: Carbon\\Carbon\|null, km\: int\<0, max\>\|null, km_left\: int\|null, overdue\: bool, due_soon\: bool, last\: App\\Domain\\Fleet\\Models\\VehicleMaintenanceRecord\|null\}\.$#'
 			identifier: return.type
 			count: 1
 			path: app/Domain/Fleet/FleetVehicles.php
@@ -976,12 +970,6 @@ parameters:
 			message: '#^Access to an undefined property App\\Domain\\Ledger\\Models\\LedgerEntry\:\:\$d\.$#'
 			identifier: property.notFound
 			count: 3
-			path: app/Domain/Ledger/Ledger.php
-
-		-
-			message: '#^Method App\\Domain\\Ledger\\Ledger\:\:trialBalance\(\) should return Illuminate\\Support\\Collection\<int, array\{account\: string, label\: string, nature\: string, debit_minor\: int, credit_minor\: int, balance_minor\: int\}\> but returns Illuminate\\Support\\Collection\<int, array\{account\: mixed, label\: string, nature\: ''asset''\|''expense''\|''liability''\|''revenue'', debit_minor\: int, credit_minor\: int, balance_minor\: int\}\>\.$#'
-			identifier: return.type
-			count: 1
 			path: app/Domain/Ledger/Ledger.php
 
 		-
@@ -1849,7 +1837,7 @@ parameters:
 			path: app/Domain/Support/Http/OpsSupportController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, author_id\: int\<0, max\>\|null, author_role\: string, visibility\: string, body\: string, attachment\: array\{name\: string\|null, mime\: string\|null, url\: string\}\|null, at\: string\}, Closure\(App\\Domain\\Support\\Models\\SupportMessage\)\: array\{id\: int, author_id\: int\<0, max\>\|null, author_role\: string, visibility\: string, body\: string, attachment\: array\{name\: string\|null, mime\: string\|null, url\: string\}\|null, at\: string\} given\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int\<0, max\>, author_id\: int\<0, max\>\|null, author_role\: string, visibility\: string, body\: string, attachment\: array\{name\: string\|null, mime\: string\|null, url\: string\}\|null, at\: string\}, Closure\(App\\Domain\\Support\\Models\\SupportMessage\)\: array\{id\: int\<0, max\>, author_id\: int\<0, max\>\|null, author_role\: string, visibility\: string, body\: string, attachment\: array\{name\: string\|null, mime\: string\|null, url\: string\}\|null, at\: string\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Domain/Support/Http/OpsSupportController.php
@@ -2119,6 +2107,12 @@ parameters:
 			path: app/Domain/Verification/VerificationService.php
 
 		-
+			message: '#^Strict comparison using \!\=\= between App\\Domain\\Verification\\Models\\VerificationDocument and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Domain/Verification/VerificationService.php
+
+		-
 			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -2271,12 +2265,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tax_minor\.$#'
 			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/Business/TripController.php
-
-		-
-			message: '#^Anonymous function should return Illuminate\\Support\\Collection\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, \.\.\.\}\> but returns Illuminate\\Support\\Collection\<int, array\{date\: mixed, reference\: mixed, kind\: mixed, ride_id\: int\|null, rider\: string, booked_by\: mixed, department\: string\|null, cost_centre\: string\|null, \.\.\.\}\>\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Http/Controllers/Business/TripController.php
 
