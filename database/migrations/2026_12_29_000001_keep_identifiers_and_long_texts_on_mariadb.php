@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -53,7 +54,10 @@ return new class extends Migration
         }
 
         if (! Schema::hasIndex('vehicles', 'vehicles_one_active_per_driver')) {
-            DB::statement('alter table vehicles add column active_driver_profile_id bigint unsigned invisible generated always as (if(is_active, driver_profile_id, null)) virtual, add unique index vehicles_one_active_per_driver (active_driver_profile_id)');
+            Schema::table('vehicles', function (Blueprint $table): void {
+                $table->unsignedBigInteger('active_driver_profile_id')->virtualAs('if(is_active, driver_profile_id, null)')->invisible();
+                $table->unique('active_driver_profile_id', 'vehicles_one_active_per_driver');
+            });
         }
 
         DB::unprepared('drop trigger if exists receipts_no_update');
