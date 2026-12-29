@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Schema;
  *  - Addresses, codes, keys and references are compared letter for letter. MariaDB's own rule treats jose@ and josé@ as one address, and AB-1 and ab-1 as
  *    one code.
  *  - A long text may be longer than the 64 KB MariaDB gives a `text` column.
+ *  - An incentive without an end is kept for fifty years, and MariaDB's `timestamp` stops in January 2038.
  *  - A driver has one active vehicle: the other databases have an index for the active ones only, MariaDB gets a hidden
  *    column that holds the driver while the vehicle is active.
  *  - A ledger entry is one positive debit or one positive credit, and a receipt is never changed.
@@ -48,6 +49,8 @@ return new class extends Migration
         foreach ($columns as $column) {
             if ($column->type === 'text') {
                 $this->modify($column, 'mediumtext');
+            } elseif ("{$column->t}.{$column->c}" === 'incentive_progress.window_end') {
+                $this->modify($column, 'datetime');
             } elseif (in_array($column->c, self::LETTER_FOR_LETTER[$column->t] ?? [], true)) {
                 $this->modify($column, $column->type.' character set utf8mb4 collate utf8mb4_bin');
             }

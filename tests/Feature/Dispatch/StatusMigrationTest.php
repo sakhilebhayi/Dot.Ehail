@@ -4,6 +4,7 @@ namespace Tests\Feature\Dispatch;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -18,6 +19,7 @@ class StatusMigrationTest extends TestCase
     private function rollBackToBeforeDispatch(): void
     {
         $steps = DB::table('migrations')->where('migration', '>=', '2026_11_10_400000_add_dispatch_tables_and_ride_columns')->count();
+        RefreshDatabaseState::$migrated = false; // MariaDB saves everything once a table changes, so the next test starts from an empty database
         $this->artisan('migrate:rollback', ['--step' => $steps])->assertExitCode(0);
         $this->assertFalse(Schema::hasTable('ride_events'));
     }

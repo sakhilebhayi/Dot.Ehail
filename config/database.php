@@ -63,6 +63,8 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'strict' => true,
+            // Laravel's own strict rules, and one more: amounts that are never negative may still be subtracted into a negative answer (debit less credit).
+            'modes' => ['ONLY_FULL_GROUP_BY', 'STRICT_TRANS_TABLES', 'NO_ZERO_IN_DATE', 'NO_ZERO_DATE', 'ERROR_FOR_DIVISION_BY_ZERO', 'NO_ENGINE_SUBSTITUTION', 'NO_UNSIGNED_SUBTRACTION'],
             // The application keeps every time in UTC, whatever clock the server keeps.
             'timezone' => '+00:00',
             // Each read sees what is saved by then, also after waiting for a row lock (rides, spend limits, decisions).
@@ -91,6 +93,8 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'strict' => true,
+            // Laravel's own strict rules, and one more: amounts that are never negative may still be subtracted into a negative answer (debit less credit).
+            'modes' => ['ONLY_FULL_GROUP_BY', 'STRICT_TRANS_TABLES', 'NO_ZERO_IN_DATE', 'NO_ZERO_DATE', 'ERROR_FOR_DIVISION_BY_ZERO', 'NO_ENGINE_SUBSTITUTION', 'NO_UNSIGNED_SUBTRACTION'],
             // The application keeps every time in UTC, whatever clock the server keeps.
             'timezone' => '+00:00',
             // Each read sees what is saved by then, also after waiting for a row lock (rides, spend limits, decisions).

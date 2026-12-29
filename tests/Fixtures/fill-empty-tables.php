@@ -5,8 +5,8 @@
  * Usage: php tests/fixtures/fill-empty-tables.php <database.sqlite>. Never for a real database.
  */
 
-// SQLite forgets that a column takes certain words only.
-$words = [];
+// SQLite forgets that a column takes certain words only, or two letters.
+$words = ['driver_documents.type' => 'license', 'commission_plans.country' => 'ZA', 'verification_documents.market' => 'ZA', 'service_areas.country_code' => 'ZA'];
 
 $db = new PDO('sqlite:'.$argv[1], null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $db->exec('PRAGMA foreign_keys = ON');

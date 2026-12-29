@@ -10,6 +10,7 @@ use App\Services\Ehail\RideLifecycle;
 use App\Services\Ehail\RidePayments;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -149,6 +150,7 @@ class RidePaymentStateTest extends TestCase
         // Roll back the payment migrations and everything added after them (later R-46 migrations would
         // otherwise be the ones a fixed --step 2 removes).
         $steps = DB::table('migrations')->where('migration', '>=', '2026_10_20_100000_add_payment_columns_to_rides_table')->count();
+        RefreshDatabaseState::$migrated = false; // MariaDB saves everything once a table changes, so the next test starts from an empty database
         $this->artisan('migrate:rollback', ['--step' => $steps])->assertExitCode(0);
 
         $this->assertFalse(Schema::hasColumn('rides', 'payment_status'));

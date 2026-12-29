@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\ForeignIndex;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -58,6 +59,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        ForeignIndex::keep('driver_profiles', 'fleet_id');
+        ForeignIndex::keep('rides', 'driver_id');
+        ForeignIndex::keep('rides', 'passenger_id');
+
         Schema::table('driver_profiles', function (Blueprint $table) {
             $table->dropIndex('driver_profiles_fleet_id_status_index');
         });
