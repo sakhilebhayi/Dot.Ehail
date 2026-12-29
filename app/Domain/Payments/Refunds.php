@@ -16,6 +16,8 @@ use App\Models\User;
 use App\Notifications\RidePaymentNotification;
 use App\Services\Payments\Paystack\PaystackClient;
 use App\Services\Payments\Paystack\PaystackRefund;
+use App\Support\Fresh;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -85,9 +87,27 @@ class Refunds
     }
 
     /**
-     * Send a requested refund to its gateway (or record a manual one).
+     * Send a requested refund to its gateway (or record a manual one). One sender at a time: an operator and the sweep
+     * who both find it "requested" would otherwise both ask for the money back.
      */
     public function submit(Refund $refund): Refund
+    {
+        $turn = Cache::lock("money:refund:{$refund->id}", 120);
+
+        if (! $turn->get()) {
+            return $refund->fresh();
+        }
+
+        try {
+            $refund->refresh();
+
+            return $refund->status === Refund::REQUESTED ? $this->send($refund) : $refund;
+        } finally {
+            $turn->release();
+        }
+    }
+
+    private function send(Refund $refund): Refund
     {
         $payment = $refund->payment;
         $result = $this->gateways->driver($refund->method === 'paystack' ? 'paystack' : $payment->provider)->refund($refund, $payment);
@@ -141,7 +161,7 @@ class Refunds
         return match ($remote->status) {
             'processed' => $this->markProcessed($refund),
             'failed', 'needs-attention' => $this->markFailed($refund, 'Paystack could not complete the refund ('.$remote->status.').'),
-            'processing' => tap($refund)->forceFill(['status' => Refund::PROCESSING])->save(),
+            'processing' => $this->markProcessing($refund),
             default => $refund,
         };
     }
@@ -178,6 +198,13 @@ class Refunds
         }
 
         return $refund;
+    }
+
+    private function markProcessing(Refund $refund): Refund
+    {
+        Refund::whereKey($refund->id)->where('status', Refund::PENDING)->update(['status' => Refund::PROCESSING, 'updated_at' => now()]);
+
+        return $refund->refresh();
     }
 
     private function markProcessed(Refund $refund): Refund
@@ -262,7 +289,12 @@ class Refunds
 
     private function markFailed(Refund $refund, string $message): Refund
     {
-        $refund->forceFill(['status' => Refund::FAILED, 'failure_message' => mb_substr($message, 0, 255)])->save();
+        $failed = Fresh::of($refund, fn () => $refund->status !== Refund::PROCESSED
+            && $refund->forceFill(['status' => Refund::FAILED, 'failure_message' => mb_substr($message, 0, 255)])->save());
+
+        if (! $failed) {
+            return $refund;
+        }
 
         if ($refund->reason !== 'card_setup_verification') {
             $this->issues->raise('refund_failed', "refund-failed:{$refund->id}", "Refund #{$refund->id} failed: {$message}", [

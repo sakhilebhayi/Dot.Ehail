@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\ForeignIndex;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -28,6 +29,8 @@ return new class extends Migration
 
     public function down(): void
     {
+        ForeignIndex::keep('ledger_entries', 'journal_id');
+
         Schema::table('ledger_entries', fn (Blueprint $table) => $table->dropIndex(['journal_id']));
         Schema::table('ledger_journals', fn (Blueprint $table) => $table->dropIndex(['posted_at']));
     }

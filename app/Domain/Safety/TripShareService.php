@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\Vehicle;
 use App\Support\Ui\LocalTime;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -49,21 +50,25 @@ class TripShareService
             throw ValidationException::withMessages(['trusted_contact_id' => 'Choose one of your confirmed trusted contacts.']);
         }
 
-        $active = TripShare::query()->where('ride_id', $ride->id)->whereNull('revoked_at')->where('expires_at', '>', now())->count();
-
-        if ($active >= self::MAX_ACTIVE_PER_RIDE) {
-            throw ValidationException::withMessages(['ride' => 'This trip already has the maximum number of share links. Revoke one first.']);
-        }
-
         $token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
 
-        $share = TripShare::create([
-            'ride_id' => $ride->id,
-            'created_by' => $creator->id,
-            'trusted_contact_id' => $contact?->id,
-            'token_hash' => TripShare::hashToken($token),
-            'expires_at' => now()->addHours((int) config('ehail_safety.trip_share.max_lifetime_hours', 6)),
-        ]);
+        $share = DB::transaction(function () use ($ride, $creator, $contact, $token) {
+            // Counted one at a time for a trip, so that several taps at once cannot pass the limit.
+            Ride::query()->whereKey($ride->id)->lockForUpdate()->first();
+            $active = TripShare::query()->where('ride_id', $ride->id)->whereNull('revoked_at')->where('expires_at', '>', now())->count();
+
+            if ($active >= self::MAX_ACTIVE_PER_RIDE) {
+                throw ValidationException::withMessages(['ride' => 'This trip already has the maximum number of share links. Revoke one first.']);
+            }
+
+            return TripShare::create([
+                'ride_id' => $ride->id,
+                'created_by' => $creator->id,
+                'trusted_contact_id' => $contact?->id,
+                'token_hash' => TripShare::hashToken($token),
+                'expires_at' => now()->addHours((int) config('ehail_safety.trip_share.max_lifetime_hours', 6)),
+            ]);
+        });
 
         $url = route('trip-share.show', $token);
         $delivery = null;
@@ -123,7 +128,7 @@ class TripShareService
 
     public function recordView(TripShare $share): void
     {
-        TripShare::query()->whereKey($share->id)->update(['last_viewed_at' => now(), 'view_count' => $share->view_count + 1]);
+        TripShare::query()->whereKey($share->id)->update(['last_viewed_at' => now(), 'view_count' => DB::raw('view_count + 1')]);
     }
 
     /**

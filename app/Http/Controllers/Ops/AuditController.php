@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Ops;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Support\Like;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -22,7 +23,7 @@ class AuditController extends Controller
         ]);
 
         $rows = AuditLog::query()->with('actor:id,name')
-            ->when($v['action'] ?? null, fn ($q, $a) => $q->where('action', 'like', str_replace(['%', '_'], ['\%', '\_'], $a).'%'))
+            ->when($v['action'] ?? null, fn ($q, $a) => $q->whereRaw("lower(action) like ? escape '!'", [substr(Like::contains($a), 1)]))
             ->when($v['actor'] ?? null, fn ($q, $a) => $q->where('actor_user_id', $a))
             ->when($v['subject_type'] ?? null, fn ($q, $t) => $q->where('subject_type', $t))
             ->when($v['subject_id'] ?? null, fn ($q, $id) => $q->where('subject_id', $id))

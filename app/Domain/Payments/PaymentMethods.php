@@ -154,9 +154,17 @@ class PaymentMethods
     public function setDefault(PaymentMethod $method): void
     {
         DB::transaction(function () use ($method) {
+            $this->oneAtATime($method);
             PaymentMethod::where('user_id', $method->user_id)->where('id', '!=', $method->id)->update(['is_default' => false]);
             $method->forceFill(['is_default' => true])->save();
         });
+    }
+
+    /** A person's cards are changed one at a time, so that one of them is the default. */
+    private function oneAtATime(PaymentMethod $method): void
+    {
+        User::query()->whereKey($method->user_id)->lockForUpdate()->first();
+        $method->refresh();
     }
 
     /**
@@ -165,6 +173,7 @@ class PaymentMethods
     public function remove(PaymentMethod $method): void
     {
         DB::transaction(function () use ($method) {
+            $this->oneAtATime($method);
             $wasDefault = $method->is_default;
             $method->forceFill(['status' => 'removed', 'removed_at' => now(), 'is_default' => false, 'authorization_code' => null])->save();
 

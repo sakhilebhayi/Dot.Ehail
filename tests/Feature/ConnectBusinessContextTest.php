@@ -108,7 +108,7 @@ class ConnectBusinessContextTest extends TestCase
 
         DB::listen(function ($query): void {
             if ($this->counting && preg_match('/^\s*(insert|update|delete)\b/i', $query->sql) === 1) {
-                $this->writes[] = $query->sql;
+                $this->writes[] = str_replace('`', '"', $query->sql);
             }
         });
 

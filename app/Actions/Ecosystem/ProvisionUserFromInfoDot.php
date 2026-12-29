@@ -5,6 +5,7 @@ namespace App\Actions\Ecosystem;
 use App\Exceptions\ClaimRequired;
 use App\Models\Team;
 use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -79,8 +80,19 @@ class ProvisionUserFromInfoDot
         return $this->create($email, $name, $uuid);
     }
 
-    /** A new, verified account with a random password and its personal team. */
+    /** A new, verified account with a random password and its personal team. Signing in on two screens at once makes one account. */
     public function create(string $email, string $name, ?string $uuid): User
+    {
+        try {
+            return $this->made($email, $name, $uuid);
+        } catch (UniqueConstraintViolationException $e) {
+            $user = User::query()->whereRaw('lower(email) = ?', [Str::lower($email)])->whereNull('closed_at')->first();
+
+            return $uuid !== null && $user?->email_verified_at !== null && hash_equals((string) $user->infodot_user_uuid, $uuid) ? $user : throw $e;
+        }
+    }
+
+    private function made(string $email, string $name, ?string $uuid): User
     {
         return DB::transaction(function () use ($email, $name, $uuid) {
             $user = new User(['name' => Str::limit($name, 255, ''), 'email' => $email, 'password' => Hash::make(Str::random(48))]);

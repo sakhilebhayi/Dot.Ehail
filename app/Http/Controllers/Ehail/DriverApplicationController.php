@@ -9,8 +9,10 @@ use App\Models\Fleet;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Notifications\DriverApplicationSubmittedNotification;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -90,35 +92,54 @@ class DriverApplicationController extends Controller
 
         $validated = $validator->validate();
 
-        if (! empty($validated['new_fleet_name'])) {
-            $fleet = Fleet::create([
-                'name' => $validated['new_fleet_name'],
-                'owner_user_id' => $request->user()->id,
-                // The applicant owning the fleet must never be what
-                // approves them: the fleet starts pending operator review.
-                'status' => Fleet::STATUS_PENDING,
-            ]);
-        } else {
-            $fleet = Fleet::approved()->findOrFail($validated['existing_fleet_id']);
+        try {
+            [$fleet, $profile] = DB::transaction(function () use ($request, $validated) {
+                // One application for a person, also when the button is pressed twice: nothing is left half made.
+                User::query()->whereKey($request->user()->id)->lockForUpdate()->first();
+
+                if (DriverProfile::withoutGlobalScope('user')->where('user_id', $request->user()->id)->exists()) {
+                    return [null, null];
+                }
+
+                if (! empty($validated['new_fleet_name'])) {
+                    $fleet = Fleet::create([
+                        'name' => $validated['new_fleet_name'],
+                        'owner_user_id' => $request->user()->id,
+                        // The applicant owning the fleet must never be what
+                        // approves them: the fleet starts pending operator review.
+                        'status' => Fleet::STATUS_PENDING,
+                    ]);
+                } else {
+                    $fleet = Fleet::approved()->findOrFail($validated['existing_fleet_id']);
+                }
+
+                $profile = DriverProfile::create([
+                    'user_id' => $request->user()->id,
+                    'fleet_id' => $fleet->id,
+                    'license_number' => $validated['license_number'],
+                    'id_number' => $validated['id_number'],
+                    'status' => 'pending',
+                ]);
+
+                Vehicle::create([
+                    'driver_profile_id' => $profile->id,
+                    'make' => $validated['vehicle_make'],
+                    'model' => $validated['vehicle_model'],
+                    'year' => $validated['vehicle_year'],
+                    'color' => $validated['vehicle_color'],
+                    'plate_number' => $validated['vehicle_plate_number'],
+                    'type' => $validated['vehicle_type'],
+                ]);
+
+                return [$fleet, $profile];
+            });
+        } catch (UniqueConstraintViolationException) {
+            return back()->withErrors(['license_number' => 'The licence, ID or plate number has just been used by another application.']);
         }
 
-        $profile = DriverProfile::create([
-            'user_id' => $request->user()->id,
-            'fleet_id' => $fleet->id,
-            'license_number' => $validated['license_number'],
-            'id_number' => $validated['id_number'],
-            'status' => 'pending',
-        ]);
-
-        Vehicle::create([
-            'driver_profile_id' => $profile->id,
-            'make' => $validated['vehicle_make'],
-            'model' => $validated['vehicle_model'],
-            'year' => $validated['vehicle_year'],
-            'color' => $validated['vehicle_color'],
-            'plate_number' => $validated['vehicle_plate_number'],
-            'type' => $validated['vehicle_type'],
-        ]);
+        if ($profile === null) {
+            return back()->withErrors(['license_number' => 'You already have a driver application on file.']);
+        }
 
         foreach (['license_document' => 'license', 'id_document' => 'id', 'vehicle_inspection_document' => 'vehicle_inspection'] as $field => $type) {
             if (! $request->hasFile($field)) {

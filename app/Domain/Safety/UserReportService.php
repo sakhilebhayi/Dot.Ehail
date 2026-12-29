@@ -7,6 +7,7 @@ use App\Domain\Safety\Notifications\SafetyUpdateNotification;
 use App\Models\AuditLog;
 use App\Models\Ride;
 use App\Models\User;
+use App\Support\Fresh;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -78,11 +79,11 @@ class UserReportService
             throw new SafetyActionRefused('Unknown review outcome.');
         }
 
-        if (in_array($report->status, ['actioned', 'dismissed'], true)) {
-            throw new SafetyActionRefused('This report has already been decided.');
-        }
+        $updated = Fresh::of($report, function () use ($report, $operator, $status, $note) {
+            if (in_array($report->status, ['actioned', 'dismissed'], true)) {
+                throw new SafetyActionRefused('This report has already been decided.');
+            }
 
-        $updated = DB::transaction(function () use ($report, $operator, $status, $note) {
             $report->forceFill(['status' => $status, 'reviewed_by' => $operator->id, 'reviewed_at' => now(), 'outcome_note' => $note])->save();
             AuditLog::record('user_report.'.$status, $operator, $report, ['category' => $report->category]);
 

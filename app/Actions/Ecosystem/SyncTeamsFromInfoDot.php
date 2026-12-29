@@ -4,6 +4,7 @@ namespace App\Actions\Ecosystem;
 
 use App\Models\Team;
 use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Laravel\Jetstream\Jetstream;
@@ -113,12 +114,17 @@ class SyncTeamsFromInfoDot
                 return;
             }
 
-            $team = Team::forceCreate([
-                'user_id' => $user->id,
-                'name' => (string) ($info['name'] ?? 'Company'),
-                'personal_team' => false,
-                'infodot_team_uuid' => $uuid,
-            ]);
+            try {
+                $team = DB::transaction(fn () => Team::forceCreate([
+                    'user_id' => $user->id,
+                    'name' => (string) ($info['name'] ?? 'Company'),
+                    'personal_team' => false,
+                    'infodot_team_uuid' => $uuid,
+                ]));
+            } catch (UniqueConstraintViolationException) {
+                // A colleague signed in for the first time at the same moment and made it.
+                $team = Team::where('infodot_team_uuid', $uuid)->firstOrFail();
+            }
         } elseif (filled($info['name'] ?? null) && $team->name !== $info['name']) {
             $team->forceFill(['name' => $info['name']])->save();
         }

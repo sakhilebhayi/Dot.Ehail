@@ -9,6 +9,7 @@ use App\Models\Ride;
 use App\Models\RidePayment;
 use App\Models\RideRating;
 use App\Services\Payments\Paystack\PaystackConfig;
+use App\Support\Like;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -30,11 +31,11 @@ class RideController extends Controller
             ->with(['driver', 'passenger', 'vehicle'])
             ->when($search !== '', function ($query) use ($search, $request) {
                 $query->where(function ($q) use ($search, $request) {
-                    $q->where('pickup_address', 'like', "%{$search}%")
-                        ->orWhere('dropoff_address', 'like', "%{$search}%")
-                        ->orWhereHas('driver', fn ($d) => $d->where('name', 'like', "%{$search}%"))
+                    $q->whereRaw("lower(pickup_address) like ? escape '!'", [Like::contains($search)])
+                        ->orWhereRaw("lower(dropoff_address) like ? escape '!'", [Like::contains($search)])
+                        ->orWhereHas('driver', fn ($d) => $d->whereRaw("lower(name) like ? escape '!'", [Like::contains($search)]))
                         // Searching riders by name is for operators; a driver sees riders' first names only (S-08).
-                        ->when($request->user()->isPlatformOperator(), fn ($q) => $q->orWhereHas('passenger', fn ($p) => $p->where('name', 'like', "%{$search}%")));
+                        ->when($request->user()->isPlatformOperator(), fn ($q) => $q->orWhereHas('passenger', fn ($p) => $p->whereRaw("lower(name) like ? escape '!'", [Like::contains($search)])));
                 });
             })
             ->latest()

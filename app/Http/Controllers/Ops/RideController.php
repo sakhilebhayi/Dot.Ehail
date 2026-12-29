@@ -16,6 +16,7 @@ use App\Enums\RideActor;
 use App\Enums\RideStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Ride;
+use App\Support\Like;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -53,10 +54,10 @@ class RideController extends Controller
                     if (ctype_digit($q)) {
                         $inner->orWhere('id', (int) $q);
                     }
-                    $inner->orWhereHas('passenger', fn ($u) => $u->where('name', 'like', '%'.$q.'%'))
-                        ->orWhereHas('driver', fn ($u) => $u->where('name', 'like', '%'.$q.'%'))
-                        ->orWhere('pickup_address', 'like', '%'.$q.'%')
-                        ->orWhere('dropoff_address', 'like', '%'.$q.'%');
+                    $inner->orWhereHas('passenger', fn ($u) => $u->whereRaw("lower(name) like ? escape '!'", [Like::contains($q)]))
+                        ->orWhereHas('driver', fn ($u) => $u->whereRaw("lower(name) like ? escape '!'", [Like::contains($q)]))
+                        ->orWhereRaw("lower(pickup_address) like ? escape '!'", [Like::contains($q)])
+                        ->orWhereRaw("lower(dropoff_address) like ? escape '!'", [Like::contains($q)]);
                 });
             })
             ->orderByDesc('id')

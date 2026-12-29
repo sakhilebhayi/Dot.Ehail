@@ -15,6 +15,7 @@ use App\Domain\Payments\Models\Payment;
 use App\Domain\Payments\Models\Refund;
 use App\Domain\Payments\Money;
 use App\Http\Controllers\Controller;
+use App\Support\Like;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -41,7 +42,7 @@ class FinanceController extends Controller
             ->when($validated['status'] ?? null, fn ($query, $s) => $query->where('status', $s))
             ->when($validated['from'] ?? null, fn ($query, $d) => $query->where('created_at', '>=', $d.' 00:00:00'))
             ->when($validated['to'] ?? null, fn ($query, $d) => $query->where('created_at', '<=', $d.' 23:59:59'))
-            ->when($q !== '', fn ($query) => $query->where(fn ($inner) => $inner->where('reference', 'like', '%'.$q.'%')
+            ->when($q !== '', fn ($query) => $query->where(fn ($inner) => $inner->whereRaw("lower(reference) like ? escape '!'", [Like::contains($q)])
                 ->when(ctype_digit($q), fn ($i) => $i->orWhere('ride_id', (int) $q))))
             ->orderByDesc('id')->paginate(50)->withQueryString();
 

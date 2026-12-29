@@ -78,7 +78,10 @@ final class SmsNumbers
             throw new InvalidArgumentException('That code has expired. Ask for a new one.');
         }
 
-        $row->increment('code_attempts');
+        // Counted by the database, so that guesses sent all at once cannot pass the limit together.
+        if (SmsNumber::whereKey($row->id)->where('code_attempts', '<', (int) config('ehail_comms.sms.code_max_attempts', 5))->increment('code_attempts') !== 1) {
+            throw new InvalidArgumentException('That code has expired. Ask for a new one.');
+        }
 
         if (! hash_equals((string) $row->code_hash, $this->hash($user, trim($code)))) {
             throw new InvalidArgumentException('That code is not right.');

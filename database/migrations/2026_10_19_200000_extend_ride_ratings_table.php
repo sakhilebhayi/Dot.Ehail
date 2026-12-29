@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\ForeignIndex;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -55,6 +56,8 @@ return new class extends Migration
 
     public function down(): void
     {
+        ForeignIndex::keep('ride_ratings', 'rated_user_id');
+
         $this->dropRatingRangeGuard();
 
         Schema::table('ride_ratings', function (Blueprint $table) {
@@ -103,6 +106,6 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE ride_ratings DROP CHECK ride_ratings_rating_range');
+        DB::statement('ALTER TABLE ride_ratings DROP CONSTRAINT ride_ratings_rating_range');
     }
 };

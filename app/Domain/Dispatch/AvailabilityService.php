@@ -12,6 +12,7 @@ use App\Models\DriverProfile;
 use App\Models\Ride;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Support\LockedRow;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -193,7 +194,7 @@ class AvailabilityService
 
     private function lockedRow(User $driver): DriverAvailability
     {
-        DriverAvailability::firstOrCreate(['user_id' => $driver->id], ['state' => DriverAvailability::OFFLINE, 'since' => now()]);
+        LockedRow::of('driver_availability', ['user_id' => $driver->id], ['state' => DriverAvailability::OFFLINE, 'since' => (string) now(), 'created_at' => (string) now(), 'updated_at' => (string) now()]);
 
         return DriverAvailability::where('user_id', $driver->id)->lockForUpdate()->firstOrFail();
     }

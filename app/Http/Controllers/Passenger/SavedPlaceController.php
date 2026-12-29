@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Passenger;
 
 use App\Domain\Passenger\Models\SavedPlace;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
@@ -34,14 +36,24 @@ class SavedPlaceController extends Controller
             default => 'Saved place',
         };
 
-        if ($valid['kind'] === 'other' && SavedPlace::query()->where('user_id', $user->id)->where('kind', 'other')->count() >= SavedPlace::MAX_OTHER) {
+        $attributes = ['label' => $label, 'address' => $valid['address'], 'lat' => round((float) $valid['lat'], 7), 'lng' => round((float) $valid['lng'], 7)];
+
+        // One at a time for a person: one home, one work, and never more places than allowed.
+        $place = DB::transaction(function () use ($user, $valid, $attributes): ?SavedPlace {
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            if ($valid['kind'] !== 'other') {
+                return SavedPlace::query()->updateOrCreate(['user_id' => $user->id, 'kind' => $valid['kind']], $attributes);
+            }
+
+            return SavedPlace::query()->where('user_id', $user->id)->where('kind', 'other')->count() >= SavedPlace::MAX_OTHER
+                ? null
+                : SavedPlace::query()->create(['user_id' => $user->id, 'kind' => 'other'] + $attributes);
+        });
+
+        if ($place === null) {
             return response()->json(['error' => 'too_many_places', 'message' => 'You can save up to '.SavedPlace::MAX_OTHER.' other places. Remove one first.'], 422);
         }
-
-        $attributes = ['label' => $label, 'address' => $valid['address'], 'lat' => round((float) $valid['lat'], 7), 'lng' => round((float) $valid['lng'], 7)];
-        $place = $valid['kind'] === 'other'
-            ? SavedPlace::query()->create(['user_id' => $user->id, 'kind' => 'other'] + $attributes)
-            : SavedPlace::query()->updateOrCreate(['user_id' => $user->id, 'kind' => $valid['kind']], $attributes);
 
         return response()->json(['data' => $place->toClientArray(), 'places' => $this->listFor($request)], 201);
     }
