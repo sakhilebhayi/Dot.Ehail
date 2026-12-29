@@ -175,16 +175,17 @@ jobs:
           everything > before.txt; keys > keys-before.txt
           [ "$(grep -c '^CREATE TABLE' before.txt)" -ge 95 ]; [ "$(grep -c '^INSERT INTO' before.txt)" -ge 200 ]
           # The deploy's own steps, taken out of the deploy script, with the settings where the live site keeps them: in .env.
-          mkdir -p site; sed -e '/^DB_/d' .env > site/.env; printf 'DB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_USERNAME=root\nDB_PASSWORD=\nDB_DATABASE=dotehail\n' >> site/.env
+          mkdir -p site; sed -e '/^DB_/d' .env > site/.env
+          # Quoted, as the move writes them.
+          printf "DB_CONNECTION='mysql'\nDB_HOST='127.0.0.1'\nDB_PORT='3306'\nDB_USERNAME='root'\nDB_PASSWORD=''\nDB_DATABASE='dotehail'\n" >> site/.env
           { echo 'set -euo pipefail'; sed 's/^          //' .github/workflows/deploy.yml | awk '/^envval\(\)/ {on = 1} on {print} on && /^if \[ -n "\$DBDUMP" \]/ {last = 1} last && /^fi$/ {exit}'; echo 'echo "the deploy goes on"'; } > copy.sh
           cat copy.sh; grep -q MARIADB_COPY copy.sh; [ "$(grep -c '' copy.sh)" -ge 30 ]
           MARIADB_COPY="$(base64 -w0 scripts/deploy/mariadb-copy.php)"; export MARIADB_COPY
           try() { ( cd site; echo "== $1"; env -u DB_CONNECTION -u DB_DATABASE -u DB_HOST -u DB_PORT -u DB_USERNAME -u DB_PASSWORD DEPLOY_PATH="$PWD" MODE=deploy STAMP="$1" SKIP_DB_DUMP= PHP=php bash ../copy.sh ); }
           try one | tee said.txt; grep -q 'the deploy goes on' said.txt
           COPY="$HOME/dot-ehail-db-deploy-one.sql.gz"; ls -la "$COPY"; [ "$(stat -c %a "$COPY")" = 600 ]
-          sed -i "s/^DB_CONNECTION=mysql/DB_CONNECTION='mysql'/" site/.env; try quoted | grep 'the deploy goes on'
           echo "== a failed copy stops the deploy and leaves nothing behind"
-          sed -i 's/^DB_DATABASE=dotehail/DB_DATABASE=nowhere/' site/.env
+          sed -i 's/^DB_DATABASE=.*/DB_DATABASE=nowhere/' site/.env
           if try two; then echo "::error::a failed copy said it succeeded"; exit 1; fi
           [ ! -e "$HOME/dot-ehail-db-deploy-two.sql.gz" ]
           sed -i "s/^DB_CONNECTION=.*/DB_CONNECTION=sqlsrv/" site/.env
