@@ -11,9 +11,11 @@
  * names and counts are printed, never a value: the rows can be personal.
  *
  * Left behind on purpose: the cache and its locks. The target must be empty: a table with rows stops the copy before anything is written.
+ * The migrations themselves put the ride categories in; while nobody is in the target yet, those make way for the ones in the source.
  */
 
 const LEFT_BEHIND = ['cache', 'cache_locks'];
+const FILLED_BY_MIGRATIONS = ['ride_categories', 'category_vehicle_rules'];
 const BATCH = 200;
 
 function stop(string $message): never
@@ -78,15 +80,19 @@ foreach ($tables as $table) {
 }
 
 if (! in_array('--verify', $argv, true)) {
+    $new = (int) $maria->query('select count(*) from users')->fetchColumn() === 0;
+    $makeWay = $new ? FILLED_BY_MIGRATIONS : [];
     foreach ($tables as $table) {
-        if ($table !== 'migrations' && (int) $maria->query('select count(*) from '.quoted($table))->fetchColumn() > 0) {
+        if ($table !== 'migrations' && ! in_array($table, $makeWay, true) && (int) $maria->query('select count(*) from '.quoted($table))->fetchColumn() > 0) {
             stop("{$table} in the target already has rows");
         }
     }
     // The order of the tables does not matter while the checks are off. References are checked for every row afterwards.
     $maria->exec('SET SESSION foreign_key_checks = 0');
     $maria->beginTransaction();
-    $maria->exec('delete from migrations');
+    foreach (['migrations', ...$makeWay] as $table) {
+        $maria->exec('delete from '.quoted($table));
+    }
     foreach ($tables as $table) {
         $names = $shared[$table];
         $rows = $lite->query('select '.implode(', ', array_map('quoted', $names)).' from '.quoted($table));
