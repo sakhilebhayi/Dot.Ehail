@@ -17,6 +17,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DriverProfile;
 use App\Models\Ride;
 use App\Models\User;
+use App\Support\Like;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -42,7 +43,7 @@ class DriverController extends Controller
         $profiles = DriverProfile::withoutGlobalScope('user')
             ->with(['user:id,name,email', 'fleet:id,name'])
             ->when($validated['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
-            ->when($q !== '', fn ($query) => $query->whereHas('user', fn ($u) => $u->where('name', 'like', '%'.$q.'%')->orWhere('email', 'like', '%'.$q.'%')))
+            ->when($q !== '', fn ($query) => $query->whereHas('user', fn ($u) => $u->whereRaw("lower(name) like ? escape '!'", [Like::contains($q)])->orWhereRaw("lower(email) like ? escape '!'", [Like::contains($q)])))
             ->when($validated['state'] ?? null, function ($query, $state) {
                 $ids = DriverAvailability::query()->where('state', $state)->pluck('user_id');
 

@@ -45,7 +45,7 @@ COUNTED="users driver_profiles vehicles rides ride_events ride_payments verifica
 case "$DBC" in
   pgsql) [ -n "$DB_FILE" ] || DB_FILE="$(ls -1t "$DEST"/db-*.dump 2>/dev/null | head -1 || true)" ;;
   sqlite) [ -n "$DB_FILE" ] || DB_FILE="$(ls -1t "$DEST"/db-*.sqlite 2>/dev/null | head -1 || true)" ;;
-  *) fail "DB_CONNECTION is '${DBC:-unset}'; the drill handles pgsql and sqlite" ;;
+  *) fail "DB_CONNECTION is '${DBC:-unset}'; the drill handles pgsql and sqlite (a MariaDB copy is restored by hand: docs/deployment.md)" ;;
 esac
 [ -n "$DB_FILE" ] && [ -f "$DB_FILE" ] || fail "no database backup found in $DEST (run scripts/ops/backup.sh first)"
 [ -n "$F_FILE" ] || F_FILE="$(ls -1t "$DEST"/files-*.tar.gz 2>/dev/null | head -1 || true)"

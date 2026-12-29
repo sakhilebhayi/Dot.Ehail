@@ -9,6 +9,7 @@ use App\Domain\Dispatch\Models\DriverAvailability;
 use App\Domain\Ops\Audit\OpsAudit;
 use App\Models\DriverProfile;
 use App\Models\User;
+use App\Support\Fresh;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -49,9 +50,6 @@ class SuspensionService
         if ($operator->is($driver)) {
             throw ValidationException::withMessages(['driver' => 'You cannot suspend yourself.']);
         }
-        if ($profile->status === 'suspended' || $this->activeFor($driver) !== null) {
-            throw ValidationException::withMessages(['driver' => 'This driver is already suspended.']);
-        }
         if (! isset(self::REASONS[$reasonCode])) {
             throw ValidationException::withMessages(['reason_code' => 'Choose a reason.']);
         }
@@ -59,7 +57,11 @@ class SuspensionService
             throw ValidationException::withMessages(['note' => 'Say why in the note.']);
         }
 
-        $suspension = DB::transaction(function () use ($operator, $driver, $profile, $reasonCode, $note): DriverSuspension {
+        $suspension = Fresh::of($profile, function () use ($operator, $driver, $profile, $reasonCode, $note): DriverSuspension {
+            if ($profile->status === 'suspended' || $this->activeFor($driver) !== null) {
+                throw ValidationException::withMessages(['driver' => 'This driver is already suspended.']);
+            }
+
             $suspension = DriverSuspension::create([
                 'driver_profile_id' => $profile->id,
                 'user_id' => $driver->id,
@@ -94,14 +96,18 @@ class SuspensionService
 
     public function lift(User $operator, DriverSuspension $suspension, string $note, bool $tellDriver = true): DriverSuspension
     {
-        if (! $suspension->isActive()) {
-            throw ValidationException::withMessages(['suspension' => 'This suspension has already ended.']);
-        }
-
         DB::transaction(function () use ($operator, $suspension, $note): void {
-            $suspension->forceFill(['lifted_at' => now(), 'lifted_by' => $operator->id, 'lift_note' => $note])->save();
+            // The driver's profile first, then the suspension: the same order as when someone is suspended.
+            $profile = DriverProfile::withoutGlobalScope('user')->lockForUpdate()->find($suspension->driver_profile_id);
 
-            $profile = DriverProfile::withoutGlobalScope('user')->find($suspension->driver_profile_id);
+            Fresh::of($suspension, function () use ($operator, $suspension, $note): void {
+                if (! $suspension->isActive()) {
+                    throw ValidationException::withMessages(['suspension' => 'This suspension has already ended.']);
+                }
+
+                $suspension->forceFill(['lifted_at' => now(), 'lifted_by' => $operator->id, 'lift_note' => $note])->save();
+            });
+
             if ($profile !== null && $profile->status === 'suspended') {
                 $profile->forceFill(['status' => $suspension->previous_status === 'suspended' ? 'approved' : $suspension->previous_status])->save();
             }
@@ -122,11 +128,15 @@ class SuspensionService
         if ($suspension->user_id !== $driver->id) {
             abort(404);
         }
-        if (! $suspension->isActive() || $suspension->appeal_status !== 'none') {
-            throw ValidationException::withMessages(['appeal' => 'This suspension cannot be appealed again.']);
-        }
 
-        $suspension->forceFill(['appeal_status' => 'open', 'appeal_text' => $text, 'appealed_at' => now()])->save();
+        Fresh::of($suspension, function () use ($suspension, $text): void {
+            if (! $suspension->isActive() || $suspension->appeal_status !== 'none') {
+                throw ValidationException::withMessages(['appeal' => 'This suspension cannot be appealed again.']);
+            }
+
+            $suspension->forceFill(['appeal_status' => 'open', 'appeal_text' => $text, 'appealed_at' => now()])->save();
+        });
+
         $this->audit->action('ops.suspension_appealed', $driver, $suspension, []);
 
         return $suspension;
@@ -134,9 +144,6 @@ class SuspensionService
 
     public function decideAppeal(User $operator, DriverSuspension $suspension, string $decision, string $note): DriverSuspension
     {
-        if ($suspension->appeal_status !== 'open') {
-            throw ValidationException::withMessages(['appeal' => 'There is no open appeal on this suspension.']);
-        }
         if ($suspension->suspended_by === $operator->id) {
             throw ValidationException::withMessages(['appeal' => 'Someone other than the person who suspended this driver must decide the appeal.']);
         }
@@ -144,9 +151,15 @@ class SuspensionService
             throw ValidationException::withMessages(['decision' => 'Choose upheld or rejected.']);
         }
 
-        $suspension->forceFill([
-            'appeal_status' => $decision, 'appeal_decided_by' => $operator->id, 'appeal_decided_at' => now(), 'appeal_note' => $note,
-        ])->save();
+        Fresh::of($suspension, function () use ($operator, $suspension, $decision, $note): void {
+            if ($suspension->appeal_status !== 'open') {
+                throw ValidationException::withMessages(['appeal' => 'There is no open appeal on this suspension.']);
+            }
+
+            $suspension->forceFill([
+                'appeal_status' => $decision, 'appeal_decided_by' => $operator->id, 'appeal_decided_at' => now(), 'appeal_note' => $note,
+            ])->save();
+        });
 
         $this->audit->action('ops.suspension_appeal_decided', $operator, $suspension, ['decision' => $decision]);
 

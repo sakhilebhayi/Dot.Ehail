@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Services\Payments\Paystack\PaystackClient;
 use App\Services\Payments\Paystack\PaystackConfig;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -47,6 +48,16 @@ class PayoutService
     }
 
     public function draftBatch(CarbonImmutable $periodEnd, ?User $operator = null): PayoutBatch
+    {
+        try {
+            return $this->drafted($periodEnd, $operator);
+        } catch (UniqueConstraintViolationException $e) {
+            // Someone drafted the same batch at the same moment: it is theirs.
+            return PayoutBatch::where('currency', Money::currency())->whereDate('period_end', $periodEnd->toDateString())->first() ?? throw $e;
+        }
+    }
+
+    private function drafted(CarbonImmutable $periodEnd, ?User $operator): PayoutBatch
     {
         $currency = Money::currency();
         $cutoff = $periodEnd->endOfDay();

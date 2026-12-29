@@ -10,7 +10,6 @@ use App\Models\Vehicle;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\CreatesEhailFixtures;
 use Tests\TestCase;
@@ -229,10 +228,6 @@ class VehicleManagementTest extends TestCase
 
     public function test_the_database_refuses_a_second_active_vehicle_for_one_driver(): void
     {
-        if (DB::connection()->getDriverName() === 'mysql') {
-            $this->markTestSkipped('MySQL has no partial unique index; the service enforces the rule there.');
-        }
-
         $driver = $this->makeApprovedDriver();
         $profile = $this->profileOf($driver);
 

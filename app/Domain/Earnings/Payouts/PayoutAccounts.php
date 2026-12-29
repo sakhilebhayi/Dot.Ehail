@@ -34,9 +34,12 @@ class PayoutAccounts
         $number = preg_replace('/\D/', '', $data['account_number']);
         $index = PayoutAccount::blindIndex($number, $data['bank_code']);
 
-        $isChange = PayoutAccount::where('user_id', $user->id)->where('payee_type', $data['payee_type'])->exists();
+        $isChange = false;
 
-        $account = DB::transaction(function () use ($user, $data, $number, $index, $isChange) {
+        $account = DB::transaction(function () use ($user, $data, $number, $index, &$isChange) {
+            // One at a time for a person, so that one account is active and a second one still waits its cooling-off time.
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+            $isChange = PayoutAccount::where('user_id', $user->id)->where('payee_type', $data['payee_type'])->exists();
             PayoutAccount::where('user_id', $user->id)->where('payee_type', $data['payee_type'])->update(['is_active' => false]);
 
             return PayoutAccount::create([

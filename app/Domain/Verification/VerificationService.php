@@ -59,6 +59,9 @@ class VerificationService
         $stored = $this->files->store($file, (string) config('ehail_safety.uploads.disk'), 'verification/'.$profile->id, $rule['kinds'], 'document');
 
         return DB::transaction(function () use ($driver, $profile, $vehicle, $type, $rule, $market, $stored, $expiry) {
+            // One upload at a time for a driver: of two for the same document, the later one replaces the earlier.
+            DriverProfile::withoutGlobalScope('user')->whereKey($profile->id)->lockForUpdate()->first();
+
             $document = VerificationDocument::create([
                 'user_id' => $driver->id,
                 'driver_profile_id' => $profile->id,

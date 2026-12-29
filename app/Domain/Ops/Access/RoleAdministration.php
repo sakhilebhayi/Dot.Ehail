@@ -30,11 +30,13 @@ class RoleAdministration
             throw ValidationException::withMessages(['roles' => 'Choose at least one role. To take away all access, remove operator access instead.']);
         }
 
-        $this->guardLastAdministrator($actor, $subject, $roles);
+        $before = null;
 
-        $before = $subject->isPlatformOperator() ? $this->access->roles($subject) : null;
+        DB::transaction(function () use ($actor, $subject, $roles, &$before): void {
+            $this->oneAtATime($actor, $subject);
+            $this->guardLastAdministrator($actor, $subject, $roles);
+            $before = $subject->isPlatformOperator() ? $this->access->roles($subject) : null;
 
-        DB::transaction(function () use ($actor, $subject, $roles): void {
             if (! $subject->isPlatformOperator()) {
                 $subject->forceFill(['is_platform_operator' => true])->save();
             }
@@ -60,11 +62,13 @@ class RoleAdministration
             throw ValidationException::withMessages(['user' => 'You cannot remove your own operator access.']);
         }
 
-        $this->guardLastAdministrator($actor, $subject, []);
+        $before = [];
 
-        $before = $this->access->roles($subject);
+        DB::transaction(function () use ($actor, $subject, &$before): void {
+            $this->oneAtATime($actor, $subject);
+            $this->guardLastAdministrator($actor, $subject, []);
+            $before = $this->access->roles($subject);
 
-        DB::transaction(function () use ($subject): void {
             OpsRoleAssignment::query()->where('user_id', $subject->id)->delete();
             $subject->forceFill(['is_platform_operator' => false])->save();
         });
@@ -72,6 +76,24 @@ class RoleAdministration
         $this->access->forget($subject);
 
         $this->audit->action('ops.operator_removed', $actor, $subject, ['before' => $before === [] ? 'legacy_full_access' : $before]);
+    }
+
+    /**
+     * Roles are changed one person at a time, on what is saved now: two administrators who remove each other at the same
+     * moment would otherwise leave nobody who can manage roles. Every change waits for the same row, the first operator.
+     */
+    private function oneAtATime(User $actor, User $subject): void
+    {
+        User::query()->where('is_platform_operator', true)->orderBy('id')->lockForUpdate()->first();
+        $wasOperator = $actor->isPlatformOperator();
+        $actor->refresh();
+        $subject->refresh();
+        $this->access->forget($actor);
+        $this->access->forget($subject);
+
+        if ($wasOperator && ! $actor->isPlatformOperator()) {
+            throw ValidationException::withMessages(['roles' => 'Your own operator access was removed a moment ago.']);
+        }
     }
 
     /** @param list<string> $newRoles */

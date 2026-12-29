@@ -7,6 +7,7 @@ use App\Domain\Pricing\Models\CommissionPlan;
 use App\Domain\Pricing\Models\PricingRuleSet;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Support\Fresh;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -98,12 +99,15 @@ final class PricingAdmin
 
     public function retire(PricingRuleSet|CommissionPlan $record, User $actor, ?CarbonInterface $at = null): PricingRuleSet|CommissionPlan
     {
-        if ($record->status !== 'published') {
-            throw new ImmutablePricingRecord('Only a published version can be retired.');
-        }
-
         $at = $at === null || $at->lessThan(now()) ? now() : $at;
-        $record->forceFill(['status' => 'retired', 'retired_at' => $at])->save();
+
+        Fresh::of($record, function () use ($record, $at): void {
+            if ($record->status !== 'published') {
+                throw new ImmutablePricingRecord('Only a published version can be retired.');
+            }
+
+            $record->forceFill(['status' => 'retired', 'retired_at' => $at])->save();
+        });
 
         AuditLog::record($record instanceof PricingRuleSet ? 'pricing.rule_set_retired' : 'pricing.commission_plan_retired', $actor, $record, ['version' => $record->version, 'retired_at' => $at->toIso8601String()]);
 
@@ -166,11 +170,14 @@ final class PricingAdmin
      */
     private function publish(PricingRuleSet|CommissionPlan $draft, User $actor, ?CarbonInterface $effectiveFrom, string $action, array $terms): PricingRuleSet|CommissionPlan
     {
-        if (! $draft->isDraft()) {
-            throw new ImmutablePricingRecord('Only a draft can be published.');
-        }
-
         return DB::transaction(function () use ($draft, $actor, $effectiveFrom, $action, $terms) {
+            // Every version of one tariff waits for the same row, its first: two drafts published at once leave one live.
+            $draft::class::query()->where('lineage_key', $draft->lineage_key)->orderBy('id')->lockForUpdate()->first();
+
+            if (! $draft::class::query()->whereKey($draft->id)->firstOrFail()->isDraft()) {
+                throw new ImmutablePricingRecord('Only a draft can be published.');
+            }
+
             $effective = $effectiveFrom === null || $effectiveFrom->lessThan(now()) ? now() : $effectiveFrom;
             $class = $draft::class;
 

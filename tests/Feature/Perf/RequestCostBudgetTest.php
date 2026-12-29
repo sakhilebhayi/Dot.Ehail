@@ -131,7 +131,7 @@ class RequestCostBudgetTest extends TestCase
         $sessionWrites = 0;
         DB::listen(function (QueryExecuted $q) use (&$sessionWrites) {
             // Rewrites of this session (the sweeping lottery's delete of expired sessions is not one).
-            if (preg_match('/^(update|insert into) "sessions"/', $q->sql) === 1) {
+            if (preg_match('/^(update|insert into) "sessions"/', str_replace('`', '"', $q->sql)) === 1) {
                 $sessionWrites++;
             }
         });

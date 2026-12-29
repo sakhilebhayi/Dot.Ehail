@@ -103,6 +103,6 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE ride_ratings DROP CHECK ride_ratings_rating_range');
+        DB::statement('ALTER TABLE ride_ratings DROP CONSTRAINT ride_ratings_rating_range');
     }
 };

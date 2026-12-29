@@ -14,6 +14,10 @@ use App\Exceptions\Payments\PaymentGatewayException;
 use App\Models\User;
 use App\Services\Payments\Paystack\PaystackClient;
 use App\Services\Payments\Paystack\PaystackConfig;
+use App\Support\Fresh;
+use Closure;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
@@ -53,7 +57,7 @@ class Collections
             throw BusinessRefusal::one('reference_used', 'A payment with that reference is already recorded.', 409);
         }
 
-        $payment = DB::transaction(function () use ($account, $operator, $amountMinor, $reference, $note) {
+        $payment = $this->onlyOnce(fn () => DB::transaction(function () use ($account, $operator, $amountMinor, $reference, $note) {
             $payment = BusinessPayment::create([
                 'business_account_id' => $account->id,
                 'method' => BusinessPayment::EFT,
@@ -69,7 +73,7 @@ class Collections
             $this->post($payment, Account::PLATFORM_BANK, 'EFT received '.$reference, $operator->id);
 
             return $payment;
-        });
+        }));
 
         $this->settleStatements($account);
 
@@ -77,10 +81,38 @@ class Collections
     }
 
     /**
+     * @param  Closure(): BusinessPayment  $record
+     */
+    private function onlyOnce(Closure $record): BusinessPayment
+    {
+        try {
+            return $record();
+        } catch (UniqueConstraintViolationException) {
+            throw BusinessRefusal::one('reference_used', 'A payment with that reference is already recorded.', 409);
+        }
+    }
+
+    /**
      * Charge the company card for what a statement still owes. Safe to call repeatedly: a pending
      * attempt is verified, never charged twice; a new attempt gets a new reference.
      */
     public function collectByCard(BusinessStatement $statement): ?BusinessPayment
+    {
+        // One collector at a time, or two runs that both find nothing pending would both charge the card.
+        $turn = Cache::lock("business:collect:{$statement->id}", 120);
+
+        if (! $turn->get()) {
+            return null;
+        }
+
+        try {
+            return $this->collect($statement);
+        } finally {
+            $turn->release();
+        }
+    }
+
+    private function collect(BusinessStatement $statement): ?BusinessPayment
     {
         $account = $statement->account;
         $owed = $this->statements->owed($statement);
@@ -139,8 +171,7 @@ class Collections
             $tx = $this->client->verifyTransaction($payment->reference);
         } catch (PaymentGatewayException) {
             if ($payment->created_at->lt(now()->subMinutes(10))) {
-                $payment->forceFill(['status' => BusinessPayment::FAILED, 'failure_message' => 'Paystack has no record of this charge.'])->save();
-                $this->cardProblem($payment->account, 'The company card charge could not be confirmed.');
+                $this->failed($payment, 'Paystack has no record of this charge.', 'The company card charge could not be confirmed.');
             }
 
             return $payment;
@@ -164,11 +195,21 @@ class Collections
         }
 
         if (in_array($tx->status, ['failed', 'abandoned', 'reversed'], true)) {
-            $payment->forceFill(['status' => BusinessPayment::FAILED, 'failure_message' => mb_substr((string) ($tx->gatewayResponse ?? 'The card was declined.'), 0, 300)])->save();
-            $this->cardProblem($payment->account, 'The company card was declined.');
+            $this->failed($payment, mb_substr((string) ($tx->gatewayResponse ?? 'The card was declined.'), 0, 300), 'The company card was declined.');
         }
 
         return $payment->fresh();
+    }
+
+    /** A charge that another check has just found paid stays paid. */
+    private function failed(BusinessPayment $payment, string $message, string $tell): void
+    {
+        $failed = Fresh::of($payment, fn () => $payment->status === BusinessPayment::PENDING
+            && $payment->forceFill(['status' => BusinessPayment::FAILED, 'failure_message' => $message])->save());
+
+        if ($failed) {
+            $this->cardProblem($payment->account, $tell);
+        }
     }
 
     /**

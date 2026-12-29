@@ -9,6 +9,7 @@ use App\Domain\Payments\OperatorIdentity;
 use App\Domain\Payments\Seams\FareSource;
 use App\Domain\Pricing\Models\RideFare;
 use App\Models\Ride;
+use App\Support\LockedRow;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
@@ -64,9 +65,8 @@ class ReceiptIssuer
     {
         $name = 'receipt';
 
-        DB::table('money_sequences')->insertOrIgnore(['name' => $name, 'last_value' => 0, 'created_at' => now(), 'updated_at' => now()]);
-        $current = (int) DB::table('money_sequences')->where('name', $name)->lockForUpdate()->value('last_value');
-        $next = $current + 1;
+        $row = LockedRow::of('money_sequences', ['name' => $name], ['last_value' => 0, 'created_at' => (string) now(), 'updated_at' => (string) now()]);
+        $next = (int) $row->last_value + 1;
         DB::table('money_sequences')->where('name', $name)->update(['last_value' => $next, 'updated_at' => now()]);
 
         return config('money.receipts.prefix', 'EHR').'-'.str_pad((string) $next, 8, '0', STR_PAD_LEFT);

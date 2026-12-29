@@ -401,7 +401,10 @@ class EhailPreflight extends Command
                 .(config('cache.default') === 'database' ? ' The cache (rate limiters, locks) also writes to this file on most requests: CACHE_STORE=file takes that load off it (D-818).' : ''),
             );
         } elseif ($driver === 'mysql' || $driver === 'mariadb') {
-            $this->add($production ? self::WARN : self::INFO, 'Database', 'Driver', "{$driver}: the suites run on SQLite and PostgreSQL only; partial unique indexes (one active vehicle, one active ride) are not enforced by MySQL.");
+            $version = (string) DB::selectOne('select version() as v')->v;
+            str_contains($version, 'MariaDB')
+                ? $this->add(self::PASS, 'Database', 'Driver', "{$driver} ({$version})")
+                : $this->add($production ? self::WARN : self::INFO, 'Database', 'Driver', "{$driver} ({$version}): the suites run on SQLite, PostgreSQL and MariaDB, not on this server.");
         } else {
             $this->add(self::PASS, 'Database', 'Driver', $driver);
         }

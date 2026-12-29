@@ -5,6 +5,7 @@ namespace App\Domain\Safety;
 use App\Domain\Safety\Mail\TrustedContactConfirmationMail;
 use App\Domain\Safety\Models\TrustedContact;
 use App\Models\User;
+use App\Support\Fresh;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -60,13 +61,18 @@ class TrustedContactService
 
     public function resend(TrustedContact $contact): bool
     {
-        if ($contact->confirmed_at !== null || $contact->opted_out_at !== null) {
-            throw ValidationException::withMessages(['contact' => 'This contact has already answered.']);
-        }
+        Fresh::of($contact, function () use ($contact) {
+            if ($contact->confirmed_at !== null || $contact->opted_out_at !== null) {
+                throw ValidationException::withMessages(['contact' => 'This contact has already answered.']);
+            }
 
-        if ($contact->confirmation_sent_at !== null && $contact->confirmation_sent_at->gt(now()->subMinutes(5))) {
-            throw ValidationException::withMessages(['contact' => 'A confirmation email was sent a few minutes ago. Please wait before sending another.']);
-        }
+            if ($contact->confirmation_sent_at !== null && $contact->confirmation_sent_at->gt(now()->subMinutes(5))) {
+                throw ValidationException::withMessages(['contact' => 'A confirmation email was sent a few minutes ago. Please wait before sending another.']);
+            }
+
+            // Taken before the email goes out, so that a second tap finds it.
+            $contact->forceFill(['confirmation_sent_at' => now()])->save();
+        });
 
         return $this->sendConfirmation($contact, $contact->user);
     }
