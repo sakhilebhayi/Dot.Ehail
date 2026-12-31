@@ -39,6 +39,12 @@
         'description' => 'Dot.Ehail: ride-hailing for South Africa. See the full fare breakdown before you request, safety tools on every trip, and drivers who know what they earn before they accept.',
         'viteEntries' => ['resources/css/app.css', 'resources/js/eh/landing.js'],
     ])
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dot.Ehail">
+    <meta property="og:title" content="Dot.Ehail: see the fare before you ride">
+    <meta property="og:description" content="Ride-hailing for South Africa. See the full fare breakdown before you request, safety tools on every trip, and drivers who know what they earn before they accept.">
+    <meta property="og:url" content="{{ url('/') }}">
+    @include('partials.share-image')
     <link rel="preload" as="image" href="{{ asset('images/landing/bridge-1600.webp') }}" imagesrcset="{{ asset('images/landing/bridge-800.webp') }} 800w, {{ asset('images/landing/bridge-1600.webp') }} 1600w" imagesizes="(min-width: 960px) 50vw, 100vw">
 </head>
 <body>
